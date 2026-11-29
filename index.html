@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Illegal Chess</title><script src="https://cdn.counter.dev/script.js" data-id="eadd13d2-8a03-4828-942b-e6a529648e69" data-utcoffset="-6"></script>
+<title>Illegal Chess</title>
 <style>
 :root{
   --bg:#0f1b33; --panel:#16264a; --panel2:#0b1529; --line:#22345c;
@@ -49,6 +49,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .siform input:focus{border-color:#ff8a3a}
 .sierr{min-height:16px;color:#ff6b6b;font-size:13px;font-weight:800}
 .sinote{font-size:11.5px;color:#8fa3d6;margin:0;text-align:center}
+.olcount{font-size:12.5px;color:#8fa3d6;margin:2px 0 0;font-weight:700}
 .olme{margin-top:6px!important;font-size:13px}.olme b{color:#ffb020}
 .silink{background:none;color:#8fa3d6;font-size:13px;font-weight:700;text-decoration:underline;height:auto;padding:2px}
 .vsname{color:#ffb020;font-weight:900}
@@ -5826,7 +5827,7 @@ function checkTick(){
 setInterval(checkTick, 500);
 /* ---------- keep the match going when the page reloads (e.g. after an update) ---------- */
 /* ---------- 🌍 online play (through a free public MQTT relay: no accounts, no server of our own) ---------- */
-const RELAYS = ['wss://broker.hivemq.com:8884/mqtt', 'wss://broker.emqx.io:8084/mqtt'];
+const RELAYS = ['wss://broker.hivemq.com:8884/mqtt', 'wss://broker.emqx.io:8084/mqtt', 'wss://test.mosquitto.org:8081'];
 const MQTT_LIBS = ['https://unpkg.com/mqtt@5.16.1/dist/mqtt.min.js', 'https://cdn.jsdelivr.net/npm/mqtt@5.16.1/dist/mqtt.min.js'];
 const TOPIC = 'illegalchess/v1/';
 let online = null;          /* { gid, me, opp, oppId, tc, oppName, myName, live, lastSeen } */
@@ -5860,39 +5861,55 @@ for (const l in ONLINE_DICT) if (DICT[l]) Object.assign(DICT[l], ONLINE_DICT[l])
 const SIGNIN_DICT = {"es": {"Sign in to play online": "Inicia sesión para jugar en línea", "Pick a username. Other players will see it.": "Elige un nombre de usuario. Los demás jugadores lo verán.", "Username": "Usuario", "Password": "Contraseña", "Sign in": "Iniciar sesión", "New username? Your account is made the first time you sign in. Your password stays on this device.": "¿Usuario nuevo? Tu cuenta se crea la primera vez que inicias sesión. Tu contraseña se queda en este dispositivo.", "Username: 3 to 16 letters or numbers": "Usuario: de 3 a 16 letras o números", "Password: at least 4 characters": "Contraseña: al menos 4 caracteres", "Wrong password": "Contraseña incorrecta", "Signed in as": "Sesión iniciada como", "Sign out": "Cerrar sesión", "Signed out": "Sesión cerrada", "you": "tú", "You vs {name}": "Tú vs {name}"}, "fr": {"Sign in to play online": "Connecte-toi pour jouer en ligne", "Pick a username. Other players will see it.": "Choisis un pseudo. Les autres joueurs le verront.", "Username": "Pseudo", "Password": "Mot de passe", "Sign in": "Se connecter", "New username? Your account is made the first time you sign in. Your password stays on this device.": "Nouveau pseudo ? Ton compte est créé à ta première connexion. Ton mot de passe reste sur cet appareil.", "Username: 3 to 16 letters or numbers": "Pseudo : 3 à 16 lettres ou chiffres", "Password: at least 4 characters": "Mot de passe : au moins 4 caractères", "Wrong password": "Mot de passe incorrect", "Signed in as": "Connecté en tant que", "Sign out": "Se déconnecter", "Signed out": "Déconnecté", "you": "toi", "You vs {name}": "Toi vs {name}"}, "pt": {"Sign in to play online": "Entre para jogar online", "Pick a username. Other players will see it.": "Escolha um nome de usuário. Os outros jogadores vão ver.", "Username": "Usuário", "Password": "Senha", "Sign in": "Entrar", "New username? Your account is made the first time you sign in. Your password stays on this device.": "Usuário novo? Sua conta é criada na primeira vez que você entra. Sua senha fica neste dispositivo.", "Username: 3 to 16 letters or numbers": "Usuário: de 3 a 16 letras ou números", "Password: at least 4 characters": "Senha: pelo menos 4 caracteres", "Wrong password": "Senha incorreta", "Signed in as": "Conectado como", "Sign out": "Sair", "Signed out": "Você saiu", "you": "você", "You vs {name}": "Você vs {name}"}};
 for (const l in SIGNIN_DICT) if (DICT[l]) Object.assign(DICT[l], SIGNIN_DICT[l]);
 const SIGNIN3 = {"es": {"New username? Your account is made the first time you sign in.": "¿Usuario nuevo? Tu cuenta se crea la primera vez que inicias sesión."}, "fr": {"New username? Your account is made the first time you sign in.": "Nouveau pseudo ? Ton compte est créé à ta première connexion."}, "pt": {"New username? Your account is made the first time you sign in.": "Usuário novo? Sua conta é criada na primeira vez que você entra."}}; for (const l in SIGNIN3) if (DICT[l]) Object.assign(DICT[l], SIGNIN3[l]);
+const SEARCH_DICT = {"es": {"{n} other player(s) searching": "{n} jugador(es) más buscando", "Waiting for someone else to search…": "Esperando a que alguien más busque…"}, "fr": {"{n} other player(s) searching": "{n} autre(s) joueur(s) en recherche", "Waiting for someone else to search…": "En attente d'un autre joueur…"}, "pt": {"{n} other player(s) searching": "{n} outro(s) jogador(es) procurando", "Waiting for someone else to search…": "Esperando outra pessoa procurar…"}}; for (const l in SEARCH_DICT) if (DICT[l]) Object.assign(DICT[l], SEARCH_DICT[l]);
 const SIGNIN2 = {"es": {"Checking…": "Comprobando…", "That username is taken (or the password is wrong)": "Ese usuario ya existe (o la contraseña es incorrecta)"}, "fr": {"Checking…": "Vérification…", "That username is taken (or the password is wrong)": "Ce pseudo est déjà pris (ou le mot de passe est faux)"}, "pt": {"Checking…": "Verificando…", "That username is taken (or the password is wrong)": "Esse usuário já existe (ou a senha está errada)"}}; for (const l in SIGNIN2) if (DICT[l]) Object.assign(DICT[l], SIGNIN2[l]);
 function loadScript(src){ return new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.head.appendChild(s); }); }
 function rid(n){ const a = 'abcdefghijkmnpqrstuvwxyz23456789'; let s = ''; for (let i = 0; i < n; i++) s += a[Math.floor(Math.random() * a.length)]; return s; }
+/* we connect to several free relays at the same time and send everything through all of them,
+   so two players always meet even if one of their networks can't reach one of the relays */
+function netUp(){ return !!(net && net.clients.some(c => c.connected)); }
 async function netInit(){
-  if (net && net.client && net.client.connected) return net;
+  if (netUp()) return net;
   if (!window.mqtt){
     let ok = false;
     for (const u of MQTT_LIBS){ try { await loadScript(u); ok = true; break; } catch(e){} }
     if (!ok || !window.mqtt) throw new Error('lib');
   }
-  let relays = RELAYS; try { const t = localStorage.getItem('ic_relay'); if (t) relays = [t]; } catch(e){}
+  let relays = RELAYS; try { const t = localStorage.getItem('ic_relay'); if (t) relays = t.split(',').map(x => x.trim()).filter(Boolean); } catch(e){}
+  if (net){ try { net.clients.forEach(c => c.end(true)); } catch(e){} }
   const id = rid(12);
-  for (const url of relays){
-    try {
-      const client = await new Promise((ok, no) => {
-        const c = window.mqtt.connect(url, { clientId: 'ic_' + id, clean: true, keepalive: 20, reconnectPeriod: 2000, connectTimeout: 7000,
-          will: { topic: TOPIC + 'p/' + id, payload: 'gone', qos: 1, retain: false } });
-        const fail = setTimeout(() => { try { c.end(true); } catch(e){} no(new Error('timeout')); }, 8000);
-        c.once('connect', () => { clearTimeout(fail); ok(c); });
-        c.once('error', () => {});
+  const n = { id, clients: [], routes: new Map(), seen: new Set(), seenQ: [] };
+  net = n;
+  n.routes.set(TOPIC + 'u/' + id, onDirect);
+  const onMsg = (topic, buf) => {
+    let d = null; try { d = JSON.parse(buf.toString()); } catch(e){ d = buf.toString(); }
+    if (d && typeof d === 'object' && d._m){ if (n.seen.has(d._m)) return; n.seen.add(d._m); n.seenQ.push(d._m); if (n.seenQ.length > 3000) n.seen.delete(n.seenQ.shift()); }
+    const f = net === n && n.routes.get(topic); if (f) f(d);
+  };
+  await new Promise((ok, no) => {
+    let left = relays.length, done = false;
+    const giveUp = setTimeout(() => { if (!done){ done = true; no(new Error('connect')); } }, 9000);
+    relays.forEach(url => {
+      let c;
+      try { c = window.mqtt.connect(url, { clientId: 'ic_' + id + '_' + rid(3), clean: true, keepalive: 20, reconnectPeriod: 3000, connectTimeout: 8000,
+        will: { topic: TOPIC + 'p/' + id, payload: 'gone', qos: 1, retain: false } }); }
+      catch(e){ if (--left === 0 && !done){ done = true; clearTimeout(giveUp); no(new Error('connect')); } return; }
+      n.clients.push(c);
+      c.on('message', onMsg);
+      c.on('error', () => {});
+      c.on('connect', () => {
+        /* (re)subscribe to everything we're listening to */
+        for (const t of n.routes.keys()) c.subscribe(t, { qos: 1 });
+        if (!done){ done = true; clearTimeout(giveUp); setTimeout(ok, 400); }   /* give the other relays a moment too */
       });
-      net = { client, id, url, routes: new Map() };
-      client.on('message', (topic, buf) => { let d = null; try { d = JSON.parse(buf.toString()); } catch(e){ d = buf.toString(); } const f = net && net.routes.get(topic); if (f) f(d); });
-      client.subscribe(TOPIC + 'u/' + id, { qos: 1 });
-      net.routes.set(TOPIC + 'u/' + id, onDirect);
-      return net;
-    } catch(e){}
-  }
-  throw new Error('connect');
+    });
+  });
+  return n;
 }
-function pub(topic, obj){ try { net.client.publish(TOPIC + topic, JSON.stringify(obj), { qos: 1 }); } catch(e){} }
-function sub(topic, fn){ net.routes.set(TOPIC + topic, fn); net.client.subscribe(TOPIC + topic, { qos: 1 }); }
-function unsub(topic){ if (!net) return; net.routes.delete(TOPIC + topic); try { net.client.unsubscribe(TOPIC + topic); } catch(e){} }
+function pubRaw(topic, str, opts){ if (!net) return; for (const c of net.clients) if (c.connected) try { c.publish(topic, str, opts); } catch(e){} }
+function pub(topic, obj){ if (!net) return; const o = Object.assign({ _m: rid(10) }, obj); pubRaw(TOPIC + topic, JSON.stringify(o), { qos: 1 }); }
+function sub(topic, fn){ if (!net) return; net.routes.set(TOPIC + topic, fn); for (const c of net.clients) if (c.connected) try { c.subscribe(TOPIC + topic, { qos: 1 }); } catch(e){} }
+function unsub(topic){ if (!net) return; net.routes.delete(TOPIC + topic); for (const c of net.clients) try { c.unsubscribe(TOPIC + topic); } catch(e){} }
 function netCard(html){
   $('modal').classList.remove('siov'); $('modal').innerHTML = `<div class="card olcard">${html}</div>`;
   $('modal').classList.add('show');
@@ -5900,7 +5917,7 @@ function netCard(html){
 function searchCard(slow){
   const me = olUser();
   netCard(`<div class="hd"><h2>🌍 ${T('Play Online')}</h2><p>${T(slow ? 'No one is online right now' : 'Finding an opponent…')}</p>${me ? `<p class="olme">${T('Signed in as')} <b>${nameHTML(me.name)}</b></p>` : ''}</div>
-    <div class="olspin">${slow ? '😴' : '<i></i><i></i><i></i>'}</div>
+    <div class="olspin">${slow ? '😴' : '<i></i><i></i><i></i>'}</div>${slow ? '' : `<p class="olcount" id="olCount">${T('Waiting for someone else to search…')}</p>`}
     <div class="btns">${slow ? `<button class="btn primary" id="olWait">${T('Keep waiting')}</button><button class="btn sec" id="olBot">${T('Play the bot')}</button>` : `<button class="btn sec" id="olCancel">${T('Cancel')}</button><button class="silink" id="olOut">${T('Sign out')}</button>`}</div>`);
   if (slow){ $('olWait').onclick = () => { searchCard(false); netSearch && (netSearch.slowT = setTimeout(() => searchCard(true), 60000)); }; $('olBot').onclick = () => { cancelSearch(); newGame(); }; }
   else { $('olCancel').onclick = () => { cancelSearch(); $('modal').classList.remove('show'); }; $('olOut').onclick = () => { cancelSearch(); signOut(); $('modal').classList.remove('show'); }; }
@@ -5945,7 +5962,7 @@ function signInCard(then, msg){
     /* usernames are unique: the first person to sign in with a name owns it everywhere */
     if (claim && claim.h !== h && key !== OWNER_KEY) return err('That username is taken (or the password is wrong)');
     const shown = (claim && claim.h === h && claim.n) || name;
-    if ((!claim || claim.h !== h) && net && net.client) try { net.client.publish(TOPIC + 'users/' + key, JSON.stringify({ n: shown, h, t: Date.now() }), { qos: 1, retain: true }); } catch(x){}
+    if ((!claim || claim.h !== h) && net) pubRaw(TOPIC + 'users/' + key, JSON.stringify({ n: shown, h, t: Date.now() }), { qos: 1, retain: true });
     const accts = olAccounts(); accts[key] = { name: shown, h, t: Date.now() };
     try { localStorage.setItem('ic_accounts', JSON.stringify(accts)); localStorage.setItem('ic_user', JSON.stringify({ name: shown })); localStorage.setItem('ic_last_user', shown); } catch(x){}
     renderSignedIn();
@@ -5994,11 +6011,12 @@ async function findMatch(){
   searchCard(false);
   sub('lobby', onLobby);
   const seek = () => netSearch && !netSearch.waitGo && pub('lobby', { type: 'seek', id: net.id, t: Date.now() });
-  seek(); netSearch.beat = setInterval(seek, 2000);
+  seek(); netSearch.beat = setInterval(() => { seek(); showSearchCount(); }, 2000);
 }
 /* matchmaking handshake: the smaller id proposes, the other accepts, the proposer says go */
 function onLobby(d){
   const s = netSearch; if (!s || !d || d.type !== 'seek' || d.id === net.id) return;
+  (s.others = s.others || {})[d.id] = Date.now(); showSearchCount();
   if (s.pending || s.waitGo || !(net.id < d.id)) return;
   const gid = rid(10), hostColor = Math.random() < .5 ? 'w' : 'b';
   s.pending = { to: d.id, gid, hostColor };
@@ -6029,6 +6047,11 @@ function onDirect(d){
     }
   }
   else if (d.type === 'nogo'){ if (s && s.waitGo && s.waitGo.gid === d.gid) s.waitGo = null; }
+}
+function showSearchCount(){
+  const s = netSearch, el = $('olCount'); if (!s || !el) return;
+  const now = Date.now(), n = Object.values(s.others || {}).filter(t => now - t < 7000).length;
+  el.textContent = n ? T('{n} other player(s) searching', { n }) : T('Waiting for someone else to search…');
 }
 function stopSearch(){
   if (!netSearch) return;
