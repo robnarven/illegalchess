@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Illegal Chess</title><script src="https://cdn.counter.dev/script.js" data-id="eadd13d2-8a03-4828-942b-e6a529648e69" data-utcoffset="-6"></script>
+<title>Illegal Chess</title>
 <style>
 :root{
   --bg:#0f1b33; --panel:#16264a; --panel2:#0b1529; --line:#22345c;
@@ -42,6 +42,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .onlinebtn .olshort{display:none}
 @keyframes olglow{0%,100%{box-shadow:0 3px 0 #b8304f,0 0 0 0 rgba(255,94,58,.55)}50%{box-shadow:0 3px 0 #b8304f,0 0 18px 4px rgba(255,94,58,.55)}}
 @keyframes oldot{0%,100%{opacity:1}50%{opacity:.35}}
+#modal.siov{position:fixed;inset:0;z-index:9000;align-items:flex-start;padding-top:max(12px,6vh);background:rgba(4,8,20,.6);overflow:auto}
 .siform{display:grid;gap:10px;padding:14px 16px 16px;text-align:left}
 .siform label{display:grid;gap:5px;font-size:13px;font-weight:800;color:#c9d6f5}
 .siform input{height:42px;border-radius:6px;border:2px solid #2b4170;background:#0f1830;color:#fff;font-size:16px;font-weight:700;padding:0 12px;outline:none}
@@ -4617,7 +4618,7 @@ function showModal(){
   if (!over) return;
   const youWon = over.winner===playerColor, draw = !over.winner;
   const title = over.ufo ? T('UFO WON?!?') : T(draw ? 'Draw' : youWon ? 'You Won!' : 'You Lost');
-  $('modal').innerHTML = `<div class="card">
+  $('modal').classList.remove('siov'); $('modal').innerHTML = `<div class="card">
     <div class="hd"><button class="close" id="mClose" aria-label="Close">✕</button><h2>${title}</h2><p>${T(over.reason)}</p></div>
     <div class="faces"><div class="vs" style="font-size:22px">${over.score}</div></div>
     <div class="btns">${online ? `<button class="btn primary" id="mOnline">🌍 ${T('New opponent')}</button><button class="btn sec" id="mAgain">${T('Play the bot')}</button>` : `<button class="btn primary" id="mAgain">${T('Rematch')}</button>`}<button class="btn sec" id="mReview">${T('Review game')}</button></div></div>`;
@@ -4853,7 +4854,7 @@ $('logoPawn').src = PIECES.wn;
 $('btnNewTop').onclick = () => { audio(); if (online && online.live && !over) confirmLeave(newGame); else newGame(); };
 $('btnOnline').onclick = () => { if (online && online.live && !over) confirmLeave(findMatch); else findMatch(); };
 function confirmLeave(then){
-  $('modal').innerHTML = `<div class="card"><div class="hd"><h2>🏳️</h2><p>${T('Leave this game? It counts as resigning.')}</p></div><div class="btns"><button class="btn primary" id="lvStay">${T('Stay')}</button><button class="btn sec" id="lvGo">${T('Resign')}</button></div></div>`;
+  $('modal').classList.remove('siov'); $('modal').innerHTML = `<div class="card"><div class="hd"><h2>🏳️</h2><p>${T('Leave this game? It counts as resigning.')}</p></div><div class="btns"><button class="btn primary" id="lvStay">${T('Stay')}</button><button class="btn sec" id="lvGo">${T('Resign')}</button></div></div>`;
   $('modal').classList.add('show');
   $('lvStay').onclick = () => { $('modal').classList.remove('show'); if (over) showModal(); };
   $('lvGo').onclick = () => { $('modal').classList.remove('show'); if (online && !over){ finish(online.opp, 'by resignation'); } setTimeout(then, 50); };
@@ -5062,7 +5063,10 @@ function toast(msg, ms){
 const IS_TOUCH = matchMedia('(pointer: coarse)').matches;
 document.body.classList.toggle('touch', IS_TOUCH);
 let lastFit = '';
+function isTyping(){ const a = document.activeElement; return !!(a && (a.tagName === 'INPUT' || a.tagName === 'TEXTAREA' || a.isContentEditable)); }
 function fitBoard(){
+  /* on phones the keyboard shrinks the screen while you type: don't re-layout the game for that */
+  if (IS_TOUCH && isTyping() && lastFit) return;
   const W = window.innerWidth, H = (window.visualViewport ? window.visualViewport.height : window.innerHeight);
   const land = W > H && H < 560;
   document.body.classList.toggle('land', land);
@@ -5080,7 +5084,8 @@ function fitBoard(){
   lastFit = key;
   document.documentElement.style.setProperty('--bsize', size + 'px');
 }
-const refit = () => { fitBoard(); if (game) render(); };
+const refit = () => { if (IS_TOUCH && isTyping() && lastFit) return; fitBoard(); if (game) render(); };
+document.addEventListener('focusout', () => setTimeout(() => { if (!isTyping()){ lastFit = ''; refit(); } }, 350));
 window.addEventListener('resize', refit);
 window.addEventListener('orientationchange', () => setTimeout(refit, 250));
 if (window.visualViewport) window.visualViewport.addEventListener('resize', refit);
@@ -5889,7 +5894,7 @@ function pub(topic, obj){ try { net.client.publish(TOPIC + topic, JSON.stringify
 function sub(topic, fn){ net.routes.set(TOPIC + topic, fn); net.client.subscribe(TOPIC + topic, { qos: 1 }); }
 function unsub(topic){ if (!net) return; net.routes.delete(TOPIC + topic); try { net.client.unsubscribe(TOPIC + topic); } catch(e){} }
 function netCard(html){
-  $('modal').innerHTML = `<div class="card olcard">${html}</div>`;
+  $('modal').classList.remove('siov'); $('modal').innerHTML = `<div class="card olcard">${html}</div>`;
   $('modal').classList.add('show');
 }
 function searchCard(slow){
@@ -5920,6 +5925,7 @@ function signInCard(then, msg){
       <button class="btn primary" type="submit">${T('Sign in')}</button>
       <p class="sinote">${T('New username? Your account is made the first time you sign in.')}</p>
     </form>`);
+  $('modal').classList.add('siov');
   $('siX').onclick = () => $('modal').classList.remove('show');
   setTimeout(() => { const u = $('siUser'); if (u && !u.value) u.focus(); else if ($('siPass')) $('siPass').focus(); }, 60);
   $('siForm').onsubmit = async e => {
@@ -5966,7 +5972,7 @@ function renderSignedIn(){
 }
 function userChipMenu(){
   const u = olUser(); if (!u){ signInCard(() => $('modal').classList.remove('show')); return; }
-  $('modal').innerHTML = `<div class="card"><div class="hd"><button class="close" id="ucX">✕</button><h2>👤 ${nameHTML(u.name)}</h2><p>${T('Signed in as')} ${nameHTML(u.name)}</p></div><div class="btns"><button class="btn sec" id="ucOut">${T('Sign out')}</button></div></div>`;
+  $('modal').classList.remove('siov'); $('modal').innerHTML = `<div class="card"><div class="hd"><button class="close" id="ucX">✕</button><h2>👤 ${nameHTML(u.name)}</h2><p>${T('Signed in as')} ${nameHTML(u.name)}</p></div><div class="btns"><button class="btn sec" id="ucOut">${T('Sign out')}</button></div></div>`;
   $('modal').classList.add('show');
   $('ucX').onclick = () => $('modal').classList.remove('show');
   $('ucOut').onclick = () => { $('modal').classList.remove('show'); if (online && online.live && !over) confirmLeave(signOut); else signOut(); };
