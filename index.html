@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Illegal Chess</title><script src="https://cdn.counter.dev/script.js" data-id="eadd13d2-8a03-4828-942b-e6a529648e69" data-utcoffset="-6"></script>
+<title>Illegal Chess</title>
+<style>
 :root{
   --bg:#0f1b33; --panel:#16264a; --panel2:#0b1529; --line:#22345c;
   --text:#ffffff; --muted:#a9b6d3; --dim:#6f7fa3;
@@ -17,6 +18,7 @@ body{background:var(--bg);color:var(--text);font:14px/1.35 system-ui,-apple-syst
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 
 /* top bar */
+.xmasbar #xmasText{font-variant-numeric:tabular-nums}
 .xmasbar{height:20px;line-height:20px;text-align:center;font-size:11.5px;font-weight:800;letter-spacing:.4px;color:#fff;background:linear-gradient(90deg,#9e1b25,#c8323c 30%,#1f7a3f 70%,#155f30);white-space:nowrap;overflow:hidden}
 .top{height:44px;display:flex;align-items:center;gap:10px;padding:0 16px;background:var(--panel2);border-bottom:1px solid #050b18}
 .logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:19px;letter-spacing:-.3px}
@@ -527,7 +529,7 @@ body.tutmode .caps{visibility:hidden}
 </style>
 </head>
 <body>
-<div class="xmasbar" id="xmasBar">🎄 <span id="xmasText">Christmas Update: Dec. 4</span> 🎁</div>
+<div class="xmasbar" id="xmasBar">🎄 <span id="xmasText">Christmas Update</span> 🎁</div>
 <header class="top">
   <button class="userchip" id="userChip" title="Sign in"></button>
   <div class="logo"><span class="mark" id="logoMark"><img id="logoPawn" alt="" draggable="false"><span class="ban" id="logoBan" title="Drag me away"></span></span>Illegal<b>Chess</b></div>
@@ -3472,7 +3474,44 @@ makeWorker();
 let game, fens, hist, playerColor, orientation, level, tc, clocks, lastTick, over, selected, viewPly, token = 0, thinking = false, lowWarned;
 let tree = null, treeAt = null, treeBowling = false;
 /* 🎄 the Christmas Update switches itself on Dec. 4 */
-function xmasOn(){ return Date.now() >= new Date(2026, 11, 4).getTime(); }
+/* 🎄 the Christmas Update starts 1 hour after this file goes live on illegalchess.com.
+   The page reads the time GitHub published it (the Last-Modified header), so everyone sees the same countdown.
+   Until then (or anywhere else, like the claude.ai link) the strip just shows 1:00:00.
+   Latest possible start: midnight Nicaragua time (Dec. 5, 06:00 UTC), so a later update can't push it back. */
+const XMAS_CAP = Date.UTC(2026, 11, 5, 6, 0, 0);
+let XMAS_AT = null;
+(async () => {
+  try {
+    if (!/(^|\.)illegalchess\.com$/.test(location.hostname)) return;
+    const r = await fetch(location.href.split('#')[0], { method: 'HEAD', cache: 'no-store' });
+    const lm = Date.parse(r.headers.get('last-modified') || '');
+    if (lm) XMAS_AT = Math.min(lm + 3600 * 1000, XMAS_CAP);
+  } catch(e){}
+})();
+function xmasOn(){
+  let on = false;
+  try { on = localStorage.getItem('ic_xmas_on') === '1'; } catch(e){}
+  if (!on && (XMAS_AT != null ? Date.now() >= XMAS_AT : Date.now() >= XMAS_CAP)) on = true;
+  if (on) try { localStorage.setItem('ic_xmas_on', '1'); } catch(e){}
+  return on;
+}
+function xmasBarText(){
+  if (xmasOn()) return T('Christmas Update is here!');
+  const left = XMAS_AT == null ? 3600 : Math.max(0, Math.ceil((XMAS_AT - Date.now()) / 1000)), h = Math.floor(left / 3600), m = Math.floor(left % 3600 / 60), sec = left % 60;
+  const t = (h ? h + ':' + String(m).padStart(2, '0') : String(m)) + ':' + String(sec).padStart(2, '0');
+  return T('Christmas Update in {t}', { t });
+}
+let xmasWasOn = xmasOn();
+setInterval(() => {
+  const el = document.getElementById('xmasText'); if (el) el.textContent = xmasBarText();
+  if (!xmasWasOn && xmasOn()){
+    xmasWasOn = true;
+    /* it just started: celebrate, and let it snow right away in a bot game */
+    try { confetti(5000); } catch(e){}
+    try { toast(T('🎄 The Christmas Update is here!'), 5000); } catch(e){}
+    try { if (game && !online && !tut && !over) setWeather('snow'); } catch(e){}
+  }
+}, 1000);
 let anim = null, botBowlFrom = 1, hats = new Set(), pile = null, wtAt = null, wtSq = null, wtActive = null, ufoAt = null, weather = null, puddles = new Set(), stunned = null, peels = new Set(), bananaUnlocked = false, bananaStock = 0, tut = null, banOff = false, logoHorseUsed = false;
 
 function rollDefense(){
@@ -5227,7 +5266,7 @@ function applyLang(){
   $('btnNewTop').innerHTML = '<span class="ngfull">' + T('New Game') + '</span><span class="ngshort">' + ({es:'Nueva', fr:'Nouvelle', pt:'Novo jogo'}[LANG] || (TRX[LANG] && TRX[LANG].ng) || T('New Game')) + '</span>'; $('btnNewTop').title = T('Start a new game');
   $('btnInfo').title = T('How Illegal Chess works'); $('infoTitle').textContent = T('How Illegal Chess works');
   $('slotGun').title = T('Pistol: drag it onto one of your pieces'); $('slotRpg').title = T('RPG: drag it onto one of your pieces'); $('slotBanana').title = T('Banana peel: drag it onto a square');
-  $('btnLang').title = T('Language'); $('xmasText').textContent = T(xmasOn() ? 'Christmas Update is here!' : 'Christmas Update: Dec. 4');
+  $('btnLang').title = T('Language'); $('xmasText').textContent = xmasBarText();
   const cb = $('codebox'); if (cb){ cb.querySelector('label').textContent = T('Secret code'); cb.querySelector('.cx').textContent = T('Cancel'); }
   document.querySelector('#info .infobody').innerHTML = LANG === 'en' ? INFO_EN : (INFO_TR[LANG] || INFO_EN); document.querySelector('#info .infobody').dir = LANG === 'fa' ? 'rtl' : 'ltr';
   decorateInfo();
@@ -5886,6 +5925,7 @@ const SEARCH_DICT = {"es": {"{n} other player(s) searching": "{n} jugador(es) m�
 const CHAL_DICT = {"es": {"Challenge someone": "Desafía a alguien", "Search users…": "Buscar usuarios…", "Random opponent": "Rival al azar", "Waiting for {name} to accept…": "Esperando a que {name} acepte…", "No one called “{q}” is online right now": "No hay nadie llamado “{q}” en línea ahora", "No one else is online right now": "No hay nadie más en línea ahora", "in a game": "en una partida", "Challenge": "Desafiar", "{name} didn't answer": "{name} no respondió", "{name} declined your challenge": "{name} rechazó tu desafío", "That challenge is no longer available": "Ese desafío ya no está disponible", "{user} sent you a challenge.": "{user} te envió un desafío.", "Accept": "Aceptar", "Starting game with {name}…": "Empezando partida con {name}…"}, "fr": {"Challenge someone": "Défie quelqu'un", "Search users…": "Chercher des joueurs…", "Random opponent": "Adversaire au hasard", "Waiting for {name} to accept…": "En attente de l'acceptation de {name}…", "No one called “{q}” is online right now": "Personne appelé « {q} » n'est en ligne", "No one else is online right now": "Personne d'autre n'est en ligne", "in a game": "en partie", "Challenge": "Défier", "{name} didn't answer": "{name} n'a pas répondu", "{name} declined your challenge": "{name} a refusé ton défi", "That challenge is no longer available": "Ce défi n'est plus disponible", "{user} sent you a challenge.": "{user} t'a envoyé un défi.", "Accept": "Accepter", "Starting game with {name}…": "Partie avec {name} en cours de lancement…"}, "pt": {"Challenge someone": "Desafie alguém", "Search users…": "Buscar usuários…", "Random opponent": "Adversário aleatório", "Waiting for {name} to accept…": "Esperando {name} aceitar…", "No one called “{q}” is online right now": "Ninguém chamado “{q}” está online agora", "No one else is online right now": "Ninguém mais está online agora", "in a game": "em uma partida", "Challenge": "Desafiar", "{name} didn't answer": "{name} não respondeu", "{name} declined your challenge": "{name} recusou seu desafio", "That challenge is no longer available": "Esse desafio não está mais disponível", "{user} sent you a challenge.": "{user} te enviou um desafio.", "Accept": "Aceitar", "Starting game with {name}…": "Começando partida com {name}…"}}; for (const l in CHAL_DICT) if (DICT[l]) Object.assign(DICT[l], CHAL_DICT[l]);
 const ACCT_DICT = {"es": {"Create account": "Crear cuenta", "Create an account to play online. Pick a username, other players will see it.": "Crea una cuenta para jugar en línea. Elige un nombre de usuario, los demás jugadores lo verán.", "Already have an account?": "¿Ya tienes una cuenta?", "New here?": "¿Eres nuevo?", "That username is taken": "Ese nombre de usuario ya existe", "You already have this account. Tap Sign in below.": "Ya tienes esta cuenta. Toca Iniciar sesión abajo.", "No account with that username. Tap Create account below.": "No hay ninguna cuenta con ese usuario. Toca Crear cuenta abajo.", "Account created! Welcome, {name}": "¡Cuenta creada! Bienvenido, {name}", "Sign in": "Iniciar sesión", "Sign in to play online": "Inicia sesión para jugar en línea"}, "fr": {"Create account": "Créer un compte", "Create an account to play online. Pick a username, other players will see it.": "Crée un compte pour jouer en ligne. Choisis un pseudo, les autres joueurs le verront.", "Already have an account?": "Tu as déjà un compte ?", "New here?": "Nouveau ici ?", "That username is taken": "Ce pseudo est déjà pris", "You already have this account. Tap Sign in below.": "Tu as déjà ce compte. Touche Se connecter ci-dessous.", "No account with that username. Tap Create account below.": "Aucun compte avec ce pseudo. Touche Créer un compte ci-dessous.", "Account created! Welcome, {name}": "Compte créé ! Bienvenue, {name}", "Sign in": "Se connecter", "Sign in to play online": "Connecte-toi pour jouer en ligne"}, "pt": {"Create account": "Criar conta", "Create an account to play online. Pick a username, other players will see it.": "Crie uma conta para jogar online. Escolha um nome de usuário, os outros jogadores vão ver.", "Already have an account?": "Já tem uma conta?", "New here?": "É novo aqui?", "That username is taken": "Esse nome de usuário já existe", "You already have this account. Tap Sign in below.": "Você já tem esta conta. Toque em Entrar abaixo.", "No account with that username. Tap Create account below.": "Não há conta com esse usuário. Toque em Criar conta abaixo.", "Account created! Welcome, {name}": "Conta criada! Bem-vindo, {name}", "Sign in": "Entrar", "Sign in to play online": "Entre para jogar online"}}; for (const l in ACCT_DICT) if (DICT[l]) Object.assign(DICT[l], ACCT_DICT[l]);
 const LOB2_DICT = {"es": {"Sign in to challenge people and play online.": "Inicia sesión para desafiar a otros y jugar en línea.", "Can't reach the online servers right now. Check your internet and try again.": "No se puede conectar con los servidores en línea ahora. Revisa tu internet e inténtalo de nuevo.", "Try again": "Reintentar", "Could not reach the online servers to check this account. Try again in a moment.": "No se pudo conectar para revisar esta cuenta. Inténtalo de nuevo en un momento."}, "fr": {"Sign in to challenge people and play online.": "Connecte-toi pour défier des joueurs et jouer en ligne.", "Can't reach the online servers right now. Check your internet and try again.": "Impossible de joindre les serveurs en ligne. Vérifie ta connexion et réessaie.", "Try again": "Réessayer", "Could not reach the online servers to check this account. Try again in a moment.": "Impossible de vérifier ce compte pour le moment. Réessaie dans un instant."}, "pt": {"Sign in to challenge people and play online.": "Entre para desafiar pessoas e jogar online.", "Can't reach the online servers right now. Check your internet and try again.": "Não foi possível conectar aos servidores online agora. Verifique sua internet e tente de novo.", "Try again": "Tentar de novo", "Could not reach the online servers to check this account. Try again in a moment.": "Não foi possível verificar esta conta agora. Tente de novo em instantes."}}; for (const l in LOB2_DICT) if (DICT[l]) Object.assign(DICT[l], LOB2_DICT[l]);
+const XMAS_DICT = {"es": {"Christmas Update in {t}": "Actualización navideña en {t}", "🎄 The Christmas Update is here!": "🎄 ¡Llegó la Actualización navideña!"}, "fr": {"Christmas Update in {t}": "Mise à jour de Noël dans {t}", "🎄 The Christmas Update is here!": "🎄 La mise à jour de Noël est là !"}, "pt": {"Christmas Update in {t}": "Atualização de Natal em {t}", "🎄 The Christmas Update is here!": "🎄 A Atualização de Natal chegou!"}, "de": {"Christmas Update in {t}": "Weihnachts-Update in {t}", "🎄 The Christmas Update is here!": "🎄 Das Weihnachts-Update ist da!"}, "it": {"Christmas Update in {t}": "Aggiornamento di Natale tra {t}", "🎄 The Christmas Update is here!": "🎄 L'aggiornamento di Natale è arrivato!"}, "nl": {"Christmas Update in {t}": "Kerstupdate over {t}", "🎄 The Christmas Update is here!": "🎄 De kerstupdate is er!"}, "pl": {"Christmas Update in {t}": "Świąteczna aktualizacja za {t}", "🎄 The Christmas Update is here!": "🎄 Świąteczna aktualizacja już jest!"}, "ru": {"Christmas Update in {t}": "Рождественское обновление через {t}", "🎄 The Christmas Update is here!": "🎄 Рождественское обновление уже здесь!"}, "tr": {"Christmas Update in {t}": "Noel Güncellemesine {t}", "🎄 The Christmas Update is here!": "🎄 Noel Güncellemesi geldi!"}, "zh": {"Christmas Update in {t}": "圣诞更新倒计时 {t}", "🎄 The Christmas Update is here!": "🎄 圣诞更新来啦！"}, "ko": {"Christmas Update in {t}": "크리스마스 업데이트까지 {t}", "🎄 The Christmas Update is here!": "🎄 크리스마스 업데이트가 왔어요!"}, "cs": {"Christmas Update in {t}": "Vánoční aktualizace za {t}", "🎄 The Christmas Update is here!": "🎄 Vánoční aktualizace je tady!"}, "id": {"Christmas Update in {t}": "Pembaruan Natal dalam {t}", "🎄 The Christmas Update is here!": "🎄 Pembaruan Natal sudah tiba!"}, "lt": {"Christmas Update in {t}": "Kalėdinis atnaujinimas po {t}", "🎄 The Christmas Update is here!": "🎄 Kalėdinis atnaujinimas jau čia!"}, "bg": {"Christmas Update in {t}": "Коледна актуализация след {t}", "🎄 The Christmas Update is here!": "🎄 Коледната актуализация е тук!"}, "da": {"Christmas Update in {t}": "Juleopdatering om {t}", "🎄 The Christmas Update is here!": "🎄 Juleopdateringen er her!"}, "lv": {"Christmas Update in {t}": "Ziemassvētku atjauninājums pēc {t}", "🎄 The Christmas Update is here!": "🎄 Ziemassvētku atjauninājums ir klāt!"}, "fa": {"Christmas Update in {t}": "به‌روزرسانی کریسمس تا {t}", "🎄 The Christmas Update is here!": "🎄 به‌روزرسانی کریسمس رسید!"}, "sv": {"Christmas Update in {t}": "Juluppdatering om {t}", "🎄 The Christmas Update is here!": "🎄 Juluppdateringen är här!"}, "th": {"Christmas Update in {t}": "อัปเดตคริสต์มาสในอีก {t}", "🎄 The Christmas Update is here!": "🎄 อัปเดตคริสต์มาสมาแล้ว!"}}; for (const l in XMAS_DICT) if (DICT[l]) Object.assign(DICT[l], XMAS_DICT[l]);
 const SIGNIN2 = {"es": {"Checking…": "Comprobando…", "That username is taken (or the password is wrong)": "Ese usuario ya existe (o la contraseña es incorrecta)"}, "fr": {"Checking…": "Vérification…", "That username is taken (or the password is wrong)": "Ce pseudo est déjà pris (ou le mot de passe est faux)"}, "pt": {"Checking…": "Verificando…", "That username is taken (or the password is wrong)": "Esse usuário já existe (ou a senha está errada)"}}; for (const l in SIGNIN2) if (DICT[l]) Object.assign(DICT[l], SIGNIN2[l]);
 function loadScript(src){ return new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.head.appendChild(s); }); }
 function rid(n){ const a = 'abcdefghijkmnpqrstuvwxyz23456789'; let s = ''; for (let i = 0; i < n; i++) s += a[Math.floor(Math.random() * a.length)]; return s; }
