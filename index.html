@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Illegal Chess</title><script src="https://cdn.counter.dev/script.js" data-id="eadd13d2-8a03-4828-942b-e6a529648e69" data-utcoffset="-6"></script>
+<title>Illegal Chess</title>
 <style>
 :root{
   --bg:#0f1b33; --panel:#16264a; --panel2:#0b1529; --line:#22345c;
@@ -49,6 +49,30 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .siform input:focus{border-color:#ff8a3a}
 .sierr{min-height:16px;color:#ff6b6b;font-size:13px;font-weight:800}
 .sinote{font-size:11.5px;color:#8fa3d6;margin:0;text-align:center}
+
+.lob{padding:12px 16px 16px;display:grid;gap:10px}
+.lobbig{font-size:22px;font-weight:900;text-align:center;padding:14px 10px;border-radius:8px;color:#fff;background:linear-gradient(135deg,#ffb020 0%,#ff5e3a 55%,#ff2d87 100%);box-shadow:0 4px 0 #b8304f;text-shadow:0 1px 1px rgba(0,0,0,.35)}
+.lobsearch{display:flex;align-items:center;gap:8px;height:42px;border-radius:6px;border:2px solid #2b4170;background:#0f1830;padding:0 10px}
+.lobsearch:focus-within{border-color:#ff8a3a}
+.lobsearch input{flex:1;min-width:0;background:none;border:0;outline:none;color:#fff;font-size:16px;font-weight:700}
+.loblist{max-height:min(42vh,320px);overflow:auto;display:grid;gap:6px;align-content:start}
+.lobrow{display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:6px;background:#16244a}
+.lobdot{width:9px;height:9px;border-radius:50%;background:#3dff7a;box-shadow:0 0 6px #3dff7a;flex:none}.lobdot.busy{background:#ffb020;box-shadow:none}
+.lobname{flex:1;min-width:0;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lobbusy{font-size:12px;color:#8fa3d6;font-weight:700}
+.lobch{height:32px;padding:0 12px;border-radius:6px;font-weight:900;font-size:13.5px;color:#fff;background:#2f6bff;box-shadow:0 3px 0 #1b47b8;white-space:nowrap}
+.lobch:active{transform:translateY(2px);box-shadow:0 1px 0 #1b47b8}
+.lobempty{color:#8fa3d6;font-size:14px;font-weight:700;text-align:center;padding:16px 6px}
+.lobwait{text-align:center;padding:6px 0}.lobwait p{font-weight:800;margin:4px 0 10px}
+.lobrand{justify-self:center}
+#chalBox{position:fixed;right:14px;bottom:14px;z-index:9500;display:grid;gap:8px;max-width:min(330px,calc(100vw - 28px))}
+.chalnote{background:#16244a;border:2px solid #ffb020;border-radius:8px;padding:10px 10px 10px 12px;color:#fff;box-shadow:0 10px 30px rgba(0,0,0,.5);display:flex;align-items:center;gap:10px;animation:chin .35s cubic-bezier(.2,1.4,.4,1)}
+.chalnote.gone{opacity:0;transform:translateX(30px);transition:all .25s}
+.chalnote .chtxt{flex:1;font-size:14px;font-weight:700;line-height:1.25}
+.chalnote .chbtns{display:flex;gap:6px}
+.chalnote .chok{height:32px;padding:0 11px;border-radius:6px;font-weight:900;font-size:13px;color:#fff;background:linear-gradient(135deg,#ffb020,#ff2d87);box-shadow:0 3px 0 #b8304f;white-space:nowrap}
+.chalnote .chno{height:32px;width:32px;border-radius:6px;font-weight:900;color:#c9d6f5;background:#24396a}
+@keyframes chin{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:none}}
 .olcount{font-size:12.5px;color:#8fa3d6;margin:2px 0 0;font-weight:700}
 .olme{margin-top:6px!important;font-size:13px}.olme b{color:#ffb020}
 .silink{background:none;color:#8fa3d6;font-size:13px;font-weight:700;text-decoration:underline;height:auto;padding:2px}
@@ -4974,7 +4998,7 @@ $('codebox').addEventListener('submit', e => {
 const BUILD_ID = '1795991133';
 let justUpdated = false;
 /* update this line every publish: what changed in this version */
-const WHATS_NEW = ['🌍 YOU CAN NOW PLAY MULTIPLAYER!!!', '🎄 Christmas Update (Dec. 5): snow comes back, and a pawn can sprout into a Christmas tree whose 10 ornaments bowl'];
+const WHATS_NEW = ['🎄 Christmas Update (Dec. 5): snow comes back, and a pawn can sprout into a Christmas tree whose 10 ornaments bowl'];
 const ANN_DICT = {
   es: { 'YOU CAN NOW PLAY MULTIPLAYER!!!':'¡¡¡YA PUEDES JUGAR MULTIJUGADOR!!!', 'Tap Play Online and battle real people from anywhere.':'Toca Jugar en línea y enfréntate a personas reales de todo el mundo.', 'Later':'Luego', '🌍 YOU CAN NOW PLAY MULTIPLAYER!!!':'🌍 ¡¡¡YA PUEDES JUGAR MULTIJUGADOR!!!' },
   fr: { 'YOU CAN NOW PLAY MULTIPLAYER!!!':'TU PEUX MAINTENANT JOUER EN MULTIJOUEUR !!!', 'Tap Play Online and battle real people from anywhere.':'Touche Jouer en ligne et affronte de vrais joueurs du monde entier.', 'Later':'Plus tard', '🌍 YOU CAN NOW PLAY MULTIPLAYER!!!':'🌍 TU PEUX MAINTENANT JOUER EN MULTIJOUEUR !!!' },
@@ -4991,7 +5015,7 @@ function updatingPopup(ms){
 try {
   const seen = localStorage.getItem('ic_build');
   /* the multiplayer confetti square replaces the update square: only show the update square once that's been seen */
-  if (seen && seen !== BUILD_ID){ justUpdated = true; if (localStorage.getItem('ic_ann_mp')) updatingPopup(); }
+  if (seen && seen !== BUILD_ID){ justUpdated = true; updatingPopup(); }
   localStorage.setItem('ic_build', BUILD_ID);
 } catch(e){}
 /* 🎉 one-time multiplayer announcement, for every visitor */
@@ -5039,10 +5063,7 @@ function showMultiplayerNews(){
   confetti(6500);
   try { sound('start'); } catch(e){}
 }
-setTimeout(() => {
-  const go = () => { if (document.querySelector('.updov')) return setTimeout(go, 600); showMultiplayerNews(); };
-  go();
-}, 900);
+/* (the one-time multiplayer announcement was removed) */
 function runCode(v){
   const f = CODEMAP[codeHash(v)];
   if (f && online){ toast('Codes are off in online games'); return true; }
@@ -5862,6 +5883,7 @@ const SIGNIN_DICT = {"es": {"Sign in to play online": "Inicia sesión para jugar
 for (const l in SIGNIN_DICT) if (DICT[l]) Object.assign(DICT[l], SIGNIN_DICT[l]);
 const SIGNIN3 = {"es": {"New username? Your account is made the first time you sign in.": "¿Usuario nuevo? Tu cuenta se crea la primera vez que inicias sesión."}, "fr": {"New username? Your account is made the first time you sign in.": "Nouveau pseudo ? Ton compte est créé à ta première connexion."}, "pt": {"New username? Your account is made the first time you sign in.": "Usuário novo? Sua conta é criada na primeira vez que você entra."}}; for (const l in SIGNIN3) if (DICT[l]) Object.assign(DICT[l], SIGNIN3[l]);
 const SEARCH_DICT = {"es": {"{n} other player(s) searching": "{n} jugador(es) más buscando", "Waiting for someone else to search…": "Esperando a que alguien más busque…"}, "fr": {"{n} other player(s) searching": "{n} autre(s) joueur(s) en recherche", "Waiting for someone else to search…": "En attente d'un autre joueur…"}, "pt": {"{n} other player(s) searching": "{n} outro(s) jogador(es) procurando", "Waiting for someone else to search…": "Esperando outra pessoa procurar…"}}; for (const l in SEARCH_DICT) if (DICT[l]) Object.assign(DICT[l], SEARCH_DICT[l]);
+const CHAL_DICT = {"es": {"Challenge someone": "Desafía a alguien", "Search users…": "Buscar usuarios…", "Random opponent": "Rival al azar", "Waiting for {name} to accept…": "Esperando a que {name} acepte…", "No one called “{q}” is online right now": "No hay nadie llamado “{q}” en línea ahora", "No one else is online right now": "No hay nadie más en línea ahora", "in a game": "en una partida", "Challenge": "Desafiar", "{name} didn't answer": "{name} no respondió", "{name} declined your challenge": "{name} rechazó tu desafío", "That challenge is no longer available": "Ese desafío ya no está disponible", "{user} sent you a challenge.": "{user} te envió un desafío.", "Accept": "Aceptar", "Starting game with {name}…": "Empezando partida con {name}…"}, "fr": {"Challenge someone": "Défie quelqu'un", "Search users…": "Chercher des joueurs…", "Random opponent": "Adversaire au hasard", "Waiting for {name} to accept…": "En attente de l'acceptation de {name}…", "No one called “{q}” is online right now": "Personne appelé « {q} » n'est en ligne", "No one else is online right now": "Personne d'autre n'est en ligne", "in a game": "en partie", "Challenge": "Défier", "{name} didn't answer": "{name} n'a pas répondu", "{name} declined your challenge": "{name} a refusé ton défi", "That challenge is no longer available": "Ce défi n'est plus disponible", "{user} sent you a challenge.": "{user} t'a envoyé un défi.", "Accept": "Accepter", "Starting game with {name}…": "Partie avec {name} en cours de lancement…"}, "pt": {"Challenge someone": "Desafie alguém", "Search users…": "Buscar usuários…", "Random opponent": "Adversário aleatório", "Waiting for {name} to accept…": "Esperando {name} aceitar…", "No one called “{q}” is online right now": "Ninguém chamado “{q}” está online agora", "No one else is online right now": "Ninguém mais está online agora", "in a game": "em uma partida", "Challenge": "Desafiar", "{name} didn't answer": "{name} não respondeu", "{name} declined your challenge": "{name} recusou seu desafio", "That challenge is no longer available": "Esse desafio não está mais disponível", "{user} sent you a challenge.": "{user} te enviou um desafio.", "Accept": "Aceitar", "Starting game with {name}…": "Começando partida com {name}…"}}; for (const l in CHAL_DICT) if (DICT[l]) Object.assign(DICT[l], CHAL_DICT[l]);
 const SIGNIN2 = {"es": {"Checking…": "Comprobando…", "That username is taken (or the password is wrong)": "Ese usuario ya existe (o la contraseña es incorrecta)"}, "fr": {"Checking…": "Vérification…", "That username is taken (or the password is wrong)": "Ce pseudo est déjà pris (ou le mot de passe est faux)"}, "pt": {"Checking…": "Verificando…", "That username is taken (or the password is wrong)": "Esse usuário já existe (ou a senha está errada)"}}; for (const l in SIGNIN2) if (DICT[l]) Object.assign(DICT[l], SIGNIN2[l]);
 function loadScript(src){ return new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.head.appendChild(s); }); }
 function rid(n){ const a = 'abcdefghijkmnpqrstuvwxyz23456789'; let s = ''; for (let i = 0; i < n; i++) s += a[Math.floor(Math.random() * a.length)]; return s; }
@@ -5920,7 +5942,7 @@ function searchCard(slow){
     <div class="olspin">${slow ? '😴' : '<i></i><i></i><i></i>'}</div>${slow ? '' : `<p class="olcount" id="olCount">${T('Waiting for someone else to search…')}</p>`}
     <div class="btns">${slow ? `<button class="btn primary" id="olWait">${T('Keep waiting')}</button><button class="btn sec" id="olBot">${T('Play the bot')}</button>` : `<button class="btn sec" id="olCancel">${T('Cancel')}</button><button class="silink" id="olOut">${T('Sign out')}</button>`}</div>`);
   if (slow){ $('olWait').onclick = () => { searchCard(false); netSearch && (netSearch.slowT = setTimeout(() => searchCard(true), 60000)); }; $('olBot').onclick = () => { cancelSearch(); newGame(); }; }
-  else { $('olCancel').onclick = () => { cancelSearch(); $('modal').classList.remove('show'); }; $('olOut').onclick = () => { cancelSearch(); signOut(); $('modal').classList.remove('show'); }; }
+  else { $('olCancel').onclick = () => { cancelSearch(); openLobby(); }; $('olOut').onclick = () => { cancelSearch(); signOut(); $('modal').classList.remove('show'); }; }
 }
 function randName(){ return T('Player') + ' ' + (1000 + Math.floor(Math.random() * 9000)); }
 function esc(t){ return String(t == null ? '' : t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
@@ -5966,6 +5988,7 @@ function signInCard(then, msg){
     const accts = olAccounts(); accts[key] = { name: shown, h, t: Date.now() };
     try { localStorage.setItem('ic_accounts', JSON.stringify(accts)); localStorage.setItem('ic_user', JSON.stringify({ name: shown })); localStorage.setItem('ic_last_user', shown); } catch(x){}
     renderSignedIn();
+    startPresence();
     then && then();
   };
 }
@@ -5995,9 +6018,10 @@ function userChipMenu(){
   $('ucOut').onclick = () => { $('modal').classList.remove('show'); if (online && online.live && !over) confirmLeave(signOut); else signOut(); };
 }
 setTimeout(() => { renderSignedIn(); const c = $('userChip'); if (c) c.onclick = userChipMenu; }, 0);
-async function findMatch(){
+function findMatch(){ openLobby(); }
+async function quickMatch(){
   audio();
-  if (!olUser()){ signInCard(findMatch); return; }
+  if (!olUser()){ signInCard(openLobby); return; }
   if (online) netLeave(true);
   if (netSearch) return;
   netCard(`<div class="hd"><h2>🌍 ${T('Play Online')}</h2><p>${T('Connecting…')}</p></div><div class="olspin"><i></i><i></i><i></i></div>`);
@@ -6025,6 +6049,7 @@ function onLobby(d){
 }
 function onDirect(d){
   if (!d || !d.type) return;
+  if (d.type.indexOf('chal') === 0) return onChallengeMsg(d);
   const s = netSearch;
   if (d.type === 'match'){
     if (!s || s.pending || s.waitGo) return;
@@ -6119,6 +6144,133 @@ function netApply(d){
   if (d.clocks && d.clocks[online.opp] != null) clocks[online.opp] = d.clocks[online.opp];
   lastTick = performance.now(); updateClocks(); renderControls();
 }
+
+/* ---------- ⚔️ online lobby: see who's online, search them, challenge them ---------- */
+let presence = { users: {}, timer: null, on: false }, outChal = null, inChals = {};
+function presenceMsg(d){
+  if (!d || d.type !== 'here' || !net || d.id === net.id || !d.name) return;
+  presence.users[d.id] = { id: d.id, name: String(d.name).slice(0, 16), busy: !!d.busy, t: Date.now() };
+  if (document.getElementById('lobList')) renderLobbyList();
+}
+function amBusy(){ return !!(online && online.live && !over); }
+function sayHere(){ const u = olUser(); if (!u || !netUp()) return; pub('online', { type: 'here', id: net.id, name: u.name, busy: amBusy(), t: Date.now() }); }
+async function startPresence(){
+  if (!olUser()) return;
+  try { await netInit(); } catch(e){ return; }
+  if (!presence.on){ presence.on = true; sub('online', presenceMsg); }
+  sayHere();
+  clearInterval(presence.timer); presence.timer = setInterval(() => { if (!olUser()){ clearInterval(presence.timer); presence.on = false; unsub('online'); return; } sayHere(); }, 8000);
+}
+function onlineUsers(){
+  const now = Date.now(), me = (olUser() || {}).name, byName = {};
+  for (const u of Object.values(presence.users)){
+    if (now - u.t > 22000 || !u.name || (me && u.name.toLowerCase() === me.toLowerCase())) continue;
+    const k = u.name.toLowerCase(); if (!byName[k] || byName[k].t < u.t) byName[k] = u;
+  }
+  return Object.values(byName).sort((a, b) => (a.busy - b.busy) || a.name.localeCompare(b.name));
+}
+async function openLobby(){
+  audio();
+  if (!olUser()){ signInCard(openLobby); return; }
+  if (online && online.live && !over){ confirmLeave(openLobby); return; }
+  if (netSearch) stopSearch();
+  const me = olUser();
+  netCard(`<div class="hd"><button class="close" id="lobX">✕</button><h2>🌍 ${T('Play Online')}</h2><p class="olme">${T('Signed in as')} <b>${nameHTML(me.name)}</b></p></div>
+    <div class="lob">
+      <div class="lobbig">⚔️ ${T('Challenge someone')}</div>
+      <div class="lobsearch"><span>🔍</span><input id="lobQ" placeholder="${esc(T('Search users…'))}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="16"></div>
+      <div class="loblist" id="lobList"><div class="lobempty">${T('Connecting…')}</div></div>
+      <button class="btn sec lobrand" id="lobRand">🎲 ${T('Random opponent')}</button>
+    </div>`);
+  $('modal').classList.add('siov');
+  $('lobX').onclick = closeLobby;
+  $('lobRand').onclick = () => { closeLobby(true); quickMatch(); };
+  $('lobQ').oninput = renderLobbyList;
+  try { await startPresence(); } catch(e){}
+  if (!document.getElementById('lobList')) return;
+  if (!netUp()){ $('lobList').innerHTML = `<div class="lobempty">${T('Could not connect. Check your internet and try again.')}</div>`; return; }
+  renderLobbyList();
+  clearInterval(presence.lobT); presence.lobT = setInterval(() => { if (!document.getElementById('lobList')) return clearInterval(presence.lobT); renderLobbyList(); }, 2000);
+}
+function closeLobby(keep){ clearInterval(presence.lobT); if (outChal) cancelChallenge(true); if (!keep) $('modal').classList.remove('show'); }
+function renderLobbyList(){
+  const el = document.getElementById('lobList'); if (!el) return;
+  if (outChal){
+    el.innerHTML = `<div class="lobwait"><div class="olspin"><i></i><i></i><i></i></div><p>${T('Waiting for {name} to accept…', { name: nameHTML(outChal.name) })}</p><button class="btn sec" id="chCancel">${T('Cancel')}</button></div>`;
+    $('chCancel').onclick = () => { cancelChallenge(); renderLobbyList(); };
+    return;
+  }
+  const q = (($('lobQ') || {}).value || '').trim().toLowerCase();
+  const all = onlineUsers(), list = q ? all.filter(u => u.name.toLowerCase().includes(q)) : all;
+  if (!list.length){
+    el.innerHTML = `<div class="lobempty">${q ? T('No one called “{q}” is online right now', { q: esc(q) }) : T('No one else is online right now')}</div>`;
+    return;
+  }
+  el.innerHTML = list.slice(0, 50).map(u => `<div class="lobrow"><span class="lobdot${u.busy ? ' busy' : ''}"></span><span class="lobname">${nameHTML(u.name)}</span>${u.busy ? `<span class="lobbusy">${T('in a game')}</span>` : `<button class="lobch" data-id="${esc(u.id)}">⚔️ ${T('Challenge')}</button>`}</div>`).join('');
+  el.querySelectorAll('.lobch').forEach(b => b.onclick = () => sendChallenge(b.dataset.id));
+}
+function sendChallenge(id){
+  const u = presence.users[id], me = olUser(); if (!u || !me) return;
+  const cid = rid(10), hostColor = Math.random() < .5 ? 'w' : 'b', ctc = TIMES[pref.time].s || 600;
+  outChal = { to: id, name: u.name, cid, hostColor, tc: ctc };
+  pub('u/' + id, { type: 'chal', from: net.id, name: me.name, cid, hostColor, tc: ctc });
+  renderLobbyList(); sound('click');
+  outChal.timer = setTimeout(() => { if (outChal && outChal.cid === cid){ const n = outChal.name; cancelChallenge(); toast(T("{name} didn't answer", { name: n })); renderLobbyList(); } }, 30000);
+}
+function cancelChallenge(silent){
+  if (!outChal) return;
+  clearTimeout(outChal.timer);
+  pub('u/' + outChal.to, { type: 'chalcancel', from: net.id, cid: outChal.cid });
+  outChal = null;
+}
+function onChallengeMsg(d){
+  if (d.type === 'chal'){
+    if (!olUser() || amBusy() || inChals[d.cid]) return;
+    inChals[d.cid] = d; showChallengeNote(d); return;
+  }
+  if (d.type === 'chalcancel'){ dropChallengeNote(d.cid); return; }
+  if (d.type === 'chalno'){
+    if (outChal && outChal.cid === d.cid){ const n = outChal.name; clearTimeout(outChal.timer); outChal = null; toast(T('{name} declined your challenge', { name: n })); renderLobbyList(); }
+    return;
+  }
+  if (d.type === 'chalok'){
+    if (outChal && outChal.cid === d.cid && outChal.to === d.from && !amBusy()){
+      const c = outChal; clearTimeout(c.timer); outChal = null; clearInterval(presence.lobT);
+      pub('u/' + d.from, { type: 'chalgo', from: net.id, cid: c.cid });
+      startOnline(c.cid, c.hostColor, c.tc, d.name || c.name, olUser().name, d.from);
+    } else pub('u/' + d.from, { type: 'chalgone', from: net.id, cid: d.cid });
+    return;
+  }
+  if (d.type === 'chalgo'){
+    const c = inChals[d.cid]; if (!c || !c.accepted) return;
+    delete inChals[d.cid]; clearInterval(presence.lobT); if (netSearch) stopSearch(); if (outChal) cancelChallenge(true);
+    startOnline(c.cid, c.hostColor === 'w' ? 'b' : 'w', c.tc || 600, c.name, olUser().name, c.from);
+    return;
+  }
+  if (d.type === 'chalgone'){ const c = inChals[d.cid]; if (c){ delete inChals[d.cid]; toast(T('That challenge is no longer available')); } }
+}
+function showChallengeNote(d){
+  let box = document.getElementById('chalBox'); if (!box){ box = document.createElement('div'); box.id = 'chalBox'; document.body.appendChild(box); }
+  const n = document.createElement('div'); n.className = 'chalnote'; n.dataset.cid = d.cid;
+  n.innerHTML = `<div class="chtxt">⚔️ ${T('{user} sent you a challenge.', { user: '<b>' + nameHTML(d.name) + '</b>' })}</div><div class="chbtns"><button class="chok">✓ ${T('Accept')}</button><button class="chno">✕</button></div>`;
+  box.appendChild(n); sound('start');
+  n.querySelector('.chok').onclick = () => {
+    const c = inChals[d.cid]; if (!c) return dropChallengeNote(d.cid);
+    if (online && online.live && !over){ confirmLeave(() => acceptChal(c)); return; }
+    acceptChal(c);
+  };
+  n.querySelector('.chno').onclick = () => { pub('u/' + d.from, { type: 'chalno', from: net.id, cid: d.cid }); delete inChals[d.cid]; dropChallengeNote(d.cid); };
+  setTimeout(() => { if (inChals[d.cid] && !inChals[d.cid].accepted){ delete inChals[d.cid]; } dropChallengeNote(d.cid); }, 30000);
+}
+function acceptChal(c){
+  c.accepted = true; dropChallengeNote(c.cid);
+  pub('u/' + c.from, { type: 'chalok', from: net.id, cid: c.cid, name: olUser().name });
+  netCard(`<div class="hd"><h2>⚔️</h2><p>${T('Starting game with {name}…', { name: nameHTML(c.name) })}</p></div><div class="olspin"><i></i><i></i><i></i></div>`);
+  setTimeout(() => { if (inChals[c.cid]){ delete inChals[c.cid]; if (!online) { $('modal').classList.remove('show'); toast(T('That challenge is no longer available')); } } }, 8000);
+}
+function dropChallengeNote(cid){ const n = document.querySelector(`.chalnote[data-cid="${cid}"]`); if (n){ n.classList.add('gone'); setTimeout(() => n.remove(), 300); } }
+/* signed-in players stay reachable for challenges */
+setTimeout(() => { if (olUser()) startPresence(); }, 1500);
 function netResult(winner, reason){
   if (!online || online.remote) return;
   if (reason === 'Your opponent left') return;
