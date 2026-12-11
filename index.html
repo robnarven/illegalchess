@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Illegal Chess</title><script src="https://cdn.counter.dev/script.js" data-id="eadd13d2-8a03-4828-942b-e6a529648e69" data-utcoffset="-6"></script>
+<title>Illegal Chess</title>
 <style>
 :root{
   --bg:#0f1b33; --panel:#16264a; --panel2:#0b1529; --line:#22345c;
@@ -19,7 +19,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 
 /* top bar */
 .xmasbar #xmasText{font-variant-numeric:tabular-nums}
-.xmasbar{height:20px;line-height:20px;text-align:center;font-size:11.5px;font-weight:800;letter-spacing:.4px;color:#fff;background:linear-gradient(90deg,#9e1b25,#c8323c 30%,#1f7a3f 70%,#155f30);white-space:nowrap;overflow:hidden}
+.xmasbar{height:20px;line-height:20px;text-align:center;font-size:11.5px;font-weight:800;letter-spacing:.4px;color:#fff;background:linear-gradient(90deg,#1b2350,#3a3f8f 30%,#4f7fb8 70%,#9fc4e8);text-shadow:0 1px 2px rgba(0,0,0,.6);white-space:nowrap;overflow:hidden}
 .top{height:44px;display:flex;align-items:center;gap:10px;padding:0 16px;background:var(--panel2);border-bottom:1px solid #050b18}
 .logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:19px;letter-spacing:-.3px}
 .logo .mark{width:28px;height:28px;position:relative}
@@ -48,6 +48,8 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .siform label{display:grid;gap:5px;font-size:13px;font-weight:800;color:#c9d6f5}
 .siform input{height:42px;border-radius:6px;border:2px solid #2b4170;background:#0f1830;color:#fff;font-size:16px;font-weight:700;padding:0 12px;outline:none}
 .siform input:focus{border-color:#ff8a3a}
+.reccode{margin:6px 16px 4px;padding:14px 10px;border-radius:8px;background:#0f1830;border:2px dashed #ffb020;color:#ffd23f;font:900 26px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:2px;text-align:center;user-select:all}
+.siopt{font-weight:600;color:#8fa3d6;font-size:12px}
 .sierr{min-height:16px;color:#ff6b6b;font-size:13px;font-weight:800}
 .sinote{font-size:11.5px;color:#8fa3d6;margin:0;text-align:center}
 
@@ -91,6 +93,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 @media (max-width:1150px) and (min-width:901px){.userchip{font-size:13.5px;padding:0 9px 0 6px;margin-right:8px;max-width:190px}.userchip .ucav{width:20px;height:20px;font-size:11px}.top .quest{display:none}}
 @media (max-width:420px){.userchip{font-size:14px;padding:0 10px 0 7px;height:32px;margin-right:6px}.userchip .ucav{width:20px;height:20px;font-size:11px}}
 .ownertag{color:#ffd23f;font-weight:900;letter-spacing:.3px;text-shadow:0 0 6px rgba(255,200,40,.55),0 1px 0 #7a5400;background:linear-gradient(180deg,#fff3a8,#ffcc1a 55%,#d99a00);-webkit-background-clip:text;background-clip:text;color:transparent}
+.modtag{color:#5fe0ff;font-weight:900;letter-spacing:.3px;text-shadow:0 0 6px rgba(60,200,255,.55),0 1px 0 #064a63}
 .confetti{position:fixed;inset:0;width:100vw;height:100vh;z-index:10001;pointer-events:none}
 .annov{position:fixed;inset:0;z-index:10000;background:rgba(8,14,30,.78);backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;animation:fadein .2s ease-out;padding:16px}
 .annbox{background:linear-gradient(160deg,#1b2d5c,#121c38);border:3px solid #ffb020;border-radius:12px;padding:26px 26px 22px;max-width:420px;width:100%;text-align:center;color:#fff;box-shadow:0 0 0 4px rgba(255,45,135,.35),0 24px 70px rgba(0,0,0,.6);animation:annpop .5s cubic-bezier(.2,1.6,.4,1)}
@@ -291,6 +294,11 @@ body.land #barBot{grid-column:2;grid-row:4}
 .infohd h2{font-size:19px;font-weight:800}
 .infox{font-size:26px;line-height:1;color:var(--muted);width:32px;height:32px;border-radius:6px}
 .infox:hover{background:#24396a;color:#fff}
+.infocode{display:flex;gap:8px;align-items:center;padding:10px 18px;background:#0f1d3a;border-bottom:1px solid #22345c}
+.infocode span{font-weight:800;font-size:14px;color:#cfe2ff;white-space:nowrap}
+.infocode input{flex:1;min-width:0;height:34px;border-radius:7px;border:1px solid #33497a;background:#0b1529;color:#fff;font:600 16px/1 system-ui,sans-serif;padding:0 10px;-webkit-user-select:text;user-select:text}
+.infocode input:focus{outline:2px solid #3f8cff;border-color:#3f8cff}
+.infocode button{height:34px;padding:0 14px;border-radius:7px;background:#3f8cff;color:#fff;font-weight:800;font-size:14px}
 .infobody{overflow:auto;padding:6px 18px 18px;-webkit-user-select:text;user-select:text}
 .infobody .lead{color:var(--muted);margin:10px 0 6px;font-size:14px}
 .infobody section{display:flex;gap:14px;padding:14px 0;border-top:1px solid #22345c}
@@ -365,7 +373,8 @@ body.dragging,body.dragging *{cursor:grabbing!important}
 .card{width:min(320px,86%);background:var(--panel);border-radius:10px;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.6);text-align:center;animation:pop .22s ease-out}
 @keyframes pop{from{transform:scale(.85);opacity:0}}
 .updov{position:fixed;inset:0;z-index:9999;background:rgba(8,14,30,.82);backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;animation:fadein .2s ease-out}
-.updov .ubox{background:var(--panel);border:1px solid #3f8cff;border-radius:12px;padding:22px 28px;display:flex;flex-direction:column;align-items:center;gap:14px;box-shadow:0 20px 60px rgba(0,0,0,.6);animation:pop .2s ease-out;color:#fff;font-weight:800;font-size:18px;text-align:center}
+.updov .ufx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.updov .ubox{position:relative;z-index:1;background:var(--panel);border:1px solid #3f8cff;border-radius:12px;padding:22px 28px;display:flex;flex-direction:column;align-items:center;gap:14px;box-shadow:0 20px 60px rgba(0,0,0,.6);animation:pop .2s ease-out;color:#fff;font-weight:800;font-size:18px;text-align:center}
 .updov .unew{font-size:14px;font-weight:600;color:#c9d3ea;text-align:left;border-top:1px solid #2b4170;padding-top:10px;max-width:300px}
 .updov .unew b{color:#7fb2ff;font-size:13px;text-transform:uppercase;letter-spacing:.5px}
 .updov .unew ul{margin:6px 0 0;padding-left:18px}
@@ -393,6 +402,21 @@ body.touch .langbtn{height:32px;padding:0 7px;font-size:15px}
 body.touch #langCode{display:none}
 @media (max-width:420px){.newbtn{padding:0 10px;font-size:13px;white-space:nowrap}.langwrap{margin-left:0}}
 .wxlayer{position:absolute;inset:0;pointer-events:none;z-index:8;overflow:hidden}
+body.stormy #wxLayer .stormshade{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,rgba(20,26,45,.42),rgba(10,14,28,.22) 70%);pointer-events:none}
+.lflash{position:fixed;inset:0;background:#eef6ff;pointer-events:none;z-index:9300;mix-blend-mode:screen}
+.bolt{position:fixed;left:0;top:0;pointer-events:none;z-index:9310;filter:drop-shadow(0 0 8px #9ff3ff)}
+.spark{position:fixed;width:5px;height:5px;border-radius:50%;pointer-events:none;z-index:9320;box-shadow:0 0 8px #9ff3ff}
+#board .pc.zapP{filter:drop-shadow(0 0 5px #6fe3ff) drop-shadow(0 0 2px #c9f6ff);animation:zapglow 1.4s ease-in-out infinite}
+#board .pc.zapC{filter:drop-shadow(0 0 6px #ffe066) drop-shadow(0 0 2px #fff4b8);animation:zapglow 1.8s ease-in-out infinite}
+@keyframes zapglow{0%,100%{filter:drop-shadow(0 0 4px #6fe3ff)}50%{filter:drop-shadow(0 0 9px #b8f4ff) brightness(1.15)}}
+.zapbadge{position:absolute;right:2%;top:1%;font-size:clamp(9px,1.6vw,14px);font-weight:900;color:#fff36b;text-shadow:0 0 4px #000,0 0 6px #3ad8ff;pointer-events:none;z-index:5}
+.bflake{position:absolute;right:-8px;border-radius:50%;background:#fff;box-shadow:0 0 3px rgba(255,255,255,.8)}
+.wstreak.bliz{height:2px;background:linear-gradient(90deg,rgba(220,232,255,0),rgba(235,242,255,.55) 45%,rgba(255,255,255,.7) 70%,rgba(220,232,255,0))}
+body.blizzardy #wxLayer{background:rgba(220,230,245,.12)}
+.pc.blowaway{pointer-events:none;background-size:100% 100%;background-repeat:no-repeat}
+.fbflash{position:fixed;inset:0;background:#fff;z-index:9400;pointer-events:none}
+#board .pc.blinded{opacity:0!important}
+.qhard{font-size:10px;font-weight:900;color:#fff;background:#d62b5a;border-radius:4px;padding:1px 5px;margin-right:5px;letter-spacing:.5px}
 .fogbank{position:absolute;left:-60%;width:220%;height:34%;background:radial-gradient(ellipse at 30% 50%,rgba(225,232,245,.9),rgba(225,232,245,0) 60%),radial-gradient(ellipse at 70% 50%,rgba(215,224,240,.8),rgba(215,224,240,0) 55%);filter:blur(6px);animation:fogdrift linear infinite alternate}
 @keyframes fogdrift{from{transform:translateX(-12%)}to{transform:translateX(18%)}}
 .wstreak{position:absolute;right:-40%;height:2px;border-radius:2px;background:linear-gradient(90deg,rgba(140,170,220,0),rgba(140,175,230,.3) 40%,rgba(235,242,255,.38) 70%,rgba(140,170,220,0));animation:wblow linear infinite}
@@ -529,7 +553,7 @@ body.tutmode .caps{visibility:hidden}
 </style>
 </head>
 <body>
-<div class="xmasbar" id="xmasBar">🎄 <span id="xmasText">Christmas Update</span> 🎁</div>
+<div class="xmasbar" id="xmasBar">⛈️ <span id="xmasText">Weather Update is here!</span> 🌨️</div>
 <header class="top">
   <button class="userchip" id="userChip" title="Sign in"></button>
   <div class="logo"><span class="mark" id="logoMark"><img id="logoPawn" alt="" draggable="false"><span class="ban" id="logoBan" title="Drag me away"></span></span>Illegal<b>Chess</b></div>
@@ -541,6 +565,7 @@ body.tutmode .caps{visibility:hidden}
     <div class="slot wide" id="slotRpg" title="RPG: drag it onto one of your pieces"><svg viewBox="0 0 60 24" xmlns="http://www.w3.org/2000/svg"><g stroke="#000" stroke-width="1.4" stroke-linejoin="round"><path d="M44 7 L57 12 L44 17 Z" fill="#3b4232"/><rect x="40" y="8.5" width="5" height="7" fill="#262a21"/><rect x="3" y="8" width="38" height="8" rx="1.5" fill="#161616"/><rect x="1" y="7" width="5" height="10" rx="1" fill="#0c0c0c"/><rect x="15" y="4.5" width="6" height="3.5" fill="#222"/><path d="M19 16 h5 l-1 6 h-4z" fill="#111"/><path d="M27 16 h4 l-1 5 h-3z" fill="#111"/><path d="M8 10.2 h30" stroke="#333" stroke-width=".9"/></g></svg><span class="cnt" id="rpgCnt">1</span></div>
     <div class="ammo" id="rocketBox"></div>
     <button class="shootbtn fire" id="btnFire" title="Fire rocket (R)">Fire <kbd>R</kbd></button>
+    <div class="slot" id="slotFlash" title="Flashbang: tap it to blind the bot"><svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><g stroke="#1b1f27" stroke-width="1.6" stroke-linejoin="round"><rect x="11" y="13" width="18" height="22" rx="4" fill="#5d6b7a"/><rect x="11" y="18" width="18" height="3" fill="#3d4753"/><rect x="11" y="27" width="18" height="3" fill="#3d4753"/><rect x="15" y="7" width="10" height="7" rx="1.5" fill="#8a96a3"/><path d="M25 9 L33 6 L33 10 L25 12 Z" fill="#c9a227"/><circle cx="31" cy="4.5" r="2.6" fill="none" stroke="#c9a227" stroke-width="1.8"/></g><path d="M20 22 l-3 5 h3 l-2 5 5-7 h-3 l2-3z" fill="#ffe066"/></svg><span class="cnt" id="flashCnt">0</span></div>
     <div class="slot" id="slotBanana" title="Banana peel: drag it onto a square"><svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><g stroke="#5a3d00" stroke-width="1.6" stroke-linejoin="round"><path d="M20 21C13 21 6 26 3 34C9 32 15 29 19 25Z" fill="#f2c81f"/><path d="M20 21C27 21 34 26 37 34C31 32 25 29 21 25Z" fill="#f2c81f"/><path d="M20 23C17 28 17 33 20 38C23 33 23 28 20 23Z" fill="#e8bb12"/><path d="M15 25C14 18 16 10 20 5C24 10 26 18 25 25Z" fill="#ffe14d"/><path d="M18.6 6L19.4 2.5L21.4 3L21.2 6.5Z" fill="#6b4a10"/><path d="M17 23C17 17 18 12 20 8" fill="none" stroke="#fff6b8" stroke-width="1.2"/></g></svg><span class="cnt" id="bananaCnt">0</span></div>
   </div>
   <div class="quest" id="quest" title="Complete quests to earn weapons and ammo"></div>
@@ -570,6 +595,7 @@ body.tutmode .caps{visibility:hidden}
 <div id="info" class="info" role="dialog" aria-modal="true" aria-labelledby="infoTitle">
   <div class="infocard">
     <div class="infohd"><h2 id="infoTitle">How Illegal Chess works</h2><button class="infox" id="infoClose" aria-label="Close">&times;</button></div>
+    <form class="infocode" id="infoCode" autocomplete="off"><span id="infoCodeLbl">🔑 Secret code</span><input id="infoCodeIn" type="text" placeholder="Code" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-label="Secret code"><button type="submit" id="infoCodeGo">Go</button></form>
     <div class="infobody">
       <p class="lead">Normal chess rules, plus the illegal stuff below. You play against the bot, and it knows (and uses) every rule here too. You can open this again any time with the <b>i</b> button.<br><button class="tutlink" id="infoTut">Play the tutorial</button></p>
 
@@ -645,6 +671,9 @@ body.tutmode .caps{visibility:hidden}
         <li>The <b>🌐</b> button changes the language.</li>
         <li>Very rarely (1% of games), a 🛸 <b>UFO</b> flies in and abducts a random piece. <b>Any</b> piece. If it takes a king… the UFO wins.</li>
         <li><b>Weather</b> comes every 1 or 2 rounds (other rounds are ☀️ <b>Clear</b>): 🌬️ <b>Windy</b> (pieces lean a tiny bit left in the wind), 🌫️ <b>Foggy</b>, or 🌧️ <b>Rainy</b> (raindrops fall and some leave <b>puddles</b>; a piece landing in a puddle has a 10% chance to slip and pop right back up).</li>
+        <li>⛈️ <b>Thunderstorm</b>: heavy rain and, now and then, <b>lightning</b>. A struck <b>pawn</b> gets an <b>electric bowl</b> (double-tap it): it knocks out the piece it hits plus up to 2 enemy pieces next to it. Any other struck piece (not a king), yours or the bot's, gets <b>2 lives</b>: the first time it's taken it survives and zaps the attacker instead.</li>
+        <li>🌨️ <b>Blizzard</b>: fog, strong gusts and lots of snow. Once in a while a gust <b>blows a piece right off the screen</b>, yours or the bot's (1% chance it's a king!).</li>
+        <li>💥 <b>Flashbang</b>: earned from <b>HARD</b> quests. Tap it on your turn: a white flash blinds the bot for its next 2 moves, so it plays at random. Online, your opponent can't see your pieces for 2 moves.</li>
         <li class="d"><b>R</b> fires the RPG rocket and <b>S</b> shoots the pistol, at wherever your mouse is pointing.</li>
         <li class="d"><b>F</b> flips the board (turns it around so you see it from the other side).</li>
         <li class="d"><b>← →</b> step through the game's moves, <b>New Game</b> restarts.</li>
@@ -1607,7 +1636,7 @@ info:`<p class="lead">Normální šachová pravidla plus nelegální věci níž
 <li>Pole <b>Kód</b> nahoře je na tajné kódy. Jaké, neprozradíme.</li>
 <li>Tlačítko <b>🌐</b> mění jazyk.</li>
 <li>Velmi vzácně (v 1 % partií) přiletí 🛸 <b>UFO</b> a odnese náhodnou figurku. <b>Jakoukoli</b> figurku. Když odnese krále… vyhraje UFO.</li>
-<li><b>Počasí</b> přichází každé 1–2 kola (ostatní jsou ☀️ <b>Jasno</b>): 🌬️ <b>Větrno</b> (figurky se ve větru trochu naklání doleva), 🌫️ <b>Mlha</b> nebo 🌧️ <b>Deštivo</b> (padají kapky a některé nechají <b>louže</b>; figurka, která skončí v louži, má 10% šanci, že uklouzne a hned vstane).</li>
+<li><b>Počasí</b> přichází každé 1–2 kola (ostatní jsou ☀️ <b>Jasno</b>): 🌬️ <b>Větrno</b> (figurky se ve větru trochu naklání doleva), 🌫️ <b>Mlha</b> nebo 🌧️ <b>Deštivo</b> (padají kapky a některé nechají <b>louže</b>; figurka, která skončí v louži, má 10% šanci, že uklouzne a hned vstane).</li><li>⛈️ <b>Bouřka</b>: silný déšť a občas <b>blesk</b>. Zasažený <b>pěšec</b> dostane <b>elektrický koulení</b> (poklepej na něj dvakrát): vyřadí figurku, kterou trefí, a až 2 nepřátelské figurky vedle ní. Jiná zasažená figurka (ne král) dostane <b>2 životy</b>: když ji poprvé vezmou, přežije a útočníka zasáhne proud.</li><li>🌨️ <b>Vánice</b>: mlha, silné poryvy a spousta sněhu. Občas poryv <b>odfoukne figurku pryč z obrazovky</b>, tvoji nebo botovu (1% šance, že je to král!).</li><li>💥 <b>Oslepující granát</b>: získáš ho za <b>TĚŽKÉ</b> úkoly. Klepni na něj ve svém tahu: bílý záblesk oslepí bota na jeho 2 další tahy.</li>
 <li class="d"><b>R</b> vypálí raketu RPG a <b>S</b> vystřelí z pistole, tam kam míří myš.</li>
 <li class="d"><b>F</b> otočí šachovnici (pohled z druhé strany).</li>
 <li class="d"><b>← →</b> procházejí tahy partie, <b>Nová hra</b> začne znovu.</li>
@@ -1685,7 +1714,7 @@ info:`<p class="lead">Normale Schachregeln plus die illegalen Sachen unten. Du s
 <li>Das <b>Code</b>-Feld oben ist für Geheimcodes. Welche, verraten wir nicht.</li>
 <li>Der <b>🌐</b>-Knopf ändert die Sprache.</li>
 <li>Ganz selten (in 1% der Partien) kommt ein 🛸 <b>UFO</b> und nimmt eine zufällige Figur mit. <b>Irgendeine</b> Figur. Nimmt es einen König mit… gewinnt das UFO.</li>
-<li><b>Wetter</b> kommt alle 1 bis 2 Runden (die anderen sind ☀️ <b>Klar</b>): 🌬️ <b>Windig</b> (die Figuren neigen sich ein bisschen nach links), 🌫️ <b>Nebel</b> oder 🌧️ <b>Regnerisch</b> (Tropfen fallen und manche hinterlassen <b>Pfützen</b>; eine Figur, die in einer Pfütze landet, rutscht mit 10% Wahrscheinlichkeit aus und steht sofort wieder auf).</li>
+<li><b>Wetter</b> kommt alle 1 bis 2 Runden (die anderen sind ☀️ <b>Klar</b>): 🌬️ <b>Windig</b> (die Figuren neigen sich ein bisschen nach links), 🌫️ <b>Nebel</b> oder 🌧️ <b>Regnerisch</b> (Tropfen fallen und manche hinterlassen <b>Pfützen</b>; eine Figur, die in einer Pfütze landet, rutscht mit 10% Wahrscheinlichkeit aus und steht sofort wieder auf).</li><li>⛈️ <b>Gewitter</b>: starker Regen und ab und zu ein <b>Blitz</b>. Ein getroffener <b>Bauer</b> bekommt eine <b>elektrische Kugel</b> (zweimal antippen): Sie wirft die getroffene Figur und bis zu 2 gegnerische Figuren daneben um. Jede andere getroffene Figur (kein König) bekommt <b>2 Leben</b>: Beim ersten Schlagen überlebt sie und der Angreifer bekommt einen Schlag.</li><li>🌨️ <b>Schneesturm</b>: Nebel, starke Böen und viel Schnee. Ab und zu <b>weht eine Böe eine Figur aus dem Bildschirm</b>, deine oder die des Bots (1% Chance auf einen König!).</li><li>💥 <b>Blendgranate</b>: gibt es für <b>SCHWERE</b> Aufgaben. In deinem Zug antippen: Ein weißer Blitz blendet den Bot für seine nächsten 2 Züge.</li>
 <li class="d"><b>R</b> feuert die RPG-Rakete und <b>S</b> schießt mit der Pistole, dorthin, wo deine Maus zielt.</li>
 <li class="d"><b>F</b> dreht das Brett um (von der anderen Seite gesehen).</li>
 <li class="d"><b>← →</b> gehen die Züge der Partie durch, <b>Neues Spiel</b> startet neu.</li>
@@ -1763,7 +1792,7 @@ info:`<p class="lead">Regole normali degli scacchi, più le cose illegali qui so
 <li>Il riquadro <b>Codice</b> in alto è per i codici segreti. Non ti diciamo quali.</li>
 <li>Il pulsante <b>🌐</b> cambia la lingua.</li>
 <li>Molto raramente (nell'1% delle partite) arriva un 🛸 <b>UFO</b> e si porta via un pezzo a caso. <b>Qualsiasi</b> pezzo. Se prende un re… vince l'UFO.</li>
-<li>Il <b>meteo</b> arriva ogni 1 o 2 round (gli altri sono ☀️ <b>Sereno</b>): 🌬️ <b>Ventoso</b> (i pezzi si piegano un po' a sinistra col vento), 🌫️ <b>Nebbia</b> o 🌧️ <b>Piovoso</b> (cadono gocce e alcune lasciano <b>pozzanghere</b>; un pezzo che finisce in una pozzanghera ha il 10% di probabilità di scivolare e rialzarsi subito).</li>
+<li>Il <b>meteo</b> arriva ogni 1 o 2 round (gli altri sono ☀️ <b>Sereno</b>): 🌬️ <b>Ventoso</b> (i pezzi si piegano un po' a sinistra col vento), 🌫️ <b>Nebbia</b> o 🌧️ <b>Piovoso</b> (cadono gocce e alcune lasciano <b>pozzanghere</b>; un pezzo che finisce in una pozzanghera ha il 10% di probabilità di scivolare e rialzarsi subito).</li><li>⛈️ <b>Temporale</b>: pioggia forte e ogni tanto un <b>fulmine</b>. Un <b>pedone</b> colpito ottiene un <b>bowling elettrico</b> (tocca due volte): abbatte il pezzo colpito più fino a 2 pezzi nemici vicini. Qualsiasi altro pezzo colpito (non il re) ottiene <b>2 vite</b>: la prima volta che viene preso sopravvive e folgora l'attaccante.</li><li>🌨️ <b>Bufera di neve</b>: nebbia, raffiche forti e tanta neve. Ogni tanto una raffica <b>soffia via un pezzo fuori dallo schermo</b>, tuo o del bot (1% di probabilità che sia un re!).</li><li>💥 <b>Flashbang</b>: si ottiene con le missioni <b>DIFFICILI</b>. Toccala nel tuo turno: un lampo bianco acceca il bot per le sue prossime 2 mosse.</li>
 <li class="d"><b>R</b> lancia il razzo dell'RPG e <b>S</b> spara con la pistola, dove punta il mouse.</li>
 <li class="d"><b>F</b> gira la scacchiera (la vedi dall'altro lato).</li>
 <li class="d"><b>← →</b> scorrono le mosse della partita, <b>Nuova partita</b> ricomincia.</li>
@@ -1841,7 +1870,7 @@ info:`<p class="lead">Normalne zasady szachów plus nielegalne rzeczy poniżej. 
 <li>Pole <b>Kod</b> na górze jest na tajne kody. Nie powiemy jakie.</li>
 <li>Przycisk <b>🌐</b> zmienia język.</li>
 <li>Bardzo rzadko (w 1% partii) przylatuje 🛸 <b>UFO</b> i zabiera losową figurę. <b>Dowolną</b> figurę. Jeśli zabierze króla… wygrywa UFO.</li>
-<li><b>Pogoda</b> pojawia się co 1–2 rundy (pozostałe są ☀️ <b>Pogodne</b>): 🌬️ <b>Wietrznie</b> (figury lekko pochylają się w lewo na wietrze), 🌫️ <b>Mgła</b> lub 🌧️ <b>Deszczowo</b> (spadają krople, a niektóre zostawiają <b>kałuże</b>; figura, która stanie w kałuży, ma 10% szans, że się poślizgnie i od razu wstanie).</li>
+<li><b>Pogoda</b> pojawia się co 1–2 rundy (pozostałe są ☀️ <b>Pogodne</b>): 🌬️ <b>Wietrznie</b> (figury lekko pochylają się w lewo na wietrze), 🌫️ <b>Mgła</b> lub 🌧️ <b>Deszczowo</b> (spadają krople, a niektóre zostawiają <b>kałuże</b>; figura, która stanie w kałuży, ma 10% szans, że się poślizgnie i od razu wstanie).</li><li>⛈️ <b>Burza</b>: ulewa i od czasu do czasu <b>piorun</b>. Trafiony <b>pionek</b> dostaje <b>elektryczną kulę</b> (stuknij dwa razy): zbija trafioną figurę i do 2 wrogich figur obok. Każda inna trafiona figura (nie król) dostaje <b>2 życia</b>: przy pierwszym biciu przeżywa, a atakującego razi prąd.</li><li>🌨️ <b>Zamieć</b>: mgła, silne podmuchy i mnóstwo śniegu. Czasem podmuch <b>zdmuchuje figurę poza ekran</b>, twoją albo bota (1% szans, że to król!).</li><li>💥 <b>Granat hukowy</b>: zdobywasz go za <b>TRUDNE</b> zadania. Stuknij go w swoim ruchu: biały błysk oślepia bota na jego 2 następne ruchy.</li>
 <li class="d"><b>R</b> odpala rakietę RPG, a <b>S</b> strzela z pistoletu, tam gdzie celuje myszka.</li>
 <li class="d"><b>F</b> obraca planszę (widok z drugiej strony).</li>
 <li class="d"><b>← →</b> przechodzą przez ruchy partii, <b>Nowa gra</b> zaczyna od nowa.</li>
@@ -1919,7 +1948,7 @@ info:`<p class="lead">Обычные шахматные правила плюс 
 <li>Поле <b>Код</b> сверху — для секретных кодов. Каких — не скажем.</li>
 <li>Кнопка <b>🌐</b> меняет язык.</li>
 <li>Очень редко (в 1% партий) прилетает 🛸 <b>НЛО</b> и забирает случайную фигуру. <b>Любую</b> фигуру. Если оно заберёт короля… побеждает НЛО.</li>
-<li><b>Погода</b> бывает каждые 1–2 раунда (остальные ☀️ <b>Ясно</b>): 🌬️ <b>Ветрено</b> (фигуры слегка клонятся влево на ветру), 🌫️ <b>Туман</b> или 🌧️ <b>Дождливо</b> (падают капли, и некоторые оставляют <b>лужи</b>; фигура, попавшая в лужу, с шансом 10% поскользнётся и сразу встанет).</li>
+<li><b>Погода</b> бывает каждые 1–2 раунда (остальные ☀️ <b>Ясно</b>): 🌬️ <b>Ветрено</b> (фигуры слегка клонятся влево на ветру), 🌫️ <b>Туман</b> или 🌧️ <b>Дождливо</b> (падают капли, и некоторые оставляют <b>лужи</b>; фигура, попавшая в лужу, с шансом 10% поскользнётся и сразу встанет).</li><li>⛈️ <b>Гроза</b>: ливень и иногда <b>молния</b>. Пешка, в которую ударила молния, получает <b>электрический бросок</b> (нажми дважды): он сбивает фигуру и ещё до 2 вражеских фигур рядом. Любая другая фигура (не король) получает <b>2 жизни</b>: при первом взятии она выживает, а атакующего бьёт током.</li><li>🌨️ <b>Метель</b>: туман, сильные порывы и много снега. Иногда порыв <b>уносит фигуру прямо с экрана</b>, твою или бота (1% шанс, что это король!).</li><li>💥 <b>Светошумовая граната</b>: даётся за <b>СЛОЖНЫЕ</b> задания. Нажми в свой ход: белая вспышка ослепляет бота на 2 его хода.</li>
 <li class="d"><b>R</b> выпускает ракету РПГ, а <b>S</b> стреляет из пистолета — туда, куда целится мышь.</li>
 <li class="d"><b>F</b> переворачивает доску (вид с другой стороны).</li>
 <li class="d"><b>← →</b> листают ходы партии, <b>Новая игра</b> начинает заново.</li>
@@ -1997,7 +2026,7 @@ info:`<p class="lead">Normal satranç kuralları, artı aşağıdaki yasa dış�
 <li>Üstteki <b>Kod</b> kutusu gizli kodlar için. Hangileri olduğunu söylemeyeceğiz.</li>
 <li><b>🌐</b> düğmesi dili değiştirir.</li>
 <li>Çok nadiren (maçların %1'inde) bir 🛸 <b>UFO</b> gelir ve rastgele bir taşı kaçırır. <b>Herhangi</b> bir taşı. Bir şahı kaçırırsa… UFO kazanır.</li>
-<li><b>Hava durumu</b> her 1-2 turda bir gelir (diğerleri ☀️ <b>Açık</b>): 🌬️ <b>Rüzgârlı</b> (taşlar rüzgârda biraz sola yatar), 🌫️ <b>Sisli</b> ya da 🌧️ <b>Yağmurlu</b> (damlalar düşer ve bazıları <b>su birikintisi</b> bırakır; birikintiye düşen bir taşın kayıp hemen kalkma ihtimali %10'dur).</li>
+<li><b>Hava durumu</b> her 1-2 turda bir gelir (diğerleri ☀️ <b>Açık</b>): 🌬️ <b>Rüzgârlı</b> (taşlar rüzgârda biraz sola yatar), 🌫️ <b>Sisli</b> ya da 🌧️ <b>Yağmurlu</b> (damlalar düşer ve bazıları <b>su birikintisi</b> bırakır; birikintiye düşen bir taşın kayıp hemen kalkma ihtimali %10'dur).</li><li>⛈️ <b>Fırtına</b>: sağanak yağmur ve arada bir <b>şimşek</b>. Çarpılan <b>piyon</b> bir <b>elektrikli bowling</b> kazanır (iki kez dokun): vurduğu taşı ve yanındaki en fazla 2 rakip taşı devirir. Çarpılan diğer taşlar (şah hariç) <b>2 can</b> kazanır: ilk alındığında hayatta kalır ve saldıranı çarpar.</li><li>🌨️ <b>Tipi</b>: sis, sert rüzgâr ve bol kar. Arada bir rüzgâr <b>bir taşı ekranın dışına uçurur</b>, seninkini ya da botunkini (%1 ihtimalle şah!).</li><li>💥 <b>Flaş bombası</b>: <b>ZOR</b> görevlerden kazanılır. Sıranda dokun: beyaz bir parlama botu sonraki 2 hamlesi boyunca kör eder.</li>
 <li class="d"><b>R</b> RPG roketini fırlatır ve <b>S</b> tabancayla ateş eder, farenin nişan aldığı yere.</li>
 <li class="d"><b>F</b> tahtayı çevirir (diğer taraftan bakarsın).</li>
 <li class="d"><b>← →</b> maçın hamlelerinde gezinir, <b>Yeni Oyun</b> yeniden başlatır.</li>
@@ -2075,7 +2104,7 @@ info:`<p class="lead">正常的国际象棋规则，再加上下面这些非法�
 <li>顶部的<b>代码</b>框是用来输入秘密代码的。是哪些，我们不告诉你。</li>
 <li><b>🌐</b> 按钮可以切换语言。</li>
 <li>非常少见（1%的对局）会来一架 🛸 <b>UFO</b>，带走一枚随机的棋子。<b>任何</b>棋子。如果它带走了王……UFO就赢了。</li>
-<li><b>天气</b>每1到2轮出现一次（其他轮是 ☀️ <b>晴天</b>）：🌬️ <b>大风</b>（棋子会被风吹得稍微往左歪）、🌫️ <b>雾天</b>或 🌧️ <b>下雨</b>（会掉雨滴，有些会留下<b>水坑</b>；落进水坑的棋子有10%的几率滑倒并马上站起来）。</li>
+<li><b>天气</b>每1到2轮出现一次（其他轮是 ☀️ <b>晴天</b>）：🌬️ <b>大风</b>（棋子会被风吹得稍微往左歪）、🌫️ <b>雾天</b>或 🌧️ <b>下雨</b>（会掉雨滴，有些会留下<b>水坑</b>；落进水坑的棋子有10%的几率滑倒并马上站起来）。</li><li>⛈️ <b>雷暴</b>：大雨，偶尔会有<b>闪电</b>。被劈中的<b>兵</b>会获得<b>电击保龄球</b>（双击它）：击倒它撞到的棋子，并电倒旁边最多 2 个敌方棋子。其他被劈中的棋子（王除外）获得<b>2 条命</b>：第一次被吃时会活下来，并电倒进攻者。</li><li>🌨️ <b>暴风雪</b>：大雾、强风和大雪。偶尔一阵风会<b>把一个棋子吹出屏幕</b>，可能是你的，也可能是机器人的（1% 概率是王！）。</li><li>💥 <b>闪光弹</b>：完成<b>困难</b>任务获得。在你的回合点击它：白光让机器人接下来 2 步都看不见。</li>
 <li class="d"><b>R</b> 发射火箭筒，<b>S</b> 用手枪射击，朝鼠标瞄准的方向。</li>
 <li class="d"><b>F</b> 翻转棋盘（从另一边看）。</li>
 <li class="d"><b>← →</b> 浏览对局的每一步，<b>新对局</b>重新开始。</li>
@@ -2153,7 +2182,7 @@ info:`<p class="lead">Normale schaakregels, plus de illegale dingen hieronder. J
 <li>Het <b>Code</b>-vak bovenaan is voor geheime codes. Welke vertellen we niet.</li>
 <li>De <b>🌐</b>-knop verandert de taal.</li>
 <li>Heel zelden (in 1% van de partijen) komt er een 🛸 <b>UFO</b> die een willekeurig stuk meeneemt. <b>Elk</b> stuk. Neemt hij een koning mee… dan wint de UFO.</li>
-<li>Er is elke 1 tot 2 rondes <b>weer</b> (de andere zijn ☀️ <b>Helder</b>): 🌬️ <b>Winderig</b> (de stukken leunen een beetje naar links in de wind), 🌫️ <b>Mist</b> of 🌧️ <b>Regenachtig</b> (er vallen druppels en sommige laten <b>plassen</b> achter; een stuk dat in een plas landt heeft 10% kans om uit te glijden en meteen weer op te staan).</li>
+<li>Er is elke 1 tot 2 rondes <b>weer</b> (de andere zijn ☀️ <b>Helder</b>): 🌬️ <b>Winderig</b> (de stukken leunen een beetje naar links in de wind), 🌫️ <b>Mist</b> of 🌧️ <b>Regenachtig</b> (er vallen druppels en sommige laten <b>plassen</b> achter; een stuk dat in een plas landt heeft 10% kans om uit te glijden en meteen weer op te staan).</li><li>⛈️ <b>Onweer</b>: harde regen en af en toe <b>bliksem</b>. Een getroffen <b>pion</b> krijgt een <b>elektrische bowl</b> (tik twee keer): die gooit het geraakte stuk om plus tot 2 vijandelijke stukken ernaast. Elk ander getroffen stuk (geen koning) krijgt <b>2 levens</b>: de eerste keer dat het geslagen wordt overleeft het en krijgt de aanvaller een schok.</li><li>🌨️ <b>Sneeuwstorm</b>: mist, harde windstoten en veel sneeuw. Soms <b>blaast een windstoot een stuk van het scherm</b>, van jou of van de bot (1% kans dat het een koning is!).</li><li>💥 <b>Flitsgranaat</b>: verdien je met <b>MOEILIJKE</b> opdrachten. Tik erop in je beurt: een witte flits verblindt de bot voor zijn volgende 2 zetten.</li>
 <li class="d"><b>R</b> vuurt de RPG-raket af en <b>S</b> schiet met het pistool, waar je muis naar wijst.</li>
 <li class="d"><b>F</b> draait het bord om (van de andere kant bekeken).</li>
 <li class="d"><b>← →</b> stappen door de zetten van de partij, <b>Nieuw spel</b> begint opnieuw.</li>
@@ -2231,7 +2260,7 @@ info:`<p class="lead">Aturan catur biasa, ditambah hal-hal ilegal di bawah ini. 
 <li>Kotak <b>Kode</b> di atas untuk kode rahasia. Kami tidak akan bilang kodenya apa.</li>
 <li>Tombol <b>🌐</b> mengganti bahasa.</li>
 <li>Sangat jarang (di 1% pertandingan) datang 🛸 <b>UFO</b> yang membawa pergi bidak acak. Bidak <b>apa saja</b>. Kalau ia membawa raja… UFO yang menang.</li>
-<li><b>Cuaca</b> datang setiap 1 sampai 2 ronde (yang lain ☀️ <b>Cerah</b>): 🌬️ <b>Berangin</b> (bidak sedikit miring ke kiri tertiup angin), 🌫️ <b>Berkabut</b>, atau 🌧️ <b>Hujan</b> (tetesan jatuh dan sebagian meninggalkan <b>genangan</b>; bidak yang mendarat di genangan punya peluang 10% terpeleset lalu langsung bangun).</li>
+<li><b>Cuaca</b> datang setiap 1 sampai 2 ronde (yang lain ☀️ <b>Cerah</b>): 🌬️ <b>Berangin</b> (bidak sedikit miring ke kiri tertiup angin), 🌫️ <b>Berkabut</b>, atau 🌧️ <b>Hujan</b> (tetesan jatuh dan sebagian meninggalkan <b>genangan</b>; bidak yang mendarat di genangan punya peluang 10% terpeleset lalu langsung bangun).</li><li>⛈️ <b>Badai petir</b>: hujan deras dan sesekali <b>petir</b>. <b>Pion</b> yang tersambar dapat <b>bowling listrik</b> (ketuk dua kali): menjatuhkan bidak yang kena plus sampai 2 bidak lawan di sebelahnya. Bidak lain yang tersambar (bukan raja) dapat <b>2 nyawa</b>: saat pertama dimakan ia selamat dan penyerangnya tersetrum.</li><li>🌨️ <b>Badai salju</b>: kabut, angin kencang, dan banyak salju. Sesekali angin <b>menerbangkan satu bidak keluar layar</b>, milikmu atau bot (peluang 1% itu raja!).</li><li>💥 <b>Flashbang</b>: didapat dari misi <b>SULIT</b>. Ketuk saat giliranmu: kilatan putih membutakan bot selama 2 langkah berikutnya.</li>
 <li class="d"><b>R</b> meluncurkan roket RPG dan <b>S</b> menembakkan pistol, ke arah yang dibidik mouse.</li>
 <li class="d"><b>F</b> membalik papan (dilihat dari sisi lain).</li>
 <li class="d"><b>← →</b> menelusuri langkah pertandingan, <b>Game Baru</b> memulai ulang.</li>
@@ -2309,7 +2338,7 @@ info:`<p class="lead">Įprastos šachmatų taisyklės ir dar žemiau aprašyti n
 <li><b>Kodo</b> laukelis viršuje skirtas slaptiems kodams. Kokiems – nesakysim.</li>
 <li>Mygtukas <b>🌐</b> keičia kalbą.</li>
 <li>Labai retai (1% partijų) atskrenda 🛸 <b>NSO</b> ir pagrobia atsitiktinę figūrą. <b>Bet kurią</b> figūrą. Jei pagrobia karalių… laimi NSO.</li>
-<li><b>Orai</b> būna kas 1–2 raundus (kiti ☀️ <b>Giedra</b>): 🌬️ <b>Vėjuota</b> (figūros vėjyje truputį pasilenkia į kairę), 🌫️ <b>Rūkas</b> arba 🌧️ <b>Lietinga</b> (krenta lašai, kai kurie palieka <b>balas</b>; figūra, patekusi į balą, su 10% tikimybe paslysta ir iškart atsistoja).</li>
+<li><b>Orai</b> būna kas 1–2 raundus (kiti ☀️ <b>Giedra</b>): 🌬️ <b>Vėjuota</b> (figūros vėjyje truputį pasilenkia į kairę), 🌫️ <b>Rūkas</b> arba 🌧️ <b>Lietinga</b> (krenta lašai, kai kurie palieka <b>balas</b>; figūra, patekusi į balą, su 10% tikimybe paslysta ir iškart atsistoja).</li><li>⛈️ <b>Perkūnija</b>: liūtis ir kartais <b>žaibas</b>. Pataikytas <b>pėstininkas</b> gauna <b>elektrinį ritinį</b> (bakstelk du kartus): jis numuša pataikytą figūrą ir iki 2 priešo figūrų šalia. Kita pataikyta figūra (ne karalius) gauna <b>2 gyvybes</b>: pirmą kartą paimta ji išgyvena, o puolėją nukrečia srovė.</li><li>🌨️ <b>Pūga</b>: rūkas, stiprūs gūsiai ir daug sniego. Kartais gūsis <b>nupučia figūrą už ekrano</b>, tavo ar boto (1% tikimybė, kad karalių!).</li><li>💥 <b>Apakinanti granata</b>: gaunama už <b>SUNKIAS</b> užduotis. Bakstelk savo ėjimo metu: balta blyksnė apakina botą 2 jo ėjimams.</li>
 <li class="d"><b>R</b> paleidžia RPG raketą, o <b>S</b> šauna pistoletu, ten kur taikosi pelė.</li>
 <li class="d"><b>F</b> apverčia lentą (žiūri iš kitos pusės).</li>
 <li class="d"><b>← →</b> perjungia partijos ėjimus, <b>Naujas žaidimas</b> pradeda iš naujo.</li>
@@ -2387,7 +2416,7 @@ info:`<p class="lead">Нормалните шахматни правила пл�
 <li>Полето <b>Код</b> горе е за тайни кодове. Какви са, няма да кажем.</li>
 <li>Бутонът <b>🌐</b> сменя езика.</li>
 <li>Много рядко (в 1% от партиите) идва 🛸 <b>НЛО</b> и отвлича случайна фигура. <b>Която и да е</b> фигура. Ако отвлече цар… НЛО печели.</li>
-<li><b>Времето</b> идва на всеки 1 до 2 рунда (останалите са ☀️ <b>Ясно</b>): 🌬️ <b>Ветровито</b> (фигурите леко се накланят наляво от вятъра), 🌫️ <b>Мъгла</b> или 🌧️ <b>Дъждовно</b> (падат капки и някои оставят <b>локви</b>; фигура, която попадне в локва, има 10% шанс да се подхлъзне и веднага да стане).</li>
+<li><b>Времето</b> идва на всеки 1 до 2 рунда (останалите са ☀️ <b>Ясно</b>): 🌬️ <b>Ветровито</b> (фигурите леко се накланят наляво от вятъра), 🌫️ <b>Мъгла</b> или 🌧️ <b>Дъждовно</b> (падат капки и някои оставят <b>локви</b>; фигура, която попадне в локва, има 10% шанс да се подхлъзне и веднага да стане).</li><li>⛈️ <b>Гръмотевична буря</b>: проливен дъжд и от време на време <b>мълния</b>. Ударена <b>пешка</b> получава <b>електрически боулинг</b> (докосни два пъти): поваля фигурата, която удари, и до 2 вражески фигури до нея. Всяка друга ударена фигура (не царят) получава <b>2 живота</b>: при първото вземане оцелява, а нападателят е ударен от ток.</li><li>🌨️ <b>Виелица</b>: мъгла, силни пориви и много сняг. Понякога порив <b>отвява фигура извън екрана</b>, твоя или на бота (1% шанс да е царят!).</li><li>💥 <b>Заслепяваща граната</b>: печели се от <b>ТРУДНИ</b> мисии. Докосни я на твой ход: бяла светкавица заслепява бота за следващите му 2 хода.</li>
 <li class="d"><b>R</b> изстрелва ракетата на РПГ-то, а <b>S</b> стреля с пистолета, натам, накъдето сочи мишката.</li>
 <li class="d"><b>F</b> обръща дъската (гледаш от другата страна).</li>
 <li class="d"><b>← →</b> минават през ходовете на партията, <b>Нова игра</b> започва отначало.</li>
@@ -2465,7 +2494,7 @@ info:`<p class="lead">Normale skakregler plus de ulovlige ting nedenfor. Du spil
 <li><b>Kode</b>-feltet øverst er til hemmelige koder. Hvilke siger vi ikke.</li>
 <li><b>🌐</b>-knappen skifter sprog.</li>
 <li>Meget sjældent (i 1 % af partierne) kommer der en 🛸 <b>UFO</b> og tager en tilfældig brik. <b>Hvilken som helst</b> brik. Tager den en konge… vinder UFO'en.</li>
-<li><b>Vejr</b> kommer hver 1. til 2. runde (de andre er ☀️ <b>Klart</b>): 🌬️ <b>Blæsende</b> (brikkerne læner sig lidt til venstre i vinden), 🌫️ <b>Tåge</b> eller 🌧️ <b>Regnfuldt</b> (dråber falder, og nogle efterlader <b>vandpytter</b>; en brik, der lander i en vandpyt, har 10 % chance for at glide og rejse sig med det samme).</li>
+<li><b>Vejr</b> kommer hver 1. til 2. runde (de andre er ☀️ <b>Klart</b>): 🌬️ <b>Blæsende</b> (brikkerne læner sig lidt til venstre i vinden), 🌫️ <b>Tåge</b> eller 🌧️ <b>Regnfuldt</b> (dråber falder, og nogle efterlader <b>vandpytter</b>; en brik, der lander i en vandpyt, har 10 % chance for at glide og rejse sig med det samme).</li><li>⛈️ <b>Tordenvejr</b>: kraftig regn og nu og da <b>lyn</b>. En ramt <b>bonde</b> får en <b>elektrisk bowling</b> (tryk to gange): den vælter brikken den rammer plus op til 2 fjendtlige brikker ved siden af. Enhver anden ramt brik (ikke kongen) får <b>2 liv</b>: første gang den bliver slået, overlever den og angriberen får stød.</li><li>🌨️ <b>Snestorm</b>: tåge, kraftige vindstød og masser af sne. En gang imellem <b>blæser et vindstød en brik helt ud af skærmen</b>, din eller bottens (1% chance for at det er en konge!).</li><li>💥 <b>Blændgranat</b>: optjenes med <b>SVÆRE</b> opgaver. Tryk på den i dit træk: et hvidt glimt blænder botten i dens næste 2 træk.</li>
 <li class="d"><b>R</b> affyrer RPG-raketten og <b>S</b> skyder med pistolen, derhen hvor musen sigter.</li>
 <li class="d"><b>F</b> vender brættet (set fra den anden side).</li>
 <li class="d"><b>← →</b> går gennem partiets træk, <b>Nyt spil</b> starter forfra.</li>
@@ -2543,7 +2572,7 @@ info:`<p class="lead">일반 체스 규칙에 아래의 불법 규칙이 더해�
 <li>위쪽의 <b>코드</b> 상자는 비밀 코드용이에요. 뭔지는 안 알려 줄 거예요.</li>
 <li><b>🌐</b> 버튼으로 언어를 바꿔요.</li>
 <li>아주 드물게 (대국의 1%) 🛸 <b>UFO</b>가 와서 무작위 기물을 데려가요. <b>어떤</b> 기물이든요. 킹을 데려가면… UFO가 이겨요.</li>
-<li><b>날씨</b>는 1~2라운드마다 와요 (나머지는 ☀️ <b>맑음</b>): 🌬️ <b>바람</b> (기물이 바람에 살짝 왼쪽으로 기울어요), 🌫️ <b>안개</b>, 🌧️ <b>비</b> (빗방울이 떨어지고 일부는 <b>물웅덩이</b>를 남겨요; 웅덩이에 떨어진 기물은 10% 확률로 미끄러졌다가 바로 일어나요).</li>
+<li><b>날씨</b>는 1~2라운드마다 와요 (나머지는 ☀️ <b>맑음</b>): 🌬️ <b>바람</b> (기물이 바람에 살짝 왼쪽으로 기울어요), 🌫️ <b>안개</b>, 🌧️ <b>비</b> (빗방울이 떨어지고 일부는 <b>물웅덩이</b>를 남겨요; 웅덩이에 떨어진 기물은 10% 확률로 미끄러졌다가 바로 일어나요).</li><li>⛈️ <b>뇌우</b>: 폭우가 내리고 가끔 <b>번개</b>가 쳐요. 번개 맞은 <b>폰</b>은 <b>전기 볼링</b>을 얻어요(두 번 탭): 맞힌 기물과 그 옆의 적 기물 최대 2개를 쓰러뜨려요. 번개 맞은 다른 기물(킹 제외)은 <b>목숨 2개</b>를 얻어요: 처음 잡힐 때 살아남고 공격한 기물이 감전돼요.</li><li>🌨️ <b>눈보라</b>: 안개, 강한 돌풍, 많은 눈. 가끔 돌풍이 <b>기물을 화면 밖으로 날려버려요</b>, 내 것이든 봇 것이든 (1% 확률로 킹!).</li><li>💥 <b>섬광탄</b>: <b>어려움</b> 퀘스트로 얻어요. 내 차례에 탭하면 하얀 섬광이 봇을 다음 2수 동안 눈멀게 해요.</li>
 <li class="d"><b>R</b>은 RPG 로켓을 발사하고 <b>S</b>는 권총을 쏴요, 마우스가 가리키는 쪽으로.</li>
 <li class="d"><b>F</b>는 보드를 뒤집어요 (반대편에서 보기).</li>
 <li class="d"><b>← →</b>로 대국의 수를 넘기고, <b>새 게임</b>은 다시 시작해요.</li>
@@ -2621,7 +2650,7 @@ info:`<p class="lead">Parastie šaha noteikumi plus nelegālās lietas zemāk. T
 <li>Lodziņš <b>Kods</b> augšā ir slepenajiem kodiem. Kādiem – neteiksim.</li>
 <li>Poga <b>🌐</b> maina valodu.</li>
 <li>Ļoti reti (1% partiju) atlido 🛸 <b>NLO</b> un aizved nejaušu figūru. <b>Jebkuru</b> figūru. Ja tas aizved karali… uzvar NLO.</li>
-<li><b>Laikapstākļi</b> ir ik pēc 1–2 raundiem (pārējie ir ☀️ <b>Skaidrs</b>): 🌬️ <b>Vējains</b> (figūras vējā nedaudz noliecas pa kreisi), 🌫️ <b>Migla</b> vai 🌧️ <b>Lietains</b> (krīt lāses, un dažas atstāj <b>peļķes</b>; figūrai, kas nokļūst peļķē, ir 10% iespēja paslīdēt un uzreiz piecelties).</li>
+<li><b>Laikapstākļi</b> ir ik pēc 1–2 raundiem (pārējie ir ☀️ <b>Skaidrs</b>): 🌬️ <b>Vējains</b> (figūras vējā nedaudz noliecas pa kreisi), 🌫️ <b>Migla</b> vai 🌧️ <b>Lietains</b> (krīt lāses, un dažas atstāj <b>peļķes</b>; figūrai, kas nokļūst peļķē, ir 10% iespēja paslīdēt un uzreiz piecelties).</li><li>⛈️ <b>Pērkona negaiss</b>: stiprs lietus un ik pa laikam <b>zibens</b>. Trāpītais <b>bandinieks</b> iegūst <b>elektrisko boulingu</b> (pieskaries divreiz): tas nogāž trāpīto figūru un līdz 2 pretinieka figūrām blakus. Jebkura cita trāpīta figūra (ne karalis) iegūst <b>2 dzīvības</b>: pirmo reizi to paņemot, tā izdzīvo un uzbrucēju sit strāva.</li><li>🌨️ <b>Putenis</b>: migla, stipras brāzmas un daudz sniega. Reizēm brāzma <b>aizpūš figūru pāri ekrānam</b>, tavu vai bota (1% iespēja, ka tas ir karalis!).</li><li>💥 <b>Apžilbinošā granāta</b>: iegūstama par <b>GRŪTIEM</b> uzdevumiem. Pieskaries savā gājienā: balts uzplaiksnījums apžilbina botu uz 2 tā gājieniem.</li>
 <li class="d"><b>R</b> palaiž RPG raķeti, un <b>S</b> šauj ar pistoli, uz to vietu, kur tēmē pele.</li>
 <li class="d"><b>F</b> apgriež galdiņu (skats no otras puses).</li>
 <li class="d"><b>← →</b> pāršķir partijas gājienus, <b>Jauna spēle</b> sāk no jauna.</li>
@@ -2699,7 +2728,7 @@ info:`<p class="lead">قوانین عادی شطرنج، به‌علاوهٔ چ�
 <li>کادر <b>کد</b> در بالا برای کدهای مخفی است. نمی‌گوییم کدام‌ها.</li>
 <li>دکمهٔ <b>🌐</b> زبان را عوض می‌کند.</li>
 <li>خیلی به‌ندرت (در ۱٪ مسابقه‌ها) یک 🛸 <b>یوفو</b> می‌آید و یک مهرهٔ تصادفی را می‌برد. <b>هر</b> مهره‌ای. اگر شاه را ببرد… یوفو می‌برد.</li>
-<li><b>آب و هوا</b> هر ۱ تا ۲ دور می‌آید (بقیه ☀️ <b>صاف</b> هستند): 🌬️ <b>بادی</b> (مهره‌ها در باد کمی به چپ خم می‌شوند)، 🌫️ <b>مه‌آلود</b> یا 🌧️ <b>بارانی</b> (قطره‌ها می‌افتند و بعضی <b>چاله‌آب</b> باقی می‌گذارند؛ مهره‌ای که در چاله‌آب بیفتد ۱۰٪ احتمال دارد لیز بخورد و فوراً بلند شود).</li>
+<li><b>آب و هوا</b> هر ۱ تا ۲ دور می‌آید (بقیه ☀️ <b>صاف</b> هستند): 🌬️ <b>بادی</b> (مهره‌ها در باد کمی به چپ خم می‌شوند)، 🌫️ <b>مه‌آلود</b> یا 🌧️ <b>بارانی</b> (قطره‌ها می‌افتند و بعضی <b>چاله‌آب</b> باقی می‌گذارند؛ مهره‌ای که در چاله‌آب بیفتد ۱۰٪ احتمال دارد لیز بخورد و فوراً بلند شود).</li><li>⛈️ <b>رعد و برق</b>: باران شدید و گاهی <b>صاعقه</b>. <b>سربازی</b> که صاعقه بخورد <b>بولینگ برقی</b> می‌گیرد (دو بار بزن): مهره‌ای را که می‌زند و تا ۲ مهره دشمن کنارش را می‌اندازد. هر مهره دیگری (غیر از شاه) که صاعقه بخورد <b>۲ جان</b> می‌گیرد: بار اول که گرفته شود زنده می‌ماند و مهاجم برق می‌گیرد.</li><li>🌨️ <b>کولاک</b>: مه، تندباد و برف زیاد. گاهی یک تندباد <b>مهره‌ای را از صفحه بیرون می‌برد</b>، مال تو یا ربات (۱٪ احتمال شاه!).</li><li>💥 <b>نارنجک نور</b>: با مأموریت‌های <b>سخت</b> به دست می‌آید. در نوبتت بزن: یک فلش سفید ربات را برای ۲ حرکت بعدی‌اش کور می‌کند.</li>
 <li class="d"><b>R</b> موشک آرپی‌جی را پرتاب می‌کند و <b>S</b> با تپانچه شلیک می‌کند، به جایی که ماوس نشانه گرفته.</li>
 <li class="d"><b>F</b> صفحه را برمی‌گرداند (از طرف دیگر دیده می‌شود).</li>
 <li class="d"><b>← →</b> حرکت‌های مسابقه را مرور می‌کنند، <b>بازی جدید</b> از نو شروع می‌کند.</li>
@@ -2777,7 +2806,7 @@ info:`<p class="lead">Vanliga schackregler, plus de olagliga sakerna nedan. Du s
 <li><b>Kod</b>-rutan högst upp är för hemliga koder. Vilka säger vi inte.</li>
 <li><b>🌐</b>-knappen byter språk.</li>
 <li>Väldigt sällan (i 1 % av partierna) kommer ett 🛸 <b>UFO</b> och tar en slumpmässig pjäs. <b>Vilken</b> pjäs som helst. Tar det en kung… vinner UFO:t.</li>
-<li><b>Väder</b> kommer var 1:a till 2:a runda (de andra är ☀️ <b>Klart</b>): 🌬️ <b>Blåsigt</b> (pjäserna lutar lite åt vänster i vinden), 🌫️ <b>Dimma</b> eller 🌧️ <b>Regnigt</b> (droppar faller och några lämnar <b>pölar</b>; en pjäs som landar i en pöl har 10 % chans att halka och resa sig direkt).</li>
+<li><b>Väder</b> kommer var 1:a till 2:a runda (de andra är ☀️ <b>Klart</b>): 🌬️ <b>Blåsigt</b> (pjäserna lutar lite åt vänster i vinden), 🌫️ <b>Dimma</b> eller 🌧️ <b>Regnigt</b> (droppar faller och några lämnar <b>pölar</b>; en pjäs som landar i en pöl har 10 % chans att halka och resa sig direkt).</li><li>⛈️ <b>Åskväder</b>: kraftigt regn och då och då <b>blixtar</b>. En träffad <b>bonde</b> får en <b>elektrisk bowling</b> (tryck två gånger): den slår ut pjäsen den träffar plus upp till 2 fiendepjäser bredvid. Varje annan träffad pjäs (inte kungen) får <b>2 liv</b>: första gången den tas överlever den och anfallaren får en stöt.</li><li>🌨️ <b>Snöstorm</b>: dimma, kraftiga vindbyar och massor av snö. Ibland <b>blåser en vindby iväg en pjäs från skärmen</b>, din eller bottens (1% chans att det är en kung!).</li><li>💥 <b>Bländgranat</b>: tjänas in med <b>SVÅRA</b> uppdrag. Tryck på den på ditt drag: en vit blixt bländar botten under dess 2 nästa drag.</li>
 <li class="d"><b>R</b> avfyrar RPG-raketen och <b>S</b> skjuter med pistolen, dit musen siktar.</li>
 <li class="d"><b>F</b> vänder brädet (sett från andra sidan).</li>
 <li class="d"><b>← →</b> stegar genom partiets drag, <b>Nytt parti</b> börjar om.</li>
@@ -2855,7 +2884,7 @@ info:`<p class="lead">กติกาหมากรุกสากลปกต�
 <li>ช่อง<b>รหัส</b>ด้านบนมีไว้ใส่รหัสลับ เราไม่บอกหรอกว่ามีอะไรบ้าง</li>
 <li>ปุ่ม <b>🌐</b> ใช้เปลี่ยนภาษา</li>
 <li>นาน ๆ ครั้ง (1% ของแมตช์) จะมี 🛸 <b>ยูเอฟโอ</b> มาลักพาตัวหมากแบบสุ่ม หมาก<b>ตัวไหนก็ได้</b> ถ้ามันเอาคิงไป… ยูเอฟโอชนะ</li>
-<li><b>สภาพอากาศ</b>มาทุก 1 ถึง 2 รอบ (รอบอื่นเป็น ☀️ <b>แจ่มใส</b>): 🌬️ <b>ลมแรง</b> (หมากเอียงไปทางซ้ายนิดหน่อยตามลม) 🌫️ <b>หมอก</b> หรือ 🌧️ <b>ฝนตก</b> (มีหยดฝนตกและบางหยดทิ้ง<b>แอ่งน้ำ</b>ไว้ หมากที่ตกลงในแอ่งน้ำมีโอกาส 10% ที่จะลื่นแล้วลุกขึ้นทันที)</li>
+<li><b>สภาพอากาศ</b>มาทุก 1 ถึง 2 รอบ (รอบอื่นเป็น ☀️ <b>แจ่มใส</b>): 🌬️ <b>ลมแรง</b> (หมากเอียงไปทางซ้ายนิดหน่อยตามลม) 🌫️ <b>หมอก</b> หรือ 🌧️ <b>ฝนตก</b> (มีหยดฝนตกและบางหยดทิ้ง<b>แอ่งน้ำ</b>ไว้ หมากที่ตกลงในแอ่งน้ำมีโอกาส 10% ที่จะลื่นแล้วลุกขึ้นทันที)</li><li>⛈️ <b>พายุฝนฟ้าคะนอง</b>: ฝนตกหนักและบางครั้งมี<b>ฟ้าผ่า</b> <b>เบี้ย</b>ที่โดนฟ้าผ่าจะได้<b>โบว์ลิ่งไฟฟ้า</b> (แตะสองครั้ง): ล้มตัวที่ชนพร้อมตัวศัตรูข้าง ๆ อีกสูงสุด 2 ตัว ตัวอื่นที่โดนฟ้าผ่า (ไม่ใช่คิง) จะได้<b>2 ชีวิต</b>: ถูกกินครั้งแรกจะรอด และผู้โจมตีโดนไฟช็อตแทน</li><li>🌨️ <b>พายุหิมะ</b>: หมอก ลมกระโชกแรง และหิมะเยอะมาก บางครั้งลมจะ<b>พัดหมากหลุดออกนอกจอ</b> ของเราหรือของบอท (โอกาส 1% ที่จะเป็นคิง!)</li><li>💥 <b>ระเบิดแสง</b>: ได้จากเควส<b>ยาก</b> แตะในตาของเรา: แสงขาวจะทำให้บอทมองไม่เห็นใน 2 ตาถัดไป</li>
 <li class="d"><b>R</b> ปล่อยจรวด RPG และ <b>S</b> ยิงปืนพก ไปทางที่เมาส์เล็งอยู่</li>
 <li class="d"><b>F</b> พลิกกระดาน (มองจากอีกฝั่ง)</li>
 <li class="d"><b>← →</b> ดูตาเดินของแมตช์ <b>เกมใหม่</b> เริ่มใหม่</li>
@@ -3151,7 +3180,7 @@ es: `<p class="lead">Reglas normales de ajedrez, más las cosas ilegales de abaj
 <li>El cuadro de <b>Código</b> de arriba es para códigos secretos. No te vamos a decir cuáles.</li>
 <li>El botón <b>🌐</b> cambia el idioma.</li>
 <li>Muy rara vez (en 1% de las partidas) llega un 🛸 <b>OVNI</b> y se lleva una pieza al azar. <b>Cualquier</b> pieza. Si se lleva a un rey… gana el OVNI.</li>
-<li>El <b>clima</b> llega cada 1 o 2 rondas (las demás están ☀️ <b>Despejadas</b>): 🌬️ <b>Ventoso</b> (las piezas se inclinan un poquito a la izquierda con el viento), 🌫️ <b>Neblina</b> o 🌧️ <b>Lluvioso</b> (caen gotas y algunas dejan <b>charcos</b>; una pieza que cae en un charco tiene 10% de probabilidad de resbalarse y levantarse al instante).</li>
+<li>El <b>clima</b> llega cada 1 o 2 rondas (las demás están ☀️ <b>Despejadas</b>): 🌬️ <b>Ventoso</b> (las piezas se inclinan un poquito a la izquierda con el viento), 🌫️ <b>Neblina</b> o 🌧️ <b>Lluvioso</b> (caen gotas y algunas dejan <b>charcos</b>; una pieza que cae en un charco tiene 10% de probabilidad de resbalarse y levantarse al instante).</li><li>⛈️ <b>Tormenta eléctrica</b>: lluvia fuerte y de vez en cuando un <b>rayo</b>. Un <b>peón</b> alcanzado gana un <b>boliche eléctrico</b> (tócalo dos veces): derriba la pieza que golpea y hasta 2 piezas enemigas a su lado. Cualquier otra pieza alcanzada (no el rey), tuya o del bot, gana <b>2 vidas</b>: la primera vez que la capturan sobrevive y electrocuta al atacante.</li><li>🌨️ <b>Ventisca</b>: niebla, ráfagas fuertes y mucha nieve. De vez en cuando una ráfaga <b>se lleva una pieza volando fuera de la pantalla</b>, tuya o del bot (¡1% de que sea un rey!).</li><li>💥 <b>Granada cegadora</b>: se gana con misiones <b>DIFÍCILES</b>. Tócala en tu turno: un destello blanco ciega al bot en sus 2 próximas jugadas. En línea, tu rival no ve tus piezas durante 2 jugadas.</li>
 <li class="d"><b>R</b> lanza el cohete del RPG y <b>S</b> dispara la pistola, hacia donde apunte tu mouse.</li>
 <li class="d"><b>F</b> voltea el tablero (lo gira para verlo desde el otro lado).</li>
 <li class="d"><b>← →</b> recorren las jugadas de la partida, <b>Nueva partida</b> reinicia.</li>
@@ -3214,7 +3243,7 @@ fr: `<p class="lead">Les règles normales des échecs, plus les trucs illégaux 
 <li>La case <b>Code</b> en haut sert aux codes secrets. On ne dira rien.</li>
 <li>Le bouton <b>🌐</b> change la langue.</li>
 <li>Très rarement (1 % des parties), un 🛸 <b>OVNI</b> arrive et enlève une pièce au hasard. <b>N'importe laquelle</b>. S'il prend un roi… l'OVNI gagne.</li>
-<li>La <b>météo</b> arrive toutes les 1 ou 2 manches (les autres sont ☀️ <b>Dégagées</b>) : 🌬️ <b>Venteux</b> (les pièces penchent un tout petit peu à gauche), 🌫️ <b>Brouillard</b> ou 🌧️ <b>Pluvieux</b> (des gouttes tombent et certaines laissent des <b>flaques</b> ; une pièce qui atterrit dans une flaque a 10 % de chances de glisser et de se relever aussitôt).</li>
+<li>La <b>météo</b> arrive toutes les 1 ou 2 manches (les autres sont ☀️ <b>Dégagées</b>) : 🌬️ <b>Venteux</b> (les pièces penchent un tout petit peu à gauche), 🌫️ <b>Brouillard</b> ou 🌧️ <b>Pluvieux</b> (des gouttes tombent et certaines laissent des <b>flaques</b> ; une pièce qui atterrit dans une flaque a 10 % de chances de glisser et de se relever aussitôt).</li><li>⛈️ <b>Orage</b> : forte pluie et de temps en temps un <b>éclair</b>. Un <b>pion</b> frappé gagne un <b>bowling électrique</b> (touche-le deux fois) : il renverse la pièce touchée plus jusqu'à 2 pièces ennemies à côté. Toute autre pièce frappée (pas le roi), à toi ou au bot, gagne <b>2 vies</b> : la première fois qu'elle est prise, elle survit et électrocute l'attaquant.</li><li>🌨️ <b>Blizzard</b> : brouillard, fortes rafales et beaucoup de neige. De temps en temps une rafale <b>emporte une pièce hors de l'écran</b>, à toi ou au bot (1 % de chances que ce soit un roi !).</li><li>💥 <b>Grenade aveuglante</b> : gagnée avec les quêtes <b>DIFFICILES</b>. Touche-la pendant ton tour : un flash blanc aveugle le bot pour ses 2 prochains coups. En ligne, ton adversaire ne voit plus tes pièces pendant 2 coups.</li>
 <li class="d"><b>R</b> tire la roquette du RPG et <b>S</b> tire au pistolet, là où pointe ta souris.</li>
 <li class="d"><b>F</b> retourne l'échiquier (pour le voir de l'autre côté).</li>
 <li class="d"><b>← →</b> parcourent les coups de la partie, <b>Nouvelle partie</b> recommence.</li>
@@ -3277,7 +3306,7 @@ pt: `<p class="lead">Regras normais do xadrez, mais as coisas ilegais abaixo. Vo
 <li>A caixa de <b>Código</b> no topo é para códigos secretos. Não vamos contar.</li>
 <li>O botão <b>🌐</b> muda o idioma.</li>
 <li>Muito raramente (em 1% das partidas), um 🛸 <b>OVNI</b> aparece e abduz uma peça aleatória. <b>Qualquer</b> peça. Se levar um rei… o OVNI vence.</li>
-<li>O <b>clima</b> aparece a cada 1 ou 2 rodadas (as outras ficam ☀️ <b>Céu limpo</b>): 🌬️ <b>Ventando</b> (as peças se inclinam bem de leve para a esquerda), 🌫️ <b>Neblina</b> ou 🌧️ <b>Chuvoso</b> (caem gotas e algumas deixam <b>poças</b>; uma peça que cai numa poça tem 10% de chance de escorregar e levantar na hora).</li>
+<li>O <b>clima</b> aparece a cada 1 ou 2 rodadas (as outras ficam ☀️ <b>Céu limpo</b>): 🌬️ <b>Ventando</b> (as peças se inclinam bem de leve para a esquerda), 🌫️ <b>Neblina</b> ou 🌧️ <b>Chuvoso</b> (caem gotas e algumas deixam <b>poças</b>; uma peça que cai numa poça tem 10% de chance de escorregar e levantar na hora).</li><li>⛈️ <b>Tempestade</b>: chuva forte e de vez em quando um <b>raio</b>. Um <b>peão</b> atingido ganha um <b>boliche elétrico</b> (toque duas vezes): derruba a peça que acerta e até 2 peças inimigas ao lado. Qualquer outra peça atingida (não o rei), sua ou do bot, ganha <b>2 vidas</b>: na primeira vez que é capturada ela sobrevive e eletrocuta o atacante.</li><li>🌨️ <b>Nevasca</b>: neblina, rajadas fortes e muita neve. De vez em quando uma rajada <b>leva uma peça voando para fora da tela</b>, sua ou do bot (1% de chance de ser um rei!).</li><li>💥 <b>Granada de luz</b>: ganha com missões <b>DIFÍCEIS</b>. Toque nela na sua vez: um clarão branco cega o bot nas próximas 2 jogadas. Online, seu adversário não vê suas peças por 2 jogadas.</li>
 <li class="d"><b>R</b> dispara o foguete do RPG e <b>S</b> atira com a pistola, para onde o mouse estiver apontando.</li>
 <li class="d"><b>F</b> vira o tabuleiro (para ver do outro lado).</li>
 <li class="d"><b>← →</b> percorrem os lances da partida, <b>Novo jogo</b> recomeça.</li>
@@ -3399,6 +3428,42 @@ function sound(kind){
     o.connect(g); g.connect(a.destination); o.start(t); l.start(t); o.stop(t + 1.85); l.stop(t + 1.85);
     return;
   }
+  if (kind === 'thunder'){
+    /* a crack, then a long rolling rumble */
+    const dur = 3.6, len = Math.floor(a.sampleRate * dur), buf = a.createBuffer(1, len, a.sampleRate), d = buf.getChannelData(0);
+    let last = 0, amp = 1, nextBump = 0;
+    for (let i = 0; i < len; i++){
+      const tt = i / a.sampleRate;
+      if (tt > nextBump){ amp = 0.55 + Math.random() * 0.6; nextBump = tt + 0.08 + Math.random() * 0.25; }
+      last = last * 0.96 + (Math.random() * 2 - 1) * 0.04;
+      const env = tt < 0.06 ? tt / 0.06 : Math.exp(-(tt - 0.06) * 1.15);
+      d[i] = last * 9 * env * amp + (tt < 0.18 ? (Math.random() * 2 - 1) * (1 - tt / 0.18) * 0.5 : 0);
+    }
+    const src = a.createBufferSource(); src.buffer = buf;
+    const lp = a.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.setValueAtTime(900, t); lp.frequency.exponentialRampToValueAtTime(140, t + 1.2);
+    const g = a.createGain(); g.gain.value = 1.6;
+    src.connect(lp); lp.connect(g); g.connect(a.destination); src.start(t);
+    return;
+  }
+  if (kind === 'zap'){
+    const o = a.createOscillator(), g = a.createGain(); o.type = 'sawtooth';
+    o.frequency.setValueAtTime(1800, t); o.frequency.exponentialRampToValueAtTime(120, t + .28);
+    g.gain.setValueAtTime(.12, t); g.gain.exponentialRampToValueAtTime(.001, t + .3);
+    o.connect(g); g.connect(a.destination); o.start(t); o.stop(t + .32);
+    for (let i = 0; i < 4; i++) knock(t + i * .04, 2400 + Math.random() * 1600, 1.2, .03);
+    return;
+  }
+  if (kind === 'flash'){
+    /* bang + ringing ears */
+    const len = Math.floor(a.sampleRate * .45), buf = a.createBuffer(1, len, a.sampleRate), d = buf.getChannelData(0);
+    for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 4);
+    const src = a.createBufferSource(); src.buffer = buf; const f = a.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 2600; const g = a.createGain(); g.gain.value = 2.6;
+    src.connect(f); f.connect(g); g.connect(a.destination); src.start(t);
+    const o = a.createOscillator(), og = a.createGain(); o.type = 'sine'; o.frequency.value = 3600;
+    og.gain.setValueAtTime(0, t); og.gain.linearRampToValueAtTime(.05, t + .25); og.gain.exponentialRampToValueAtTime(.0008, t + 2.2);
+    o.connect(og); og.connect(a.destination); o.start(t); o.stop(t + 2.3);
+    return;
+  }
   if(kind==='move'){ knock(t,900,1.6,.08); }
   else if(kind==='capture'){ knock(t,1300,1.8,.06); knock(t+.045,700,1.6,.09); }
   else if(kind==='check'){ knock(t,900,1.4,.08); beep(t+.02,880,.18,.08,'triangle'); }
@@ -3496,7 +3561,7 @@ function xmasOn(){
   return on;
 }
 function xmasBarText(){
-  if (xmasOn()) return T('Christmas Update is here!');
+  if (xmasOn()) return T('Weather Update is here!');
   const left = XMAS_AT == null ? 3600 : Math.max(0, Math.ceil((XMAS_AT - Date.now()) / 1000)), h = Math.floor(left / 3600), m = Math.floor(left % 3600 / 60), sec = left % 60;
   const t = (h ? h + ':' + String(m).padStart(2, '0') : String(m)) + ':' + String(sec).padStart(2, '0');
   return T('Christmas Update in {t}', { t });
@@ -3529,8 +3594,9 @@ function _newGame(){
   puddles.clear(); hats.clear(); pile = null;
   let wait = 1; try { wait = +(localStorage.getItem('ic_wx_wait') || 1); } catch(e){}
   /* ❄️ snow is switched off for now: it's saved for the Christmas update (all its code stays below) */
+  zap.clear(); strikeCount = 0; lastStrikePly = -9; blowCount = 0; lastBlowPly = -9; flashStock = 0; flashEver = false; botBlind = 0; myBlind = 0;
   tree = null; treeAt = (xmasOn() && Math.random() < 0.10) ? 6 + Math.floor(Math.random() * 30) : null; /* 🎄 10% of rounds: one of your pawns sprouts into a tree */
-  if (wait <= 1){ const wl = xmasOn() ? ['wind','rain','fog','snow'] : ['wind','rain','fog']; weather = wl[Math.floor(Math.random()*wl.length)]; wait = Math.random() < 0.75 ? 2 : 1; }
+  if (wait <= 1){ const wl = xmasOn() ? ['wind','rain','fog','snow','storm','blizzard'] : ['wind','rain','fog','storm','blizzard']; weather = wl[Math.floor(Math.random()*wl.length)]; wait = Math.random() < 0.75 ? 2 : 1; }
   else { weather = 'clear'; wait--; }
   try { localStorage.setItem('ic_wx_wait', String(wait)); } catch(e){}
   banOff = false; logoHorseUsed = false; if (typeof renderLogo === 'function') renderLogo();
@@ -3573,7 +3639,7 @@ function say(t){}
 /* ---------- player bars ---------- */
 function barHTML(who){
   const isBot = who==='bot';
-  const name = isBot ? (online ? online.oppName : `${level.name} Bot`) : (online && online.myName ? online.myName + ' (' + T('you') + ')' : T('You'));
+  const name = isBot ? (online ? online.oppName : `${level.name} Bot` + (botBlind > 0 ? ' 😵' : '')) : (online && online.myName ? online.myName + ' (' + T('you') + ')' : T('You'));
   return `${isBot && !online ?'':`<div class="avatar${isBot ? ' opp' : ''}">${YOU_SVG}</div>`}
     <div class="pinfo"><div class="pname">${isBot ? (online ? '<span class="vsname">' + nameHTML(name) + '</span> <span class="think"><i></i><i></i><i></i></span>' : '<span class="think"><i></i><i></i><i></i></span>') : (online && online.myName ? nameHTML(online.myName) + ' (' + T('you') + ')' : esc(name))}</div><div class="caps"></div></div>
     <div class="clock"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M12 12V6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg><span class="t"></span></div>`;
@@ -3691,7 +3757,7 @@ function render(){
     }
   }
   renderCaps();
-  drawPuddles(); drawPeels(); drawDown(); drawWatch(); drawSnow();
+  drawPuddles(); drawPeels(); drawDown(); drawWatch(); drawSnow(); drawZap();
   if (tut && LESSONS[tut.i] && LESSONS[tut.i].glow && !peels.has(LESSONS[tut.i].glow) && viewPly === null){ const g = $('board').querySelector(`.sq[data-sq="${LESSONS[tut.i].glow}"]`); if (g) g.classList.add('hint'); }
   if (checkHint && viewPly === null){ for (const s of [checkHint.from, checkHint.to]){ const el = $('board').querySelector(`.sq[data-sq="${s}"]`); if (el) el.classList.add('hint'); } }
 }
@@ -3736,6 +3802,13 @@ const QUESTS = [
   { id:'void',    text:'Use the Void (double-tap a bishop)', ok: () => game.st.voidOk[playerColor] && hasMine('B'), done: (m) => m.voidm },
   { id:'kingwalk',text:'Move your king',            ok: () => true,                  done: (m) => m.piece === 'k' },
 ];
+const HARD_QUESTS = [
+  { id:'hking',  hard:true, text:'Capture a piece with your king',         ok: () => true,                        done: (m,k) => m.piece === 'k' && k.length > 0 },
+  { id:'hqpawn', hard:true, text:'Capture the enemy queen with a pawn',    ok: () => hasTheirs('qz') && hasMine('P'), done: (m,k) => m.piece === 'p' && k.includes('q') },
+  { id:'htwo',   hard:true, text:'Knock out 2 pieces in one move',         ok: () => true,                        done: (m,k) => k.length >= 2 },
+  { id:'hnchk',  hard:true, text:'Give check with a knight',               ok: () => hasMine('N'),                done: (m) => m.piece === 'n' && game.inCheck() },
+  { id:'h5pawn', hard:true, text:'Capture 5 pawns', need:5,                ok: () => hasTheirs('ph'),             done: (m,k) => k.filter(t => t==='p').length },
+];
 function hasMine(chars){ for (let i=0;i<64;i++){ const p = game.st.b[i]; if (p && (p===p.toUpperCase()) === (playerColor==='w') && chars.toUpperCase().includes(p.toUpperCase())) return true; } return false; }
 function hasTheirs(chars){ for (let i=0;i<64;i++){ const p = game.st.b[i]; if (p && (p===p.toUpperCase()) !== (playerColor==='w') && chars.toUpperCase().includes(p.toUpperCase())) return true; } return false; }
 /* what the next quest will give you */
@@ -3745,21 +3818,23 @@ function nextReward(){
   if (!haveGun) return 'gun';
   if (!haveRpg) return 'rpg';
   if (!bananaUnlocked) return 'banana';
+  if (flashStock < 1) return 'flash';
   const opts = [];
   const a = gunUsed ? myAmmo() : gunStock, r = rpgUsed ? myRockets() : rpgStock;
   if (a < 3) opts.push(['ammo', a]);
   if (bananaStock < 3) opts.push(['peel', bananaStock]);
   if (r < 3) opts.push(['rocket', r]);
+  if (flashStock < 2) opts.push(['flash', flashStock + 1]);
   if (!opts.length) return null;
   opts.sort((x, y) => x[1] - y[1]);   /* top up whatever you have the least of */
   return opts[0][0];
 }
-const REWARD_TEXT = { gun:'Pistol', rpg:'RPG', ammo:'+1 bullet', rocket:'+1 rocket', banana:'Banana peel', peel:'+1 peel' };
+const REWARD_TEXT = { gun:'Pistol', rpg:'RPG', ammo:'+1 bullet', rocket:'+1 rocket', banana:'Banana peel', peel:'+1 peel', flash:'Flashbang' };
 function pickQuest(){
   if (!nextReward()) { quest = null; return; }
-  const recent = questHistory.slice(-4);
-  let pool = QUESTS.filter(q => q.ok() && !recent.includes(q.id));
-  if (!pool.length) pool = QUESTS.filter(q => q.ok());
+  const recent = questHistory.slice(-4), QS = nextReward() === 'flash' ? HARD_QUESTS : QUESTS;
+  let pool = QS.filter(q => q.ok() && !recent.includes(q.id));
+  if (!pool.length) pool = QS.filter(q => q.ok());
   quest = pool[Math.floor(Math.random()*pool.length)] || null;
   questProgress = 0;
 }
@@ -3777,6 +3852,7 @@ function giveReward(){
   if (r === 'rpg'){ rpgUnlocked = true; rpgUsed = false; rpgStock = 1; return 'RPG unlocked! Drag it onto a piece'; }
   if (r === 'banana'){ bananaUnlocked = true; bananaStock = 1; return 'Banana peel unlocked! Drag it onto a square'; }
   if (r === 'peel'){ bananaStock = Math.min(3, bananaStock + 1); return '+1 banana peel'; }
+  if (r === 'flash'){ flashStock = Math.min(2, flashStock + 1); flashEver = true; return 'Flashbang earned! Tap it to blind the bot'; }
   if (r === 'ammo'){
     if (gunUsed && gunSquare()){ game.st.ammo[playerColor] = Math.min(3, myAmmo() + 1); E.fullHash(game.st); fens[fens.length-1] = game.fen(); }
     else gunStock = Math.min(3, gunStock + 1);
@@ -3796,7 +3872,7 @@ function questCheck(m){
   setTimeout(() => {
     sound('promote'); toast(T('Quest complete!') + ' ' + T(msg || ''));
     const box = $('quest'); box.animate([{transform:'scale(1)', filter:'none'},{transform:'scale(1.08)', filter:'drop-shadow(0 0 10px #ffd23f)'},{transform:'scale(1)', filter:'none'}], {duration:600});
-    const slot = msg && /anana|peel/.test(msg) ? $('slotBanana') : msg && msg.includes('RPG') || (msg && msg.includes('rocket')) ? $('slotRpg') : $('slotGun');
+    const slot = msg && /lashbang/.test(msg) ? $('slotFlash') : msg && /anana|peel/.test(msg) ? $('slotBanana') : msg && msg.includes('RPG') || (msg && msg.includes('rocket')) ? $('slotRpg') : $('slotGun');
     slot.animate([{transform:'scale(1)'},{transform:'scale(1.25)', boxShadow:'0 0 14px #ffd23f'},{transform:'scale(1)'}], {duration:700});
   }, 350);
   pickQuest(); renderInv();
@@ -3808,7 +3884,7 @@ function renderQuest(){
   if (!quest){ box.classList.add('done'); box.innerHTML = '<b>' + T('All rewards earned!') + '</b>'; return; }
   box.classList.remove('done');
   const prog = quest.need ? ` <span class="qp">${Math.min(questProgress, quest.need)}/${quest.need}</span>` : '';
-  box.innerHTML = `<span class="qstar">★</span><span class="qt">${T(quest.text)}${prog}</span><span class="qr">→ ${T(REWARD_TEXT[nextReward()] || '')}</span>`;
+  box.innerHTML = `<span class="qstar">★</span>${quest.hard ? `<span class="qhard">${T('HARD')}</span>` : ''}<span class="qt">${T(quest.text)}${prog}</span><span class="qr">→ ${T(REWARD_TEXT[nextReward()] || '')}</span>`;
 }
 
 /* tap the quest box to see the whole quest when it doesn't fit (the "..."); tap again to shrink it */
@@ -3849,6 +3925,9 @@ function renderInv(){
   $('slotBanana').classList.toggle('locked', !bananaUnlocked);
   $('slotBanana').classList.toggle('used', bananaUnlocked && bananaStock <= 0);
   $('bananaCnt').textContent = bananaStock;
+  $('slotFlash').classList.toggle('locked', !flashEver && flashStock <= 0);
+  $('slotFlash').classList.toggle('used', flashEver && flashStock <= 0);
+  $('flashCnt').textContent = flashStock;
 }
 function cancelGunDrag(){ if (gunDrag){ gunDrag.ghost.remove(); gunDrag = null; } }
 function equipItem(item, sq){ return item === 'rpg' ? equipRpg(sq) : equip(sq); }
@@ -4327,12 +4406,14 @@ function enableAllBowl(){
   toast(n ? T('Bowling unlocked for all {n} of your pawns', {n}) : 'You have no pawns left');
 }
 function isHeadTap(sq, e){
-  const p = game.get(sq); if (tree && tree.sq === sq && p && p.type === 'p' && p.color === playerColor) return true;
+  const p = game.get(sq);
+  { const z = zap.get(sq); if (z && z.kind === 'pawn' && p && p.color === playerColor && !online) return true; } if (tree && tree.sq === sq && p && p.type === 'p' && p.color === playerColor) return true;
   if (!p || p.type!=='p' || p.used || p.color!==playerColor) return false;
   const r = $('board').querySelector(`.sq[data-sq="${sq}"]`).getBoundingClientRect();
   return (e.clientY - r.top) < r.height*0.6;  /* the ball: top 60% of the pawn's square */
 }
 function bowl(sq){
+  { const z = zap.get(sq); if (z && z.kind === 'pawn' && z.c === playerColor && !online){ if (!electricBowl(sq, playerColor)){ sound('click'); toast('No clear path to anything ahead of this pawn'); } return; } }
   /* 🎄 a Christmas tree bowls its ornaments: 10 bowls, and they don't use up your normal pawn bowl */
   const isTree = !!(tree && tree.sq === sq && tree.balls > 0), idx = E.sqIdx(sq);
   let saveB = null;
@@ -4650,6 +4731,9 @@ function commit(mv, doAnim){
     E.fullHash(game.st); fens[fens.length-1] = game.fen();
     anim = anim || {}; anim.fall = capSq;
   }
+  if (zap.size){ if (zapSurvive(m, preFen) && anim && anim.fall) delete anim.fall; zapFollow(m); }
+  if (online && myBlind > 0 && m.color === playerColor){ myBlind--; if (!myBlind) setTimeout(() => toast('😎 You can see again'), 300); }
+  weatherAfterMove(m);
   if (online && m.color === playerColor) netSend();
   checkEnd();
   render(); renderMoves(); updateClocks(); renderControls();
@@ -4694,10 +4778,23 @@ function showModal(){
 }
 
 /* ---------- bot ---------- */
-function askBot(){
+function askBot(skipElec){
   if (tut){ tutAfter(); return; }
   if (online) return;   /* online: the move was already sent from commit() */
   if (over) return;
+  if (botBlind > 0){
+    /* 💥 flashbanged: the bot can't see, so it just plays something */
+    thinking = true; updateClocks(); renderControls();
+    const my = ++token;
+    setTimeout(() => { if (my !== token || over) return; const mv = blindBotMove(my); if (mv) onBotMove(my, mv); else { thinking = false; askBot(true); } }, 900);
+    return;
+  }
+  if (skipElec !== true && [...zap.values()].some(z => z.kind === 'pawn' && z.c !== playerColor) && Math.random() < 0.5){
+    thinking = true; updateClocks(); renderControls();
+    const my = ++token;
+    setTimeout(() => { if (my !== token || over) return; thinking = false; if (!botTriesElectric()) askBot(true); }, 800);
+    return;
+  }
   thinking = true; updateClocks(); renderControls();
   const my = ++token, fen = botFen(game.fen());
   const D = DIFF[pref.diff] || DIFF.hard;
@@ -4746,6 +4843,7 @@ function onBotMove(my, mv, revealed){
     } else setTimeout(watchPredict, 600);
   }
   if (m && !over && !tut && treeAt && hist.length >= treeAt){ treeAt = null; setTimeout(() => { if (!thinking && !over && game.turn() === playerColor) sprout(); }, 700); }
+  if (m && !over) blizzardAfterBotMove();
   if (m && !over && !tut && ufoAt && hist.length >= ufoAt){ ufoAt = null; setTimeout(() => { if (!thinking && !over && game.turn() === playerColor) ufoEvent(); }, 900); }
   if (m && !over){
     if (game.inCheck()) say(pick(['Check!', 'Check. Watch your king.', 'Check — careful now.']));
@@ -4945,8 +5043,8 @@ document.body.tabIndex = -1;
 
 /* secret codes: typed anywhere (no box needed on a computer). Only hashes are stored, so the codes aren't readable in the page */
 function codeHash(s){ let x = 0x811c9dc5; for (let i=0;i<s.length;i++){ x ^= s.charCodeAt(i); x = Math.imul(x, 0x01000193) >>> 0; } return x.toString(36); }
-const CODEMAP = { 'dsz2hj': () => ufoCode(), '126ubwz': () => setWeather('rain'), '7he0yi': () => setWeather('wind'), '1ocvsr4': () => bananaCode(), '6n81rb': () => checkTestCode(), '1o1es41': () => dieCode(), '1sgpk2o': () => enableAllBowl(), 'ue7a39': () => sprout(true), '10rmjn6': () => setWeather('snow') };
-const CODEPFX = new Set(['i4gw3o', '1h1v6k1', '10rmjn6', 'jrwj5v', '167ft76', 'ue7a39', '126ubwz', '18y8qfn', '19q0qoh', '1cs5qlh', '1n9rzr9', '1o1es41', '1ocvsr4', '1qluu7i', '1sgpk2o', '1t2u4za', '3bjlnd', '5klamf', '6n81rb', '7he0yi', 'dsz2hj', 'ev7z8l', 'gp0ybw', 'gq0wj6', 'hr3d5d', 'kuiaya', 'ln344v', 'orm85e', 'p64ydi', 'pm9bbw', 'qo1ipa', 'r8p06t', 'sxmkjx']);
+const CODEMAP = { '14tj5ox': () => { setWeather('storm'); setTimeout(() => lightningStrike(), 1200); }, 'bzzqvm': () => { setWeather('storm'); setTimeout(() => lightningStrike(), 1200); }, 'x357k7': () => { setWeather('blizzard'); setTimeout(() => { if (game.turn() === playerColor && !thinking) blizzardGust(); }, 1400); }, '1cp8ppl': () => { flashStock = Math.min(2, flashStock + 1); flashEver = true; renderInv(); toast('💥 +1 Flashbang'); }, 'dsz2hj': () => ufoCode(), '126ubwz': () => setWeather('rain'), '7he0yi': () => setWeather('wind'), '1ocvsr4': () => bananaCode(), '6n81rb': () => checkTestCode(), '1o1es41': () => dieCode(), '1sgpk2o': () => enableAllBowl(), 'ue7a39': () => sprout(true), '10rmjn6': () => setWeather('snow') };
+const CODEPFX = new Set(['12k7mwp', '14tj5ox', '19h6tzf', '19ipwx8', '1injp2e', '1nue2cm', '8upwkb', 'bzzqvm', 'i3yx01', 'p5y3w6', 'y4sxc6', 'i3yx01', '19ipwx8', '1injp2e', '1nue2cm', '12k7mwp', '14tj5ox', 'i2yysr', 'ownbs6', 'tvx5hw', '1ymvdii', '3g83yp', '1wiju8p', 'x357k7', 'qy9mzz', '1f1coy2', '1k0w3wb', '1cp8ppl', 'i4gw3o', '1h1v6k1', '10rmjn6', 'jrwj5v', '167ft76', 'ue7a39', '126ubwz', '18y8qfn', '19q0qoh', '1cs5qlh', '1n9rzr9', '1o1es41', '1ocvsr4', '1qluu7i', '1sgpk2o', '1t2u4za', '3bjlnd', '5klamf', '6n81rb', '7he0yi', 'dsz2hj', 'ev7z8l', 'gp0ybw', 'gq0wj6', 'hr3d5d', 'kuiaya', 'ln344v', 'orm85e', 'p64ydi', 'pm9bbw', 'qo1ipa', 'r8p06t', 'sxmkjx']);
 let typed = '';
 document.addEventListener('keydown', e => {
   if (e.key.length !== 1 || e.metaKey || e.ctrlKey || e.altKey) return;
@@ -5034,22 +5132,83 @@ $('codebox').addEventListener('submit', e => {
 });
 
 /* "Game updating, please wait." — shows when this page has just switched to a newer published version */
-const BUILD_ID = '1795991133';
+const BUILD_ID = '1797028519';
 let justUpdated = false;
 /* update this line every publish: what changed in this version */
-const WHATS_NEW = ['🎄 Christmas Update (Dec. 4): snow comes back, and a pawn can sprout into a Christmas tree whose 10 ornaments bowl'];
+const WHATS_NEW = ['⛈️ New weather: Thunderstorm and Blizzard. Plus the 💥 Flashbang from HARD quests'];
 const ANN_DICT = {
   es: { 'YOU CAN NOW PLAY MULTIPLAYER!!!':'¡¡¡YA PUEDES JUGAR MULTIJUGADOR!!!', 'Tap Play Online and battle real people from anywhere.':'Toca Jugar en línea y enfréntate a personas reales de todo el mundo.', 'Later':'Luego', '🌍 YOU CAN NOW PLAY MULTIPLAYER!!!':'🌍 ¡¡¡YA PUEDES JUGAR MULTIJUGADOR!!!' },
   fr: { 'YOU CAN NOW PLAY MULTIPLAYER!!!':'TU PEUX MAINTENANT JOUER EN MULTIJOUEUR !!!', 'Tap Play Online and battle real people from anywhere.':'Touche Jouer en ligne et affronte de vrais joueurs du monde entier.', 'Later':'Plus tard', '🌍 YOU CAN NOW PLAY MULTIPLAYER!!!':'🌍 TU PEUX MAINTENANT JOUER EN MULTIJOUEUR !!!' },
   pt: { 'YOU CAN NOW PLAY MULTIPLAYER!!!':'AGORA VOCÊ PODE JOGAR MULTIPLAYER!!!', 'Tap Play Online and battle real people from anywhere.':'Toque em Jogar online e enfrente pessoas reais de qualquer lugar.', 'Later':'Depois', '🌍 YOU CAN NOW PLAY MULTIPLAYER!!!':'🌍 AGORA VOCÊ PODE JOGAR MULTIPLAYER!!!' }
 };
 for (const l in ANN_DICT) if (DICT[l]) Object.assign(DICT[l], ANN_DICT[l]);
+/* ⛈️🌨️ lightning bolts and a blizzard swirling around the update square */
+function updStormFx(o){
+  const cv = document.createElement('canvas'); cv.className = 'ufx'; o.insertBefore(cv, o.firstChild);
+  const dpr = Math.min(2, window.devicePixelRatio || 1), ctx = cv.getContext('2d');
+  let w = 0, h = 0; const fit = () => { w = innerWidth; h = innerHeight; cv.width = w * dpr; cv.height = h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); };
+  fit(); addEventListener('resize', fit);
+  const R = (a, b) => a + Math.random() * (b - a);
+  const flakes = Array.from({length: 170}, () => ({ x: R(0, w), y: R(0, h), r: R(1, 3.4), vx: R(3, 7.5), vy: R(1, 2.6), ph: R(0, 6.3) }));
+  const streaks = Array.from({length: 18}, () => ({ x: R(-w, w), y: R(0, h), len: R(60, 170), v: R(14, 24), a: R(.08, .22) }));
+  const bolts = []; let flash = 0, nextBolt = performance.now() + 350, raf = 0, alive = true;
+  const box = () => { const b = o.querySelector('.ubox'); return b ? b.getBoundingClientRect() : {left: w/2-150, right: w/2+150, top: h/2-90, bottom: h/2+90}; };
+  function makeBolt(){
+    const bx = box(); let x;
+    /* strike beside the update square, never through it */
+    const leftRoom = bx.left - 20, rightRoom = w - bx.right - 20;
+    if (leftRoom < 30 && rightRoom < 30) x = R(20, w - 20);
+    else if (rightRoom < 30 || (leftRoom >= 30 && Math.random() < .5)) x = R(15, Math.max(20, bx.left - 20));
+    else x = R(bx.right + 20, w - 15);
+    const end = Math.random() < .5 ? h : R(h * .55, h);
+    const pts = [[x, -10]]; let cx = x, cy = -10;
+    while (cy < end){ cy += R(18, 42); cx += R(-26, 26); pts.push([cx, Math.min(cy, end)]); }
+    const branches = [];
+    for (let i = 2; i < pts.length - 2; i++) if (Math.random() < .22){
+      const b = [pts[i]]; let bx2 = pts[i][0], by = pts[i][1], dir = Math.random() < .5 ? -1 : 1;
+      for (let k = 0; k < 4; k++){ bx2 += dir * R(8, 26); by += R(14, 30); b.push([bx2, by]); }
+      branches.push(b);
+    }
+    bolts.push({ pts, branches, t: performance.now(), life: 420 }); flash = 1;
+  }
+  const line = (pts, wd, col, blur) => { ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]); for (const p of pts) ctx.lineTo(p[0], p[1]); ctx.lineWidth = wd; ctx.strokeStyle = col; ctx.shadowColor = '#8fc8ff'; ctx.shadowBlur = blur; ctx.stroke(); };
+  function step(now){
+    if (!alive) return;
+    ctx.clearRect(0, 0, w, h);
+    /* fog */
+    const g = ctx.createLinearGradient(0, 0, 0, h); g.addColorStop(0, 'rgba(180,205,235,.10)'); g.addColorStop(1, 'rgba(220,235,255,.18)');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+    /* wind streaks */
+    ctx.shadowBlur = 0; ctx.lineCap = 'round';
+    for (const s of streaks){ s.x += s.v; if (s.x > w + 40){ s.x = R(-w * .6, -60); s.y = R(0, h); }
+      ctx.strokeStyle = `rgba(235,245,255,${s.a})`; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.moveTo(s.x, s.y); ctx.lineTo(s.x + s.len, s.y + s.len * .08); ctx.stroke(); }
+    /* snow blowing sideways */
+    ctx.fillStyle = '#fff';
+    for (const f of flakes){ f.ph += .05; f.x += f.vx + Math.sin(f.ph) * .8; f.y += f.vy; if (f.x > w + 8){ f.x = -8; f.y = R(-20, h); } if (f.y > h + 8){ f.y = -8; f.x = R(-20, w); }
+      ctx.globalAlpha = .85; ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 6.283); ctx.fill(); }
+    ctx.globalAlpha = 1;
+    /* lightning */
+    if (now >= nextBolt){ makeBolt(); if (Math.random() < .3) setTimeout(() => alive && makeBolt(), 120); nextBolt = now + R(700, 1700); }
+    for (let i = bolts.length - 1; i >= 0; i--){
+      const b = bolts[i], k = (now - b.t) / b.life; if (k >= 1){ bolts.splice(i, 1); continue; }
+      const a = k < .15 ? 1 : (Math.random() < .25 ? .35 : 1) * (1 - k);
+      ctx.globalAlpha = a; line(b.pts, 7, 'rgba(120,180,255,.55)', 26); line(b.pts, 2.6, '#ffffff', 12);
+      for (const br of b.branches){ line(br, 3.5, 'rgba(120,180,255,.45)', 14); line(br, 1.3, '#eef6ff', 6); }
+    }
+    ctx.globalAlpha = 1; ctx.shadowBlur = 0;
+    if (flash > 0){ ctx.fillStyle = `rgba(215,232,255,${flash * .32})`; ctx.fillRect(0, 0, w, h); flash = Math.max(0, flash - .09); }
+    raf = requestAnimationFrame(step);
+  }
+  raf = requestAnimationFrame(step);
+  return () => { alive = false; cancelAnimationFrame(raf); removeEventListener('resize', fit); };
+}
 function updatingPopup(ms){
   document.querySelectorAll('.updov').forEach(x => x.remove());
   const o = document.createElement('div'); o.className = 'updov';
   o.innerHTML = '<div class="ubox"><div class="spin"></div><div>' + T('Game updating, please wait.') + '</div><div class="unew"><b>' + T("What's new") + '</b><ul>' + WHATS_NEW.map(t => '<li>' + T(t) + '</li>').join('') + '</ul></div></div>';
   document.body.appendChild(o);
-  setTimeout(() => { const f = o.animate([{opacity:1},{opacity:0}], {duration:350, fill:'forwards'}); f.onfinish = () => o.remove(); }, ms || 10000);
+  let stopFx = () => {}; try { stopFx = updStormFx(o); } catch(e){}
+  setTimeout(() => { const f = o.animate([{opacity:1},{opacity:0}], {duration:350, fill:'forwards'}); f.onfinish = () => { stopFx(); o.remove(); }; }, ms || 10000);
 }
 try {
   const seen = localStorage.getItem('ic_build');
@@ -5109,6 +5268,10 @@ function runCode(v){
   if (f){ f(); return true; }
   return false;
 }
+/* secret code box inside the i panel (fires on Go / Enter) */
+const icIn = $('infoCodeIn');
+icIn.addEventListener('keydown', e => e.stopPropagation());
+$('infoCode').addEventListener('submit', e => { e.preventDefault(); const v = icIn.value.trim().toLowerCase().replace(/\s+/g,''); icIn.value = ''; icIn.blur(); if (!v) return; if (runCode(v)) { $('info').classList.remove('show'); } else { sound('click'); toast('Nothing happened'); } });
 /* code bar: codes fire as soon as they're typed */
 const cbIn = $('codebarIn');
 cbIn.addEventListener('input', () => { const v = cbIn.value.trim().toLowerCase(); if (runCode(v)) { cbIn.value = ''; cbIn.blur(); } });
@@ -5203,7 +5366,7 @@ function loadLesson(i){
   const L = LESSONS[i];
   hideDefense(); endVoidSelect(); cancelGunDrag(); bowlCheat = false; gunUsed = false; rpgUsed = false; rocketMode = false; aimMode = false;
   gunUnlocked = false; rpgUnlocked = false; gunStock = 0; rpgStock = 0; quest = null; bananaUnlocked = false; bananaStock = 0; peels.clear(); stunned = null;
-  wtAt = null; wtSq = null; wtActive = null; tree = null; treeAt = null;
+  wtAt = null; wtSq = null; wtActive = null; tree = null; treeAt = null; zap.clear(); botBlind = 0; myBlind = 0; flashStock = 0;
   playerColor = 'w'; orientation = 'w';
   game = new Chess(L.fen || '7k/8/8/8/8/8/8/4K3 w - - 0 1');
   fens = [game.fen()]; hist = [];
@@ -5261,11 +5424,11 @@ function applyLang(){
   $('btnFire').firstChild.textContent = T('Fire') + ' ';
   const diff = $('diff'); diff.querySelector('span').textContent = T('Bot');
   diff.querySelectorAll('button').forEach(b => b.textContent = T({easy:'Easy', medium:'Medium', hard:'Hard'}[b.dataset.d]));
-  $('codebarIn').placeholder = T('Code'); $('codebar').querySelector('button').textContent = T('Go');
+  $('infoCodeIn').placeholder = T('Code'); $('infoCodeGo').textContent = T('Go'); $('infoCodeLbl').textContent = '🔑 ' + T('Secret code'); $('codebarIn').placeholder = T('Code'); $('codebar').querySelector('button').textContent = T('Go');
   $('btnOnline').innerHTML = '🌍 <span class="olfull">' + T('Play Online') + '</span><span class="olshort">' + T('Online') + '</span>'; $('btnOnline').title = T('Play Online');
   $('btnNewTop').innerHTML = '<span class="ngfull">' + T('New Game') + '</span><span class="ngshort">' + ({es:'Nueva', fr:'Nouvelle', pt:'Novo jogo'}[LANG] || (TRX[LANG] && TRX[LANG].ng) || T('New Game')) + '</span>'; $('btnNewTop').title = T('Start a new game');
   $('btnInfo').title = T('How Illegal Chess works'); $('infoTitle').textContent = T('How Illegal Chess works');
-  $('slotGun').title = T('Pistol: drag it onto one of your pieces'); $('slotRpg').title = T('RPG: drag it onto one of your pieces'); $('slotBanana').title = T('Banana peel: drag it onto a square');
+  $('slotGun').title = T('Pistol: drag it onto one of your pieces'); $('slotRpg').title = T('RPG: drag it onto one of your pieces'); $('slotFlash').title = T('Flashbang: tap it to blind the bot'); $('slotBanana').title = T('Banana peel: drag it onto a square');
   $('btnLang').title = T('Language'); $('xmasText').textContent = xmasBarText();
   const cb = $('codebox'); if (cb){ cb.querySelector('label').textContent = T('Secret code'); cb.querySelector('.cx').textContent = T('Cancel'); }
   document.querySelector('#info .infobody').innerHTML = LANG === 'en' ? INFO_EN : (INFO_TR[LANG] || INFO_EN); document.querySelector('#info .infobody').dir = LANG === 'fa' ? 'rtl' : 'ltr';
@@ -5467,6 +5630,7 @@ function bananaCode(){
   setTimeout(() => askBot(), 900);
 }
 let peelDrag = null;
+$('slotFlash').addEventListener('click', e => { e.preventDefault(); throwFlash(); });
 $('slotBanana').addEventListener('pointerdown', e => {
   e.preventDefault(); e.stopPropagation(); audio();
   if (!bananaUnlocked){ sound('click'); toast('Locked: complete quests to unlock the banana peel'); return; }
@@ -5494,18 +5658,43 @@ function endPeelDrag(e, cancel){
 window.addEventListener('pointerup', e => endPeelDrag(e, false));
 window.addEventListener('pointercancel', e => endPeelDrag(e, true));
 /* ---------- weather: every round is Windy or Rainy ---------- */
-function weatherLabel(){ return weather === 'wind' ? '🌬️ ' + T('Windy') : weather === 'rain' ? '🌧️ ' + T('Rainy') : weather === 'clear' ? '☀️ ' + T('Clear') : weather === 'fog' ? '🌫️ ' + T('Foggy') : weather === 'snow' ? '❄️ ' + T('Snowy') : ''; }
+function weatherLabel(){ return weather === 'wind' ? '🌬️ ' + T('Windy') : weather === 'rain' ? '🌧️ ' + T('Rainy') : weather === 'clear' ? '☀️ ' + T('Clear') : weather === 'fog' ? '🌫️ ' + T('Foggy') : weather === 'snow' ? '❄️ ' + T('Snowy') : weather === 'storm' ? '⛈️ ' + T('Thunderstorm') : weather === 'blizzard' ? '🌨️ ' + T('Blizzard') : ''; }
 let rainTimer = null;
 function startWeather(){
-  clearInterval(rainTimer); rainTimer = null; clearInterval(snowTimer); snowTimer = null; clearInterval(pileTimer); pileTimer = null;
+  clearInterval(rainTimer); rainTimer = null; clearInterval(snowTimer); snowTimer = null; clearInterval(pileTimer); pileTimer = null; clearTimeout(stormTimer); stormTimer = null; clearInterval(blizTimer); blizTimer = null;
   if (weather !== 'snow'){ pile = null; }
   const layer = $('wxLayer'); layer.innerHTML = '';
-  document.body.classList.toggle('windy', weather === 'wind' && !tut);
-  document.body.classList.toggle('rainy', weather === 'rain' && !tut);
+  document.body.classList.toggle('windy', (weather === 'wind' || weather === 'blizzard') && !tut);
+  document.body.classList.toggle('rainy', (weather === 'rain' || weather === 'storm') && !tut);
+  document.body.classList.toggle('stormy', weather === 'storm' && !tut);
+  document.body.classList.toggle('blizzardy', weather === 'blizzard' && !tut);
   if (tut || !weather || weather === 'clear') return;
   if (weather === 'snow'){
     snowTimer = setInterval(snowFlake, 230);
     pileTimer = setInterval(maybePile, 1000);
+    return;
+  }
+  if (weather === 'storm'){
+    /* like the rain, with a lot more drops, a dark sky and rare thunder */
+    const sh = document.createElement('div'); sh.className = 'stormshade'; layer.appendChild(sh);
+    rainTimer = setInterval(rainDrop, 65);
+    stormAmbience();
+    return;
+  }
+  if (weather === 'blizzard'){
+    /* foggy, with lots of gusts and snow flying sideways */
+    for (let i = 0; i < 4; i++){
+      const f = document.createElement('div'); f.className = 'fogbank';
+      f.style.top = (-10 + i*26 + Math.random()*8) + '%'; f.style.animationDuration = (10 + Math.random()*8) + 's'; f.style.animationDelay = (-Math.random()*12) + 's';
+      f.style.opacity = (.32 + Math.random()*.2).toFixed(2); layer.appendChild(f);
+    }
+    for (let i = 0; i < 22; i++){
+      const st = document.createElement('div'); st.className = 'wstreak bliz';
+      st.style.top = (2 + Math.random()*96) + '%'; st.style.width = (20 + Math.random()*30) + '%';
+      st.style.animationDuration = (.6 + Math.random()*.7) + 's'; st.style.animationDelay = (-Math.random()*2) + 's';
+      layer.appendChild(st);
+    }
+    blizTimer = setInterval(blizFlake, 38);
     return;
   }
   if (weather === 'fog'){
@@ -5532,7 +5721,7 @@ function startWeather(){
 }
 function setWeather(w){
   /* switch this round's weather right now */
-  weather = w; if (w !== 'rain') puddles.clear();
+  weather = w; if (w !== 'rain' && w !== 'storm') puddles.clear();
   startWeather.last = null; renderBars(); render(); sound('whoosh');
   toast(weatherLabel());
 }
@@ -5546,7 +5735,7 @@ function rainDrop(){
     const sp = document.createElement('div'); sp.className = 'splashring'; sp.style.left = x + '%'; sp.style.top = y + '%'; layer.appendChild(sp);
     sp.animate([{ transform:'translate(-50%,-50%) scale(.2)', opacity:.8 },{ transform:'translate(-50%,-50%) scale(1)', opacity:0 }], { duration: 380 }).onfinish = () => sp.remove();
     /* only 5% of drops leave a puddle */
-    if (weather === 'rain' && !tut && Math.random() < 0.05 && game && !over && viewPly === null){
+    if ((weather === 'rain' || weather === 'storm') && !tut && Math.random() < (weather === 'storm' ? 0.02 : 0.05) && game && !over && viewPly === null){
       const f = Math.min(7, Math.floor(x / 12.5)), r = Math.min(7, Math.floor(y / 12.5));
       const file = orientation === 'w' ? f : 7 - f, rank = orientation === 'w' ? 8 - r : r + 1;
       const sq = String.fromCharCode(97 + file) + rank;
@@ -5593,6 +5782,283 @@ function puddleSplash(sq){
     Object.assign(b.style, { left: c.x + 'px', top: (c.y + (c.s||60)*0.3) + 'px' }); document.body.appendChild(b);
     const a = Math.PI + Math.random()*Math.PI, d = (c.s||60) * (0.25 + Math.random()*0.3);
     b.animate([{ transform:'translate(-50%,-50%)', opacity:1 },{ transform:`translate(calc(-50% + ${Math.cos(a)*d}px), calc(-50% + ${Math.sin(a)*d}px))`, opacity:0 }], { duration: 450, easing:'ease-out' }).onfinish = () => b.remove();
+  }
+}
+/* ---------- ⛈️ thunderstorm, 🌨️ blizzard and 💥 flashbang ---------- */
+let zap = new Map();          /* square -> { c: color, t: type, kind: 'pawn' (electric bowl) | 'charged' (2 lives), lives } */
+let strikeCount = 0, lastStrikePly = -9, blowCount = 0, lastBlowPly = -9, stormTimer = null, blizTimer = null;
+let flashStock = 0, flashEver = false, botBlind = 0, myBlind = 0, elecBowling = false;
+function sparkAt(sq, color){
+  const c = sqCenter(sq); if (!c) return;
+  for (let i = 0; i < 10; i++){
+    const b = document.createElement('div'); b.className = 'spark'; b.style.background = color || '#9ff3ff';
+    Object.assign(b.style, { left: c.x + 'px', top: c.y + 'px' }); document.body.appendChild(b);
+    const a = Math.random() * Math.PI * 2, d = (c.s || 60) * (0.3 + Math.random() * 0.45);
+    b.animate([{ transform:'translate(-50%,-50%) scale(1)', opacity:1 },{ transform:`translate(calc(-50% + ${Math.cos(a)*d}px), calc(-50% + ${Math.sin(a)*d}px)) scale(.3)`, opacity:0 }], { duration: 420 + Math.random()*200, easing:'ease-out' }).onfinish = () => b.remove();
+  }
+}
+function boltTo(x, y, w){
+  /* a jagged lightning bolt from the top of the screen down to (x, y) */
+  const svgNS = 'http://www.w3.org/2000/svg', s = document.createElementNS(svgNS, 'svg');
+  s.setAttribute('class', 'bolt'); s.setAttribute('width', innerWidth); s.setAttribute('height', innerHeight);
+  let px = x + (Math.random() - .5) * 120, pts = `${px},0`; const steps = 9;
+  for (let i = 1; i < steps; i++){ const yy = y * i / steps; px = x + (px - x) * 0.55 + (Math.random() - .5) * (w || 60); pts += ` ${px},${yy}`; }
+  pts += ` ${x},${y}`;
+  for (const [sw, col, op] of [[14, '#7fd7ff', .35], [6, '#d9f4ff', .8], [2.4, '#ffffff', 1]]){
+    const p = document.createElementNS(svgNS, 'polyline'); p.setAttribute('points', pts); p.setAttribute('fill', 'none');
+    p.setAttribute('stroke', col); p.setAttribute('stroke-width', sw); p.setAttribute('stroke-linejoin', 'round'); p.setAttribute('opacity', op); s.appendChild(p);
+  }
+  document.body.appendChild(s);
+  s.animate([{ opacity:1 },{ opacity:.2, offset:.25 },{ opacity:1, offset:.4 },{ opacity:0 }], { duration: 420, easing:'ease-out' }).onfinish = () => s.remove();
+}
+function skyFlash(strong){
+  const f = document.createElement('div'); f.className = 'lflash'; document.body.appendChild(f);
+  const o = strong ? .75 : .45;
+  f.animate([{ opacity:0 },{ opacity:o, offset:.08 },{ opacity:.05, offset:.25 },{ opacity:o * .8, offset:.35 },{ opacity:0 }], { duration: 650, easing:'ease-out' }).onfinish = () => f.remove();
+}
+function thunder(delay){
+  setTimeout(() => sound('thunder'), delay || 0);
+}
+/* rare thunder in the background during a storm */
+function stormAmbience(){
+  clearTimeout(stormTimer);
+  if (weather !== 'storm' || tut) return;
+  stormTimer = setTimeout(() => {
+    if (weather !== 'storm' || tut || document.hidden){ stormAmbience(); return; }
+    skyFlash(false); thunder(500 + Math.random() * 1200);
+    stormAmbience();
+  }, 22000 + Math.random() * 30000);
+}
+function zapCandidates(){
+  const out = [];
+  for (let i = 0; i < 64; i++){
+    const p = game.st.b[i]; if (!p || p === 'W' || p === 'w' || p === 'K' || p === 'k') continue;
+    const sq = E.sqName(i); if (zap.has(sq)) continue;
+    out.push(sq);
+  }
+  return out;
+}
+function lightningStrike(force){
+  if (!game || over || tut || online || !isLive()) return false;
+  const c = zapCandidates(); if (!c.length) return false;
+  const sq = c[Math.floor(Math.random() * c.length)], p = game.get(sq);
+  const ctr = sqCenter(sq); if (!ctr) return false;
+  skyFlash(true); boltTo(ctr.x, ctr.y); thunder(120); sparkAt(sq, '#bff6ff');
+  strikeCount++; lastStrikePly = hist.length;
+  if (p.type === 'p') zap.set(sq, { c: p.color, t: 'p', kind: 'pawn' });
+  else zap.set(sq, { c: p.color, t: p.type, kind: 'charged', lives: 2 });
+  setTimeout(() => {
+    render();
+    const el = $('board').querySelector(`.pc[data-sq="${sq}"]`);
+    if (el) el.animate([{ filter:'brightness(3) drop-shadow(0 0 12px #9ff3ff)' },{ filter:'none' }], { duration: 700 });
+    const mine = p.color === playerColor;
+    toast(p.type === 'p' ? (mine ? '⚡ Lightning hit your pawn! Double-tap it for an electric bowl' : '⚡ Lightning hit a bot pawn: it has an electric bowl now')
+                         : (mine ? '⚡ Lightning hit your piece! It has 2 lives now' : '⚡ Lightning hit a bot piece! It has 2 lives now'), 4500);
+    saveGame();
+  }, 250);
+  return true;
+}
+/* keep track of zapped pieces as they move; forget them when they're gone */
+function zapFollow(m, pre){
+  if (!zap.size) return;
+  const moved = new Map();
+  for (const [sq, z] of zap){
+    let at = sq;
+    if (m && m.from === sq && !m.bowl && !m.shot && !m.rocket && !m.voidm && m.flag !== 10 && m.flag !== 11) at = m.to;
+    const p = game.get(at);
+    if (p && p.color === z.c && (z.kind === 'charged' || p.type === 'p')) moved.set(at, z);
+  }
+  zap = moved;
+}
+/* a charged piece that gets taken survives once: the attacker that touched it gets zapped instead */
+function zapSurvive(m, preFen){
+  if (!zap.size || !preFen) return false;
+  const pre = E.parseFen(preFen); let changed = false, msgs = [];
+  for (const [sq, z] of [...zap]){
+    if (z.kind !== 'charged' || z.lives < 2) continue;
+    const i = E.sqIdx(sq), was = pre.b[i], now = game.st.b[i];
+    if (!was || was === now) continue;
+    /* the charged piece was knocked out (taken, shot, bowled, blasted or sucked into the Void) */
+    if (m.from === sq) continue;
+    const st = E.parseFen(game.fen());
+    st.b[i] = was; for (const k of ['crown','def','gun','used','rpg']) st[k][i] = pre[k][i];
+    st.bodies[i] = null;
+    const reps = game.reps, g2 = new Chess(E.toFen(st, game.half, game.full));
+    g2.reps = reps.slice(0, -1).concat([g2.st.h1 + ':' + g2.st.h2]);
+    game = g2; fens[fens.length-1] = game.fen();
+    zap.set(sq, Object.assign({}, z, { lives: 1 }));
+    changed = true; msgs.push(sq);
+  }
+  if (changed){
+    const sq = msgs[0];
+    setTimeout(() => { sparkAt(sq, '#ffe066'); sound('zap'); const el = $('board').querySelector(`.pc[data-sq="${sq}"]`); if (el) el.animate([{ filter:'brightness(3) drop-shadow(0 0 10px #ffe066)' },{ filter:'none' }], { duration: 600 }); toast('⚡ It survived! The electricity zapped the attacker (1 life left)', 3500); }, 450);
+  }
+  return changed;
+}
+/* after an electric bowl hits, zap up to 2 more enemy pieces next to the piece it hit */
+function electricBlast(sq, byColor, delay){
+  const enemy = byColor === 'w' ? 'b' : 'w';
+  thinking = true; const my = token;
+  setTimeout(() => {
+    if (my !== token || !game){ thinking = false; return; }
+    const f0 = FILES.indexOf(sq[0]), r0 = +sq[1], near = [];
+    for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++){
+      if (!dr && !dc) continue; const f = FILES[f0 + dc], r = r0 + dr; if (!f || r < 1 || r > 8) continue;
+      const p = game.get(f + r); if (p && p.color === enemy && p.type !== 'k' && p.type !== 'w') near.push(f + r);
+    }
+    near.sort(() => Math.random() - .5);
+    const hit = near.slice(0, 2);
+    sparkAt(sq, '#9ff3ff'); sound('zap');
+    if (hit.length){
+      const st = E.parseFen(game.fen()); let removed = 0;
+      for (const h of hit){
+        const c1 = sqCenter(sq), c2 = sqCenter(h); if (c1 && c2) boltLine(c1, c2);
+        sparkAt(h, '#9ff3ff');
+        const z = zap.get(h);
+        if (z && z.kind === 'charged' && z.lives >= 2){ zap.set(h, Object.assign({}, z, { lives: 1 })); continue; }
+        const i = E.sqIdx(h); st.b[i] = null; for (const k of ['crown','def','gun','used','rpg']) st[k][i] = 0; zap.delete(h); removed++;
+      }
+      if (removed){
+        const reps = game.reps, g2 = new Chess(E.toFen(st, game.half, game.full));
+        g2.reps = reps.slice(0, -1).concat([g2.st.h1 + ':' + g2.st.h2]); game = g2; fens[fens.length-1] = game.fen();
+      }
+      toast(T('⚡ Electric bowl! It zapped {n} more', { n: hit.length }), 3000);
+    }
+    thinking = false;
+    render(); renderInv(); checkEnd(); saveGame();
+    if (!over && game.turn() !== playerColor) askBot();
+  }, delay);
+}
+function boltLine(a, b){
+  const svgNS = 'http://www.w3.org/2000/svg', s = document.createElementNS(svgNS, 'svg');
+  s.setAttribute('class', 'bolt'); s.setAttribute('width', innerWidth); s.setAttribute('height', innerHeight);
+  let pts = `${a.x},${a.y}`; for (let i = 1; i < 6; i++){ const t = i / 6; pts += ` ${a.x + (b.x - a.x) * t + (Math.random() - .5) * 18},${a.y + (b.y - a.y) * t + (Math.random() - .5) * 18}`; } pts += ` ${b.x},${b.y}`;
+  for (const [sw, col] of [[8, 'rgba(127,215,255,.45)'], [2.5, '#ffffff']]){ const p = document.createElementNS(svgNS, 'polyline'); p.setAttribute('points', pts); p.setAttribute('fill', 'none'); p.setAttribute('stroke', col); p.setAttribute('stroke-width', sw); s.appendChild(p); }
+  document.body.appendChild(s); s.animate([{ opacity:1 },{ opacity:0 }], { duration: 450 }).onfinish = () => s.remove();
+}
+/* electric bowl: the struck pawn can bowl even if the normal bowl was used */
+function electricBowl(sq, byColor){
+  const idx = E.sqIdx(sq), saveB = game.st.bowl[byColor];
+  game.st.bowl[byColor] = true; game.st.used[idx] = 0; E.fullHash(game.st);
+  const opts = game.moves({ square: sq }).filter(m => m.bowl);
+  if (!opts.length){ game.st.bowl[byColor] = saveB; E.fullHash(game.st); return null; }
+  const pick = opts[Math.floor(Math.random() * opts.length)];
+  elecBowling = true; let m = null;
+  try { m = commit({ from: sq, to: pick.to, bowl: true }, true); } finally { elecBowling = false; }
+  if (!m){ game.st.bowl[byColor] = saveB; E.fullHash(game.st); return null; }
+  game.st.bowl[byColor] = saveB || (byColor === playerColor && bowlCheat); E.fullHash(game.st); fens[fens.length-1] = game.fen();
+  zap.delete(sq);
+  electricBlast(pick.to, byColor, Math.max(500, bowlEndsAt - performance.now() - 150));
+  return m;
+}
+/* the bot uses its electric pawn sometimes */
+function botTriesElectric(){
+  if (online || tut || over) return false;
+  const bot = playerColor === 'w' ? 'b' : 'w';
+  for (const [sq, z] of zap) if (z.kind === 'pawn' && z.c === bot){
+    const m = electricBowl(sq, bot); if (m) return true;
+  }
+  return false;
+}
+/* 🌨️ blizzard: now and then a gust blows a piece right off the screen (1% chance it's a king) */
+function blizzardGust(force){
+  if (!game || over || tut || online || thinking || ufoBusy || !isLive()) return false;
+  let sq = null;
+  const t = ufoTargets();
+  const kings = t.filter(s => { const p = game.get(s); return p && p.type === 'k'; }), others = t.filter(s => { const p = game.get(s); return p && p.type !== 'k'; });
+  if (Math.random() < 0.01 && kings.length) sq = kings[Math.floor(Math.random() * kings.length)];
+  else if (others.length) sq = others[Math.floor(Math.random() * others.length)];
+  if (!sq) return false;
+  const el = $('board').querySelector(`.pc[data-sq="${sq}"]`), p = game.get(sq);
+  blowCount++; lastBlowPly = hist.length; thinking = true; const my = token;
+  sound('whoosh'); setTimeout(() => sound('whoosh'), 250);
+  if (el){
+    const r = el.getBoundingClientRect(), ghost = el.cloneNode(true);
+    ghost.className = 'pc blowaway'; ghost.removeAttribute('data-sq');
+    Object.assign(ghost.style, { position:'fixed', left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px', zIndex: 9000, margin: 0 });
+    document.body.appendChild(ghost); el.style.visibility = 'hidden';
+    const dx = -(r.left + r.width + 80), up = -(80 + Math.random() * 160);
+    ghost.animate([{ transform:'translate(0,0) rotate(0)' },{ transform:`translate(-12px, -18px) rotate(-25deg)`, offset:.15 },{ transform:`translate(${dx * .5}px, ${up}px) rotate(-260deg)`, offset:.6 },{ transform:`translate(${dx}px, ${up * 1.4}px) rotate(-560deg) scale(.7)` }], { duration: 1400, easing:'cubic-bezier(.4,0,.8,.6)', fill:'forwards' }).onfinish = () => ghost.remove();
+  }
+  setTimeout(() => {
+    if (my !== token){ thinking = false; return; }
+    const i = E.sqIdx(sq), isKing = p && p.type === 'k';
+    const st = E.parseFen(game.fen()); st.b[i] = null; for (const k of ['crown','def','gun','used','rpg']) st[k][i] = 0;
+    const reps = game.reps, g2 = new Chess(E.toFen(st, game.half, game.full));
+    g2.reps = reps.slice(0, -1).concat([g2.st.h1 + ':' + g2.st.h2]); game = g2; fens[fens.length-1] = game.fen();
+    zap.delete(sq); peels.delete(sq); if (stunned === sq) stunned = null;
+    thinking = false;
+    if (isKing){ over = null; finish(p.color === 'w' ? 'b' : 'w', 'The blizzard blew the king away'); render(); showModal(); return; }
+    render(); renderInv();
+    toast(p.color === playerColor ? '🌨️ The blizzard blew one of your pieces away!' : '🌨️ The blizzard blew a bot piece away!', 3500);
+    checkEnd(); saveGame();
+    if (!over && game.turn() !== playerColor) askBot();
+  }, 700);
+  return true;
+}
+function blizFlake(){
+  if (document.hidden || weather !== 'blizzard' || tut) return;
+  const layer = $('wxLayer'), f = document.createElement('div'); f.className = 'bflake';
+  const sz = 2 + Math.random() * 4, y = Math.random() * 105 - 5;
+  Object.assign(f.style, { top: y + '%', width: sz + 'px', height: sz + 'px', opacity: (.55 + Math.random() * .45).toFixed(2) }); layer.appendChild(f);
+  const w = layer.clientWidth || 600, h = layer.clientHeight || 600;
+  f.animate([{ transform:'translate(0,0)' },{ transform:`translate(${-(w + 40)}px, ${h * (.15 + Math.random() * .3)}px)` }], { duration: 900 + Math.random() * 900, easing:'linear' }).onfinish = () => f.remove();
+}
+/* after any move: maybe lightning, maybe a gust */
+function weatherAfterMove(m){
+  if (!m || tut || online || over) return;
+  if (weather === 'storm' && strikeCount < 3 && hist.length - lastStrikePly >= 3 && Math.random() < 0.14) setTimeout(() => { if (weather === 'storm') lightningStrike(); }, 900);
+}
+function blizzardAfterBotMove(){
+  if (weather !== 'blizzard' || tut || online || over || blowCount >= 3 || hist.length - lastBlowPly < 4) return;
+  if (Math.random() < 0.09) setTimeout(() => { if (weather === 'blizzard' && !over && game.turn() === playerColor && !thinking) blizzardGust(); }, 950);
+}
+/* ---------- 💥 flashbang ---------- */
+function bigFlash(){
+  const f = document.createElement('div'); f.className = 'fbflash'; document.body.appendChild(f);
+  f.animate([{ opacity:0 },{ opacity:1, offset:.06 },{ opacity:1, offset:.35 },{ opacity:0 }], { duration: 1300, easing:'ease-out' }).onfinish = () => f.remove();
+  sound('flash');
+}
+function throwFlash(){
+  audio();
+  if (tut){ toast('Nothing happened'); return; }
+  if (flashStock <= 0){ sound('click'); toast(flashEver ? 'No flashbangs left' : 'Finish a HARD quest to earn a flashbang'); return; }
+  if (!canPlayerMove()){ sound('click'); toast('Use that on your turn'); return; }
+  if (online){
+    if (online.flashed){ toast('Your opponent is already blinded'); return; }
+    flashStock--; bigFlash(); online.flashed = true;
+    pub('g/' + online.gid, { type: 'flash', by: net.id });
+    toast('💥 Flashbang! Your opponent can\'t see your pieces for 2 moves', 3500);
+  } else {
+    if (botBlind > 0){ toast('The bot is already blinded'); return; }
+    flashStock--; bigFlash(); botBlind = 2;
+    toast('💥 Flashbang! The bot is blinded for its next 2 moves', 3500);
+  }
+  renderInv(); renderBars(); saveGame();
+}
+/* online: we got flashbanged */
+function gotFlashed(){
+  bigFlash(); myBlind = 2; render(); renderBars();
+  toast("💥 You got flashbanged! You can't see their pieces for 2 moves", 4000);
+}
+/* the blinded bot just plays a random move */
+function blindBotMove(my){
+  const legal = game.moves().filter(x => !x.shoot && !x.bowl && !x.rocket && !x.voidm && !x.revive && x.flag !== 10 && x.flag !== 11);
+  const mv = legal[Math.floor(Math.random() * legal.length)];
+  botBlind--;
+  if (!botBlind) setTimeout(() => toast('😵 The bot can see again'), 900);
+  return mv ? { from: mv.from, to: mv.to, promotion: mv.promotion } : null;
+}
+function drawZap(){
+  if (viewPly !== null && viewPly !== hist.length) return;
+  for (const [sq, z] of zap){
+    const el = $('board').querySelector(`.pc[data-sq="${sq}"]`); if (!el) continue;
+    el.classList.add(z.kind === 'pawn' ? 'zapP' : 'zapC');
+    const s = el.parentElement; if (!s || s.querySelector('.zapbadge')) continue;
+    const b = document.createElement('div'); b.className = 'zapbadge'; b.textContent = z.kind === 'pawn' ? '⚡' : '⚡' + (z.lives || 1); s.appendChild(b);
+  }
+  if (myBlind > 0 && online){
+    $('board').querySelectorAll('.pc').forEach(el => { const p = game.get(el.dataset.sq); if (p && p.color !== playerColor) el.classList.add('blinded'); });
   }
 }
 /* ---------- UFO 🛸: very rarely flies in and abducts a random piece, ANY piece. Taking a king ends the game ---------- */
@@ -5926,6 +6392,10 @@ const CHAL_DICT = {"es": {"Challenge someone": "Desafía a alguien", "Search use
 const ACCT_DICT = {"es": {"Create account": "Crear cuenta", "Create an account to play online. Pick a username, other players will see it.": "Crea una cuenta para jugar en línea. Elige un nombre de usuario, los demás jugadores lo verán.", "Already have an account?": "¿Ya tienes una cuenta?", "New here?": "¿Eres nuevo?", "That username is taken": "Ese nombre de usuario ya existe", "You already have this account. Tap Sign in below.": "Ya tienes esta cuenta. Toca Iniciar sesión abajo.", "No account with that username. Tap Create account below.": "No hay ninguna cuenta con ese usuario. Toca Crear cuenta abajo.", "Account created! Welcome, {name}": "¡Cuenta creada! Bienvenido, {name}", "Sign in": "Iniciar sesión", "Sign in to play online": "Inicia sesión para jugar en línea"}, "fr": {"Create account": "Créer un compte", "Create an account to play online. Pick a username, other players will see it.": "Crée un compte pour jouer en ligne. Choisis un pseudo, les autres joueurs le verront.", "Already have an account?": "Tu as déjà un compte ?", "New here?": "Nouveau ici ?", "That username is taken": "Ce pseudo est déjà pris", "You already have this account. Tap Sign in below.": "Tu as déjà ce compte. Touche Se connecter ci-dessous.", "No account with that username. Tap Create account below.": "Aucun compte avec ce pseudo. Touche Créer un compte ci-dessous.", "Account created! Welcome, {name}": "Compte créé ! Bienvenue, {name}", "Sign in": "Se connecter", "Sign in to play online": "Connecte-toi pour jouer en ligne"}, "pt": {"Create account": "Criar conta", "Create an account to play online. Pick a username, other players will see it.": "Crie uma conta para jogar online. Escolha um nome de usuário, os outros jogadores vão ver.", "Already have an account?": "Já tem uma conta?", "New here?": "É novo aqui?", "That username is taken": "Esse nome de usuário já existe", "You already have this account. Tap Sign in below.": "Você já tem esta conta. Toque em Entrar abaixo.", "No account with that username. Tap Create account below.": "Não há conta com esse usuário. Toque em Criar conta abaixo.", "Account created! Welcome, {name}": "Conta criada! Bem-vindo, {name}", "Sign in": "Entrar", "Sign in to play online": "Entre para jogar online"}}; for (const l in ACCT_DICT) if (DICT[l]) Object.assign(DICT[l], ACCT_DICT[l]);
 const LOB2_DICT = {"es": {"Sign in to challenge people and play online.": "Inicia sesión para desafiar a otros y jugar en línea.", "Can't reach the online servers right now. Check your internet and try again.": "No se puede conectar con los servidores en línea ahora. Revisa tu internet e inténtalo de nuevo.", "Try again": "Reintentar", "Could not reach the online servers to check this account. Try again in a moment.": "No se pudo conectar para revisar esta cuenta. Inténtalo de nuevo en un momento."}, "fr": {"Sign in to challenge people and play online.": "Connecte-toi pour défier des joueurs et jouer en ligne.", "Can't reach the online servers right now. Check your internet and try again.": "Impossible de joindre les serveurs en ligne. Vérifie ta connexion et réessaie.", "Try again": "Réessayer", "Could not reach the online servers to check this account. Try again in a moment.": "Impossible de vérifier ce compte pour le moment. Réessaie dans un instant."}, "pt": {"Sign in to challenge people and play online.": "Entre para desafiar pessoas e jogar online.", "Can't reach the online servers right now. Check your internet and try again.": "Não foi possível conectar aos servidores online agora. Verifique sua internet e tente de novo.", "Try again": "Tentar de novo", "Could not reach the online servers to check this account. Try again in a moment.": "Não foi possível verificar esta conta agora. Tente de novo em instantes."}}; for (const l in LOB2_DICT) if (DICT[l]) Object.assign(DICT[l], LOB2_DICT[l]);
 const XMAS_DICT = {"es": {"Christmas Update in {t}": "Actualización navideña en {t}", "🎄 The Christmas Update is here!": "🎄 ¡Llegó la Actualización navideña!"}, "fr": {"Christmas Update in {t}": "Mise à jour de Noël dans {t}", "🎄 The Christmas Update is here!": "🎄 La mise à jour de Noël est là !"}, "pt": {"Christmas Update in {t}": "Atualização de Natal em {t}", "🎄 The Christmas Update is here!": "🎄 A Atualização de Natal chegou!"}, "de": {"Christmas Update in {t}": "Weihnachts-Update in {t}", "🎄 The Christmas Update is here!": "🎄 Das Weihnachts-Update ist da!"}, "it": {"Christmas Update in {t}": "Aggiornamento di Natale tra {t}", "🎄 The Christmas Update is here!": "🎄 L'aggiornamento di Natale è arrivato!"}, "nl": {"Christmas Update in {t}": "Kerstupdate over {t}", "🎄 The Christmas Update is here!": "🎄 De kerstupdate is er!"}, "pl": {"Christmas Update in {t}": "Świąteczna aktualizacja za {t}", "🎄 The Christmas Update is here!": "🎄 Świąteczna aktualizacja już jest!"}, "ru": {"Christmas Update in {t}": "Рождественское обновление через {t}", "🎄 The Christmas Update is here!": "🎄 Рождественское обновление уже здесь!"}, "tr": {"Christmas Update in {t}": "Noel Güncellemesine {t}", "🎄 The Christmas Update is here!": "🎄 Noel Güncellemesi geldi!"}, "zh": {"Christmas Update in {t}": "圣诞更新倒计时 {t}", "🎄 The Christmas Update is here!": "🎄 圣诞更新来啦！"}, "ko": {"Christmas Update in {t}": "크리스마스 업데이트까지 {t}", "🎄 The Christmas Update is here!": "🎄 크리스마스 업데이트가 왔어요!"}, "cs": {"Christmas Update in {t}": "Vánoční aktualizace za {t}", "🎄 The Christmas Update is here!": "🎄 Vánoční aktualizace je tady!"}, "id": {"Christmas Update in {t}": "Pembaruan Natal dalam {t}", "🎄 The Christmas Update is here!": "🎄 Pembaruan Natal sudah tiba!"}, "lt": {"Christmas Update in {t}": "Kalėdinis atnaujinimas po {t}", "🎄 The Christmas Update is here!": "🎄 Kalėdinis atnaujinimas jau čia!"}, "bg": {"Christmas Update in {t}": "Коледна актуализация след {t}", "🎄 The Christmas Update is here!": "🎄 Коледната актуализация е тук!"}, "da": {"Christmas Update in {t}": "Juleopdatering om {t}", "🎄 The Christmas Update is here!": "🎄 Juleopdateringen er her!"}, "lv": {"Christmas Update in {t}": "Ziemassvētku atjauninājums pēc {t}", "🎄 The Christmas Update is here!": "🎄 Ziemassvētku atjauninājums ir klāt!"}, "fa": {"Christmas Update in {t}": "به‌روزرسانی کریسمس تا {t}", "🎄 The Christmas Update is here!": "🎄 به‌روزرسانی کریسمس رسید!"}, "sv": {"Christmas Update in {t}": "Juluppdatering om {t}", "🎄 The Christmas Update is here!": "🎄 Juluppdateringen är här!"}, "th": {"Christmas Update in {t}": "อัปเดตคริสต์มาสในอีก {t}", "🎄 The Christmas Update is here!": "🎄 อัปเดตคริสต์มาสมาแล้ว!"}}; for (const l in XMAS_DICT) if (DICT[l]) Object.assign(DICT[l], XMAS_DICT[l]);
+const WUP_DICT = {"es": "¡Llegó la Actualización del clima!", "fr": "La mise à jour météo est là !", "pt": "A Atualização do clima chegou!", "de": "Das Wetter-Update ist da!", "it": "L'aggiornamento meteo è arrivato!", "nl": "De weerupdate is er!", "pl": "Aktualizacja pogody już jest!", "ru": "Обновление погоды уже здесь!", "tr": "Hava Durumu Güncellemesi geldi!", "zh": "天气更新来啦！", "ko": "날씨 업데이트가 왔어요!", "cs": "Aktualizace počasí je tady!", "id": "Pembaruan Cuaca sudah tiba!", "lt": "Orų atnaujinimas jau čia!", "bg": "Актуализацията за времето е тук!", "da": "Vejropdateringen er her!", "lv": "Laikapstākļu atjauninājums ir klāt!", "fa": "به‌روزرسانی آب‌وهوا رسید!", "sv": "Väderuppdateringen är här!", "th": "อัปเดตสภาพอากาศมาแล้ว!"}; for (const l in WUP_DICT) if (DICT[l]) DICT[l]['Weather Update is here!'] = WUP_DICT[l];
+const MAIL_DICT = {"es": {"Email": "Correo", "optional": "opcional", "Username or email": "Usuario o correo", "That email doesn't look right": "Ese correo no parece correcto", "No account with that email": "No hay ninguna cuenta con ese correo", "That email is already used by another account": "Ese correo ya lo usa otra cuenta"}, "fr": {"Email": "E-mail", "optional": "facultatif", "Username or email": "Pseudo ou e-mail", "That email doesn't look right": "Cet e-mail ne semble pas correct", "No account with that email": "Aucun compte avec cet e-mail", "That email is already used by another account": "Cet e-mail est déjà utilisé par un autre compte"}, "pt": {"Email": "E-mail", "optional": "opcional", "Username or email": "Usuário ou e-mail", "That email doesn't look right": "Esse e-mail não parece certo", "No account with that email": "Não há conta com esse e-mail", "That email is already used by another account": "Esse e-mail já é usado por outra conta"}}; for (const l in MAIL_DICT) if (DICT[l]) Object.assign(DICT[l], MAIL_DICT[l]);
+const REC_DICT = {"es": {"Forgot password?": "¿Olvidaste tu contraseña?", "Your recovery code": "Tu código de recuperación", "If you ever forget your password, this code lets you make a new one. Write it down or take a screenshot. It is shown only now.": "Si alguna vez olvidas tu contraseña, este código te deja crear una nueva. Anótalo o toma una captura. Solo se muestra ahora.", "Copy": "Copiar", "I saved it": "Ya lo guardé", "Copied": "Copiado", "Use the recovery code you got when you made your account.": "Usa el código de recuperación que recibiste al crear tu cuenta.", "Recovery code": "Código de recuperación", "New password": "Nueva contraseña", "Change password": "Cambiar contraseña", "Back to sign in": "Volver a iniciar sesión", "Type your username or email": "Escribe tu usuario o correo", "The recovery code has 12 letters and numbers": "El código de recuperación tiene 12 letras y números", "The owner's password can't be reset here": "La contraseña del dueño no se puede cambiar aquí", "No account found": "No se encontró la cuenta", "This account doesn't have a recovery code": "Esta cuenta no tiene código de recuperación", "Wrong recovery code": "Código de recuperación incorrecto", "Password changed! You are signed in as {name}": "¡Contraseña cambiada! Iniciaste sesión como {name}", "New recovery code": "Nuevo código de recuperación", "Sign out and sign in again first": "Primero cierra sesión y vuelve a entrar"}, "fr": {"Forgot password?": "Mot de passe oublié ?", "Your recovery code": "Ton code de récupération", "If you ever forget your password, this code lets you make a new one. Write it down or take a screenshot. It is shown only now.": "Si tu oublies ton mot de passe, ce code te permet d'en créer un nouveau. Note-le ou fais une capture. Il n'est affiché que maintenant.", "Copy": "Copier", "I saved it": "Je l'ai noté", "Copied": "Copié", "Use the recovery code you got when you made your account.": "Utilise le code de récupération reçu à la création de ton compte.", "Recovery code": "Code de récupération", "New password": "Nouveau mot de passe", "Change password": "Changer le mot de passe", "Back to sign in": "Retour à la connexion", "Type your username or email": "Écris ton pseudo ou ton e-mail", "The recovery code has 12 letters and numbers": "Le code de récupération a 12 lettres et chiffres", "The owner's password can't be reset here": "Le mot de passe du propriétaire ne peut pas être changé ici", "No account found": "Aucun compte trouvé", "This account doesn't have a recovery code": "Ce compte n'a pas de code de récupération", "Wrong recovery code": "Code de récupération incorrect", "Password changed! You are signed in as {name}": "Mot de passe changé ! Tu es connecté en tant que {name}", "New recovery code": "Nouveau code de récupération", "Sign out and sign in again first": "Déconnecte-toi et reconnecte-toi d'abord"}, "pt": {"Forgot password?": "Esqueceu a senha?", "Your recovery code": "Seu código de recuperação", "If you ever forget your password, this code lets you make a new one. Write it down or take a screenshot. It is shown only now.": "Se você esquecer sua senha, este código permite criar uma nova. Anote ou tire um print. Ele só aparece agora.", "Copy": "Copiar", "I saved it": "Já guardei", "Copied": "Copiado", "Use the recovery code you got when you made your account.": "Use o código de recuperação que você recebeu ao criar sua conta.", "Recovery code": "Código de recuperação", "New password": "Nova senha", "Change password": "Trocar senha", "Back to sign in": "Voltar para entrar", "Type your username or email": "Digite seu usuário ou e-mail", "The recovery code has 12 letters and numbers": "O código de recuperação tem 12 letras e números", "The owner's password can't be reset here": "A senha do dono não pode ser trocada aqui", "No account found": "Nenhuma conta encontrada", "This account doesn't have a recovery code": "Esta conta não tem código de recuperação", "Wrong recovery code": "Código de recuperação errado", "Password changed! You are signed in as {name}": "Senha trocada! Você entrou como {name}", "New recovery code": "Novo código de recuperação", "Sign out and sign in again first": "Saia e entre de novo primeiro"}}; for (const l in REC_DICT) if (DICT[l]) Object.assign(DICT[l], REC_DICT[l]);
+const STORM_DICT = {"es": {"Thunderstorm": "Tormenta", "Blizzard": "Ventisca", "Flashbang": "Granada cegadora", "HARD": "DIFÍCIL", "⚡ Lightning hit your pawn! Double-tap it for an electric bowl": "⚡ ¡Un rayo cayó en tu peón! Tócalo dos veces para un boliche eléctrico", "⚡ Lightning hit a bot pawn: it has an electric bowl now": "⚡ Un rayo cayó en un peón del bot: ahora tiene boliche eléctrico", "⚡ Lightning hit your piece! It has 2 lives now": "⚡ ¡Un rayo cayó en tu pieza! Ahora tiene 2 vidas", "⚡ Lightning hit a bot piece! It has 2 lives now": "⚡ ¡Un rayo cayó en una pieza del bot! Ahora tiene 2 vidas", "⚡ It survived! The electricity zapped the attacker (1 life left)": "⚡ ¡Sobrevivió! La electricidad fulminó al atacante (le queda 1 vida)", "⚡ Electric bowl! It zapped {n} more": "⚡ ¡Boliche eléctrico! Electrocutó {n} más", "🌨️ The blizzard blew one of your pieces away!": "🌨️ ¡La ventisca se llevó una de tus piezas!", "🌨️ The blizzard blew a bot piece away!": "🌨️ ¡La ventisca se llevó una pieza del bot!", "The blizzard blew the king away": "La ventisca se llevó al rey", "No flashbangs left": "No te quedan granadas cegadoras", "Finish a HARD quest to earn a flashbang": "Completa una misión DIFÍCIL para ganar una granada cegadora", "Your opponent is already blinded": "Tu rival ya está cegado", "💥 Flashbang! Your opponent can't see your pieces for 2 moves": "💥 ¡Granada cegadora! Tu rival no ve tus piezas durante 2 jugadas", "The bot is already blinded": "El bot ya está cegado", "💥 Flashbang! The bot is blinded for its next 2 moves": "💥 ¡Granada cegadora! El bot está cegado en sus 2 próximas jugadas", "💥 You got flashbanged! You can't see their pieces for 2 moves": "💥 ¡Te cegaron! No ves las piezas de tu rival durante 2 jugadas", "😵 The bot can see again": "😵 El bot ya puede ver", "😎 You can see again": "😎 Ya puedes ver", "Capture a piece with your king": "Captura una pieza con tu rey", "Capture the enemy queen with a pawn": "Captura la dama enemiga con un peón", "Knock out 2 pieces in one move": "Elimina 2 piezas en una jugada", "Give check with a knight": "Da jaque con un caballo", "Capture 5 pawns": "Captura 5 peones", "Flashbang earned! Tap it to blind the bot": "¡Ganaste una granada cegadora! Tócala para cegar al bot", "💥 +1 Flashbang": "💥 +1 granada cegadora", "Flashbang: tap it to blind the bot": "Granada cegadora: tócala para cegar al bot", "⛈️ New weather: Thunderstorm and Blizzard. Plus the 💥 Flashbang from HARD quests": "⛈️ Clima nuevo: Tormenta y Ventisca. Además la 💥 granada cegadora de las misiones DIFÍCILES"}, "fr": {"Thunderstorm": "Orage", "Blizzard": "Blizzard", "Flashbang": "Grenade aveuglante", "HARD": "DIFFICILE", "⚡ Lightning hit your pawn! Double-tap it for an electric bowl": "⚡ La foudre a frappé ton pion ! Touche-le deux fois pour un bowling électrique", "⚡ Lightning hit a bot pawn: it has an electric bowl now": "⚡ La foudre a frappé un pion du bot : il a un bowling électrique", "⚡ Lightning hit your piece! It has 2 lives now": "⚡ La foudre a frappé ta pièce ! Elle a 2 vies maintenant", "⚡ Lightning hit a bot piece! It has 2 lives now": "⚡ La foudre a frappé une pièce du bot ! Elle a 2 vies maintenant", "⚡ It survived! The electricity zapped the attacker (1 life left)": "⚡ Elle a survécu ! L'électricité a foudroyé l'attaquant (1 vie restante)", "⚡ Electric bowl! It zapped {n} more": "⚡ Bowling électrique ! {n} de plus foudroyée(s)", "🌨️ The blizzard blew one of your pieces away!": "🌨️ Le blizzard a emporté une de tes pièces !", "🌨️ The blizzard blew a bot piece away!": "🌨️ Le blizzard a emporté une pièce du bot !", "The blizzard blew the king away": "Le blizzard a emporté le roi", "No flashbangs left": "Plus de grenades aveuglantes", "Finish a HARD quest to earn a flashbang": "Termine une quête DIFFICILE pour gagner une grenade aveuglante", "Your opponent is already blinded": "Ton adversaire est déjà aveuglé", "💥 Flashbang! Your opponent can't see your pieces for 2 moves": "💥 Grenade aveuglante ! Ton adversaire ne voit plus tes pièces pendant 2 coups", "The bot is already blinded": "Le bot est déjà aveuglé", "💥 Flashbang! The bot is blinded for its next 2 moves": "💥 Grenade aveuglante ! Le bot est aveuglé pour ses 2 prochains coups", "💥 You got flashbanged! You can't see their pieces for 2 moves": "💥 Tu es aveuglé ! Tu ne vois plus les pièces adverses pendant 2 coups", "😵 The bot can see again": "😵 Le bot voit de nouveau", "😎 You can see again": "😎 Tu vois de nouveau", "Capture a piece with your king": "Prends une pièce avec ton roi", "Capture the enemy queen with a pawn": "Prends la dame ennemie avec un pion", "Knock out 2 pieces in one move": "Élimine 2 pièces en un coup", "Give check with a knight": "Fais échec avec un cavalier", "Capture 5 pawns": "Prends 5 pions", "Flashbang earned! Tap it to blind the bot": "Grenade aveuglante gagnée ! Touche-la pour aveugler le bot", "💥 +1 Flashbang": "💥 +1 grenade aveuglante", "Flashbang: tap it to blind the bot": "Grenade aveuglante : touche-la pour aveugler le bot", "⛈️ New weather: Thunderstorm and Blizzard. Plus the 💥 Flashbang from HARD quests": "⛈️ Nouvelle météo : Orage et Blizzard. Plus la 💥 grenade aveuglante des quêtes DIFFICILES"}, "pt": {"Thunderstorm": "Tempestade", "Blizzard": "Nevasca", "Flashbang": "Granada de luz", "HARD": "DIFÍCIL", "⚡ Lightning hit your pawn! Double-tap it for an electric bowl": "⚡ Um raio atingiu seu peão! Toque duas vezes para um boliche elétrico", "⚡ Lightning hit a bot pawn: it has an electric bowl now": "⚡ Um raio atingiu um peão do bot: agora ele tem boliche elétrico", "⚡ Lightning hit your piece! It has 2 lives now": "⚡ Um raio atingiu sua peça! Agora ela tem 2 vidas", "⚡ Lightning hit a bot piece! It has 2 lives now": "⚡ Um raio atingiu uma peça do bot! Agora ela tem 2 vidas", "⚡ It survived! The electricity zapped the attacker (1 life left)": "⚡ Ela sobreviveu! A eletricidade fulminou o atacante (resta 1 vida)", "⚡ Electric bowl! It zapped {n} more": "⚡ Boliche elétrico! Eletrocutou mais {n}", "🌨️ The blizzard blew one of your pieces away!": "🌨️ A nevasca levou uma das suas peças!", "🌨️ The blizzard blew a bot piece away!": "🌨️ A nevasca levou uma peça do bot!", "The blizzard blew the king away": "A nevasca levou o rei", "No flashbangs left": "Sem granadas de luz", "Finish a HARD quest to earn a flashbang": "Complete uma missão DIFÍCIL para ganhar uma granada de luz", "Your opponent is already blinded": "Seu adversário já está cego", "💥 Flashbang! Your opponent can't see your pieces for 2 moves": "💥 Granada de luz! Seu adversário não vê suas peças por 2 jogadas", "The bot is already blinded": "O bot já está cego", "💥 Flashbang! The bot is blinded for its next 2 moves": "💥 Granada de luz! O bot está cego nas próximas 2 jogadas", "💥 You got flashbanged! You can't see their pieces for 2 moves": "💥 Você foi cegado! Não vê as peças do adversário por 2 jogadas", "😵 The bot can see again": "😵 O bot voltou a enxergar", "😎 You can see again": "😎 Você voltou a enxergar", "Capture a piece with your king": "Capture uma peça com seu rei", "Capture the enemy queen with a pawn": "Capture a dama inimiga com um peão", "Knock out 2 pieces in one move": "Derrube 2 peças em uma jogada", "Give check with a knight": "Dê xeque com um cavalo", "Capture 5 pawns": "Capture 5 peões", "Flashbang earned! Tap it to blind the bot": "Você ganhou uma granada de luz! Toque nela para cegar o bot", "💥 +1 Flashbang": "💥 +1 granada de luz", "Flashbang: tap it to blind the bot": "Granada de luz: toque nela para cegar o bot", "⛈️ New weather: Thunderstorm and Blizzard. Plus the 💥 Flashbang from HARD quests": "⛈️ Clima novo: Tempestade e Nevasca. E a 💥 granada de luz das missões DIFÍCEIS"}, "cs": {"Thunderstorm": "Bouřka", "Blizzard": "Vánice", "Flashbang": "Oslepující granát", "HARD": "TĚŽKÉ"}, "de": {"Thunderstorm": "Gewitter", "Blizzard": "Schneesturm", "Flashbang": "Blendgranate", "HARD": "SCHWER"}, "it": {"Thunderstorm": "Temporale", "Blizzard": "Bufera", "Flashbang": "Flashbang", "HARD": "DIFFICILE"}, "pl": {"Thunderstorm": "Burza", "Blizzard": "Zamieć", "Flashbang": "Granat hukowy", "HARD": "TRUDNE"}, "ru": {"Thunderstorm": "Гроза", "Blizzard": "Метель", "Flashbang": "Светошумовая граната", "HARD": "СЛОЖНО"}, "tr": {"Thunderstorm": "Fırtına", "Blizzard": "Tipi", "Flashbang": "Flaş bombası", "HARD": "ZOR"}, "zh": {"Thunderstorm": "雷暴", "Blizzard": "暴风雪", "Flashbang": "闪光弹", "HARD": "困难"}, "nl": {"Thunderstorm": "Onweer", "Blizzard": "Sneeuwstorm", "Flashbang": "Flitsgranaat", "HARD": "MOEILIJK"}, "id": {"Thunderstorm": "Badai petir", "Blizzard": "Badai salju", "Flashbang": "Flashbang", "HARD": "SULIT"}, "lt": {"Thunderstorm": "Perkūnija", "Blizzard": "Pūga", "Flashbang": "Apakinanti granata", "HARD": "SUNKU"}, "bg": {"Thunderstorm": "Буря", "Blizzard": "Виелица", "Flashbang": "Заслепяваща граната", "HARD": "ТРУДНО"}, "da": {"Thunderstorm": "Tordenvejr", "Blizzard": "Snestorm", "Flashbang": "Blændgranat", "HARD": "SVÆR"}, "ko": {"Thunderstorm": "뇌우", "Blizzard": "눈보라", "Flashbang": "섬광탄", "HARD": "어려움"}, "lv": {"Thunderstorm": "Negaiss", "Blizzard": "Putenis", "Flashbang": "Apžilbinošā granāta", "HARD": "GRŪTI"}, "fa": {"Thunderstorm": "رعد و برق", "Blizzard": "کولاک", "Flashbang": "نارنجک نور", "HARD": "سخت"}, "sv": {"Thunderstorm": "Åskväder", "Blizzard": "Snöstorm", "Flashbang": "Bländgranat", "HARD": "SVÅR"}, "th": {"Thunderstorm": "พายุฝนฟ้าคะนอง", "Blizzard": "พายุหิมะ", "Flashbang": "ระเบิดแสง", "HARD": "ยาก"}}; for (const l in STORM_DICT) if (DICT[l]) Object.assign(DICT[l], STORM_DICT[l]);
 const SIGNIN2 = {"es": {"Checking…": "Comprobando…", "That username is taken (or the password is wrong)": "Ese usuario ya existe (o la contraseña es incorrecta)"}, "fr": {"Checking…": "Vérification…", "That username is taken (or the password is wrong)": "Ce pseudo est déjà pris (ou le mot de passe est faux)"}, "pt": {"Checking…": "Verificando…", "That username is taken (or the password is wrong)": "Esse usuário já existe (ou a senha está errada)"}}; for (const l in SIGNIN2) if (DICT[l]) Object.assign(DICT[l], SIGNIN2[l]);
 function loadScript(src){ return new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.head.appendChild(s); }); }
 function rid(n){ const a = 'abcdefghijkmnpqrstuvwxyz23456789'; let s = ''; for (let i = 0; i < n; i++) s += a[Math.floor(Math.random() * a.length)]; return s; }
@@ -6003,21 +6473,39 @@ function signInCard(then, msg, mode){
   const make = mode === 'new';
   const last = make ? { name: '' } : (olUser() || (() => { try { return { name: localStorage.getItem('ic_last_user') || '' }; } catch(e){ return { name: '' }; } })());
   netCard(`<div class="hd"><button class="close" id="siX">✕</button><h2>👤 ${T(make ? 'Create account' : 'Sign in')}</h2><p>${T(make ? 'Create an account to play online. Pick a username, other players will see it.' : 'Sign in to play online')}</p></div>
-    <form class="siform" id="siForm" autocomplete="on">
-      <label>${T('Username')}<input id="siUser" name="username" autocomplete="username" maxlength="16" value="${esc(last.name || '')}" autocapitalize="off" autocorrect="off" spellcheck="false"></label>
+    <form class="siform" id="siForm" autocomplete="on" novalidate>
+      ${make ? `<label>${T('Email')} <span class="siopt">(${T('optional')})</span><input id="siMail" name="email" type="email" autocomplete="email" maxlength="80" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="email"></label>` : ''}
+      <label>${T(make ? 'Username' : 'Username or email')}<input id="siUser" name="username" autocomplete="username" maxlength="${make ? 16 : 80}" value="${esc(last.name || '')}" autocapitalize="off" autocorrect="off" spellcheck="false"></label>
       <label>${T('Password')}<input id="siPass" name="password" type="password" autocomplete="${make ? 'new-password' : 'current-password'}" maxlength="64"></label>
       <div class="sierr" id="siErr">${msg ? T(msg) : ''}</div>
       <button class="btn primary" type="submit">${T(make ? 'Create account' : 'Sign in')}</button>
+      ${make ? '' : `<p class="sinote"><button type="button" class="silink" id="siForgot">${T('Forgot password?')}</button></p>`}
       <p class="sinote">${T(make ? 'Already have an account?' : 'New here?')} <button type="button" class="silink" id="siSwap">${T(make ? 'Sign in' : 'Create account')}</button></p>
     </form>`);
   $('modal').classList.add('siov');
   $('siX').onclick = () => $('modal').classList.remove('show');
   $('siSwap').onclick = () => signInCard(then, '', make ? 'in' : 'new');
+  if ($('siForgot')) $('siForgot').onclick = () => forgotCard(then, $('siUser').value.trim());
   setTimeout(() => { const u = $('siUser'); if (u && !u.value) u.focus(); else if ($('siPass')) $('siPass').focus(); }, 60);
   $('siForm').onsubmit = async e => {
     e.preventDefault();
-    const name = $('siUser').value.trim(), pw = $('siPass').value;
+    let name = $('siUser').value.trim(); const pw = $('siPass').value;
     const err = t => { $('siErr').textContent = T(t); sound('click'); };
+    const mail = make && $('siMail') ? $('siMail').value.trim().toLowerCase() : '';
+    if (make && mail && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail)) return err('That email doesn\'t look right');
+    let mailKey = mail ? await mailHash(mail) : '';
+    if (!make && name.includes('@')){
+      /* signing in with an email: find which username it belongs to */
+      const mk = await mailHash(name.toLowerCase());
+      const localHit = Object.values(olAccounts()).find(a => a.m === mk);
+      let found = localHit ? localHit.name : null;
+      if (!found){
+        $('siErr').textContent = T('Connecting…');
+        try { await netInit(); const c = await readTopic('emails/' + mk); if (c && c.u) found = c.n || c.u; } catch(x){}
+      }
+      if (!found) return err('No account with that email');
+      name = found;
+    }
     if (!/^[A-Za-z0-9_\-. ]{3,16}$/.test(name) || !/[A-Za-z0-9]/.test(name)) return err('Username: 3 to 16 letters or numbers');
     if (pw.length < 4) return err('Password: at least 4 characters');
     const key = name.toLowerCase(), h = await pwHash(name, pw), btn = $('siForm').querySelector('button[type=submit]');
@@ -6025,8 +6513,8 @@ function signInCard(then, msg, mode){
     if (key === OWNER_KEY && !ownerOk) return err(make ? 'That username is taken' : 'Wrong password');
     btn.disabled = true; $('siErr').textContent = T('Connecting…');
     let claim = null;
-    let offline = false;
-    try { await netInit(); claim = await readClaim(key); }
+    let offline = false, mcRes = null;
+    try { await netInit(); const mcP = (make && mailKey) ? readTopic('emails/' + mailKey) : Promise.resolve(null); claim = await readClaim(key); mcRes = await mcP; }
     catch(x){ offline = true; }
     btn.disabled = false;
     const local = olAccounts()[key];
@@ -6041,19 +6529,109 @@ function signInCard(then, msg, mode){
         if (!claim && !offline && !(local && local.h === h)) return err('No account with that username. Tap Create account below.');
       }
     }
+    if (make && mailKey && !offline){
+      const mc = mcRes;
+      if (mc && mc.u && mc.u !== key) return err('That email is already used by another account');
+    }
     const shown = (claim && claim.h === h && claim.n) || (local && local.h === h && local.name) || name;
-    if ((!claim || claim.h !== h) && net) pubRaw(TOPIC + 'users/' + key, JSON.stringify({ n: shown, h, t: Date.now() }), { qos: 1, retain: true });
-    const accts = olAccounts(); accts[key] = { name: shown, h, t: Date.now() };
+    if (make && mailKey && net) pubRaw(TOPIC + 'emails/' + mailKey, JSON.stringify({ u: key, n: shown, t: Date.now() }), { qos: 1, retain: true });
+    let newCode = '';
+    if (make && key !== OWNER_KEY){ newCode = makeRecoveryCode(); }
+    const rh = newCode ? await recHash(newCode) : (claim && claim.h === h && claim.r) || undefined;
+    if ((!claim || claim.h !== h || newCode) && net) pubRaw(TOPIC + 'users/' + key, JSON.stringify({ n: shown, h, r: rh, t: Date.now() }), { qos: 1, retain: true });
+    const accts = olAccounts(); accts[key] = Object.assign({}, accts[key] || {}, { name: shown, h, t: Date.now() }); if (mailKey) accts[key].m = mailKey;
     try { localStorage.setItem('ic_accounts', JSON.stringify(accts)); localStorage.setItem('ic_user', JSON.stringify({ name: shown })); localStorage.setItem('ic_last_user', shown); } catch(x){}
     renderSignedIn();
     startPresence();
     if (make) toast(T('Account created! Welcome, {name}', { name: shown }));
+    if (newCode){ showRecoveryCode(newCode, then); return; }
     then && then();
   };
 }
 const OWNER_KEY = 'sazurite', OWNER_HASH = '17f7a3fbf615fdeddc801972fda0c9c8e7a7a839fde6599da79267d15a23a4ff';
 function isOwner(name){ return String(name || '').toLowerCase() === OWNER_KEY; }
-function nameHTML(name){ return esc(name) + (isOwner(name) ? ' <span class="ownertag">[OWNER]</span>' : ''); }
+const MOD_KEYS = ['mrkingjoltic'];   /* moderators: tagged [MOD] by username, even for accounts made later */
+function isMod(name){ return MOD_KEYS.indexOf(String(name || '').toLowerCase()) >= 0; }
+function nameTag(name){ return isOwner(name) ? ' [OWNER]' : isMod(name) ? ' [MOD]' : ''; }
+function nameHTML(name){ return esc(name) + (isOwner(name) ? ' <span class="ownertag">[OWNER]</span>' : isMod(name) ? ' <span class="modtag">[MOD]</span>' : ''); }
+/* emails are never stored or shown as text: only a scrambled fingerprint of them, so you can sign in with it */
+async function mailHash(m){ return (await pwHash('mail', 'illegalchess-mail:' + m)).slice(0, 40); }
+function readTopic(topic){
+  return new Promise(ok => {
+    let done = false;
+    const fin = v => { if (done) return; done = true; unsub(topic); ok(v); };
+    try { sub(topic, d => fin(d && typeof d === 'object' ? d : null)); } catch(e){ fin(null); }
+    setTimeout(() => fin(null), 1800);
+  });
+}
+/* 🔑 forgot password: there's no email server, so every account gets a recovery code instead */
+function makeRecoveryCode(){ const a = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; let c = ''; const r = new Uint32Array(12); try { crypto.getRandomValues(r); } catch(e){ for (let i = 0; i < 12; i++) r[i] = Math.floor(Math.random() * 4e9); } for (let i = 0; i < 12; i++){ c += a[r[i] % a.length]; if (i === 3 || i === 7) c += '-'; } return c; }
+function cleanCode(c){ return String(c || '').toUpperCase().replace(/[^A-Z0-9]/g, ''); }
+async function recHash(code){ return pwHash('recovery', 'illegalchess-rec:' + cleanCode(code)); }
+function showRecoveryCode(code, then){
+  netCard(`<div class="hd"><h2>🔑 ${T('Your recovery code')}</h2><p>${T('If you ever forget your password, this code lets you make a new one. Write it down or take a screenshot. It is shown only now.')}</p></div>
+    <div class="reccode" id="recCode">${code}</div>
+    <div class="btns"><button class="btn sec" id="recCopy">📋 ${T('Copy')}</button><button class="btn primary" id="recOk">${T('I saved it')}</button></div>`);
+  $('modal').classList.add('siov');
+  $('recCopy').onclick = () => { try { navigator.clipboard.writeText(code); toast(T('Copied')); } catch(e){} };
+  $('recOk').onclick = () => { $('modal').classList.remove('show'); then && then(); };
+}
+async function findAccount(id){
+  /* id is a username or an email: returns { key, claim } */
+  await netInit();
+  let key = id.toLowerCase();
+  if (id.includes('@')){ const c = await readTopic('emails/' + await mailHash(id.toLowerCase())); if (!c || !c.u) return null; key = c.u; }
+  const claim = await readClaim(key);
+  return claim ? { key, claim } : null;
+}
+function forgotCard(then, pre){
+  netCard(`<div class="hd"><button class="close" id="fgX">✕</button><h2>🔑 ${T('Forgot password?')}</h2><p>${T('Use the recovery code you got when you made your account.')}</p></div>
+    <form class="siform" id="fgForm" novalidate>
+      <label>${T('Username or email')}<input id="fgUser" maxlength="80" value="${esc(pre || '')}" autocapitalize="off" autocorrect="off" spellcheck="false"></label>
+      <label>${T('Recovery code')}<input id="fgCode" maxlength="20" placeholder="XXXX-XXXX-XXXX" autocapitalize="characters" autocorrect="off" spellcheck="false"></label>
+      <label>${T('New password')}<input id="fgPass" type="password" autocomplete="new-password" maxlength="64"></label>
+      <div class="sierr" id="fgErr"></div>
+      <button class="btn primary" type="submit">${T('Change password')}</button>
+      <p class="sinote"><button type="button" class="silink" id="fgBack">${T('Back to sign in')}</button></p>
+    </form>`);
+  $('modal').classList.add('siov');
+  $('fgX').onclick = () => $('modal').classList.remove('show');
+  $('fgBack').onclick = () => signInCard(then, '', 'in');
+  $('fgForm').onsubmit = async e => {
+    e.preventDefault();
+    const id = $('fgUser').value.trim(), code = $('fgCode').value, pw = $('fgPass').value, btn = $('fgForm').querySelector('button[type=submit]');
+    const err = t => { $('fgErr').textContent = T(t); sound('click'); btn.disabled = false; };
+    if (!id) return err('Type your username or email');
+    if (cleanCode(code).length !== 12) return err('The recovery code has 12 letters and numbers');
+    if (pw.length < 4) return err('Password: at least 4 characters');
+    if (id.toLowerCase() === OWNER_KEY) return err("The owner's password can't be reset here");
+    btn.disabled = true; $('fgErr').textContent = T('Connecting…');
+    let acc = null;
+    try { acc = await findAccount(id); } catch(x){ return err('Could not connect. Check your internet and try again.'); }
+    if (!acc) return err('No account found');
+    if (!acc.claim.r) return err("This account doesn't have a recovery code");
+    if (await recHash(code) !== acc.claim.r) return err('Wrong recovery code');
+    const name = acc.claim.n || id, h = await pwHash(name, pw);
+    pubRaw(TOPIC + 'users/' + acc.key, JSON.stringify({ n: name, h, r: acc.claim.r, t: Date.now() }), { qos: 1, retain: true });
+    const accts = olAccounts(); accts[acc.key] = Object.assign({}, accts[acc.key] || {}, { name, h, t: Date.now() });
+    try { localStorage.setItem('ic_accounts', JSON.stringify(accts)); localStorage.setItem('ic_user', JSON.stringify({ name })); localStorage.setItem('ic_last_user', name); } catch(x){}
+    renderSignedIn(); startPresence();
+    toast(T('Password changed! You are signed in as {name}', { name }), 4500);
+    $('modal').classList.remove('show');
+    then && then();
+  };
+}
+/* signed in already, but no recovery code yet (accounts made before this update): make one */
+async function newRecoveryCode(){
+  const u = olUser(); if (!u) return;
+  const key = u.name.toLowerCase(), a = olAccounts()[key];
+  if (key === OWNER_KEY){ toast(T("The owner's password can't be reset here")); return; }
+  if (!a || !a.h){ toast(T('Sign out and sign in again first')); return; }
+  try { await netInit(); } catch(e){ toast(T('Could not connect. Check your internet and try again.')); return; }
+  const code = makeRecoveryCode();
+  pubRaw(TOPIC + 'users/' + key, JSON.stringify({ n: a.name, h: a.h, r: await recHash(code), t: Date.now() }), { qos: 1, retain: true });
+  showRecoveryCode(code);
+}
 function readClaim(key){
   return new Promise(ok => {
     const topic = 'users/' + key; let done = false;
@@ -6071,9 +6649,10 @@ function renderSignedIn(){
 }
 function userChipMenu(){
   const u = olUser(); if (!u){ signInCard(() => $('modal').classList.remove('show')); return; }
-  $('modal').classList.remove('siov'); $('modal').innerHTML = `<div class="card"><div class="hd"><button class="close" id="ucX">✕</button><h2>👤 ${nameHTML(u.name)}</h2><p>${T('Signed in as')} ${nameHTML(u.name)}</p></div><div class="btns"><button class="btn sec" id="ucOut">${T('Sign out')}</button></div></div>`;
+  $('modal').classList.remove('siov'); $('modal').innerHTML = `<div class="card"><div class="hd"><button class="close" id="ucX">✕</button><h2>👤 ${nameHTML(u.name)}</h2><p>${T('Signed in as')} ${nameHTML(u.name)}</p></div><div class="btns"><button class="btn sec" id="ucRec">🔑 ${T('New recovery code')}</button><button class="btn sec" id="ucOut">${T('Sign out')}</button></div></div>`;
   $('modal').classList.add('show');
   $('ucX').onclick = () => $('modal').classList.remove('show');
+  $('ucRec').onclick = () => newRecoveryCode();
   $('ucOut').onclick = () => { $('modal').classList.remove('show'); if (online && online.live && !over) confirmLeave(signOut); else signOut(); };
 }
 setTimeout(() => { renderSignedIn(); const c = $('userChip'); if (c) c.onclick = userChipMenu; }, 0);
@@ -6147,6 +6726,11 @@ function cancelSearch(){ stopSearch(); }
 function startOnline(gid, me, gtc, oppName, myName, oppId){
   online = { gid, me, opp: me === 'w' ? 'b' : 'w', oppId, tc: gtc, oppName, myName, live: true, lastSeen: Date.now() };
   _newGame();
+  /* both players share the game id, so both pick the SAME weather from it (no more sunny for one, snowy for the other) */
+  { let h = 2166136261; for (const ch of String(gid)) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); }
+    const r = (h >>> 0) / 4294967296, wl = xmasOn() ? ['wind','rain','fog','snow','storm','blizzard'] : ['wind','rain','fog','storm','blizzard'];
+    weather = r < 0.4 ? 'clear' : wl[Math.floor((r - 0.4) / 0.6 * wl.length)];
+    puddles.clear(); pile = null; startWeather.last = null; renderBars(); render(); }
   document.body.classList.add('online');
   const o = online;
   sub('g/' + gid, d => {
@@ -6154,6 +6738,7 @@ function startOnline(gid, me, gtc, oppName, myName, oppId){
     o.lastSeen = Date.now();
     if (d.type === 'move') netApply(d);
     else if (d.type === 'result'){ if (!over){ o.remote = true; finish(d.winner, d.reason); } }
+    else if (d.type === 'flash'){ if (!over) gotFlashed(); }
     else if (d.type === 'bye') setTimeout(() => { if (online === o && !over) finish(o.me, 'Your opponent left'); }, 900);
   });
   sub('p/' + oppId, d => { if (online === o && !over) setTimeout(() => { if (online === o && !over) finish(o.me, 'Your opponent left'); }, 900); });
@@ -6164,7 +6749,7 @@ function startOnline(gid, me, gtc, oppName, myName, oppId){
   }, 5000);
   $('modal').classList.remove('show');
   sound('start');
-  toast(T('Opponent found!') + ' ' + T('You vs {name}', { name: oppName + (isOwner(oppName) ? ' [OWNER]' : '') }) + ' · ' + T(me === 'w' ? 'You play white' : 'You play black'), 4500);
+  toast(T('Opponent found!') + ' ' + T('You vs {name}', { name: oppName + nameTag(oppName) }) + ' · ' + T(me === 'w' ? 'You play white' : 'You play black'), 4500);
 }
 function netDetach(){
   if (!online) return;
@@ -6343,7 +6928,7 @@ function saveGame(){
   try {
     if (over){ localStorage.removeItem(SAVE_KEY); return; }
     localStorage.setItem(SAVE_KEY, JSON.stringify({ v:1, t: Date.now(), fens, hist, playerColor, orientation, tc, clocks,
-      gunUnlocked, rpgUnlocked, gunStock, rpgStock, gunUsed, rpgUsed, bowlCheat, banOff, logoHorseUsed, bananaUnlocked, bananaStock, peels: [...peels], stunned, weather, puddles: [...puddles], hats: [...hats], pile, botBowlFrom, ufoAt, wtAt, wtSq, wtActive, tree, treeAt,
+      gunUnlocked, rpgUnlocked, gunStock, rpgStock, gunUsed, rpgUsed, bowlCheat, banOff, logoHorseUsed, bananaUnlocked, bananaStock, peels: [...peels], stunned, weather, puddles: [...puddles], hats: [...hats], pile, botBowlFrom, ufoAt, zap: [...zap], strikeCount, blowCount, flashStock, flashEver, botBlind, wtAt, wtSq, wtActive, tree, treeAt,
       quest: quest ? quest.id : null, questsDone, questProgress, questHistory }));
   } catch(e){}
 }
@@ -6357,7 +6942,8 @@ function restoreGame(saved){
     playerColor = s.playerColor; orientation = s.orientation; tc = s.tc; clocks = s.clocks;
     gunUnlocked = s.gunUnlocked; rpgUnlocked = s.rpgUnlocked; gunStock = s.gunStock; rpgStock = s.rpgStock;
     gunUsed = s.gunUsed; rpgUsed = s.rpgUsed; bowlCheat = s.bowlCheat; banOff = !!s.banOff; logoHorseUsed = !!s.logoHorseUsed; renderLogo(); bananaUnlocked = !!s.bananaUnlocked; bananaStock = s.bananaStock || 0; peels = new Set(s.peels || []); stunned = s.stunned || null; if (s.weather) weather = (s.weather === 'snow' && !xmasOn()) ? 'clear' : s.weather; tree = s.tree || null; treeAt = s.treeAt || null; ufoAt = s.ufoAt || null; hats = new Set((s.hats || []).slice(0, 1)); pile = s.pile || null; botBowlFrom = s.botBowlFrom ?? 1; wtAt = null; wtSq = null; wtActive = null; puddles = new Set(s.puddles || []); setTimeout(() => { puddles.clear(); drawPuddles(); }, 15000);
-    quest = QUESTS.find(q => q.id === s.quest) || null; questsDone = s.questsDone || 0; questProgress = s.questProgress || 0; questHistory = s.questHistory || [];
+    zap = new Map(s.zap || []); strikeCount = s.strikeCount || 0; blowCount = s.blowCount || 0; flashStock = s.flashStock || 0; flashEver = !!s.flashEver; botBlind = s.botBlind || 0; myBlind = 0;
+    quest = QUESTS.concat(HARD_QUESTS).find(q => q.id === s.quest) || null; questsDone = s.questsDone || 0; questProgress = s.questProgress || 0; questHistory = s.questHistory || [];
     over = null; selected = null; viewPly = null; thinking = false; anim = null; token++; lastTick = performance.now();
     renderBars(); render(); renderInv(); renderQuest();
     if (game.turn() !== playerColor) askBot();
